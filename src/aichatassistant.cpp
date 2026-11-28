@@ -1199,18 +1199,11 @@ QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &paramet
  */
 QMap<QString, QString> AIChatAssistant::retrieveToolArgumentsString(const QString &parameter) const
 {
-    QString argument=parameter.mid(1,parameter.length()-2); // remove braces
-    QStringList parts=argument.split(",");
+    QJsonDocument doc=QJsonDocument::fromJson(parameter.toUtf8());
+    QJsonObject obj=doc.object();
     QMap<QString, QString> args;
-    for(const QString &part:parts){
-        QStringList kv=part.split(":");
-        if(kv.size()==2){
-            QString key=kv[0].trimmed();
-            key=key.mid(1,key.length()-2); // remove quotes
-            QString val=kv[1].trimmed();
-            val=val.mid(1,val.length()-2); // remove quotes
-            args[key]=val;
-        }
+    for(auto it=obj.begin();it!=obj.end();++it){
+        args[it.key()]=it.value().toString();
     }
     return args;
 }
