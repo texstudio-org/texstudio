@@ -9,11 +9,10 @@
 #include "chatdelegate.h"
 #include "llm/llm_stream.hpp"
 
-class AIChatAssistant : public QDialog
+class AIChatAssistant : public QWidget
 {
     Q_OBJECT
 public:
-    static QString streamDeltaText(const std::string &eventData);
     explicit AIChatAssistant(QWidget *parent = nullptr);
     ~AIChatAssistant() override;
 
@@ -21,6 +20,7 @@ public:
     void clearConversation();
     void executeQuery();
 
+    static QString streamDeltaText(const std::string &eventData);
 signals:
     void insertText(QString text);
     void executeMacro(QString script);

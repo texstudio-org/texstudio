@@ -5961,21 +5961,24 @@ void Texstudio::aiChat(const QString queryText)
         return;
     }
     if(aiChatDlg==nullptr){
-        aiChatDlg = new AIChatAssistant(this);
+        aiChatDlg = new QDialog(this);
+        aiChatWdg = new AIChatAssistant();
+        QVBoxLayout *layout = new QVBoxLayout(aiChatDlg);
+        aiChatDlg->setLayout(layout);
         aiChatDlg->setModal(false);
         aiChatDlg->resize(1000,400);
-        connect(aiChatDlg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
-        connect(aiChatDlg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+        connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
     }
 
-    aiChatDlg->clearConversation();
+    aiChatWdg->clearConversation();
     if(!queryText.isEmpty()){
-        aiChatDlg->setQueryText(queryText);
+        aiChatWdg->setQueryText(queryText);
     }
-    aiChatDlg->show();
+    aiChatWdg->show();
     if(!queryText.isEmpty()){
         // in case of preset query, execute query
-        aiChatDlg->executeQuery();
+        aiChatWdg->executeQuery();
     }
 }
 

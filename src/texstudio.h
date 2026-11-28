@@ -720,7 +720,8 @@ protected:
 	UserMenuDialog *userMacroDialog;
 	QComboBox *cmbLog;
 
-    AIChatAssistant *aiChatDlg = nullptr;
+    AIChatAssistant *aiChatWdg = nullptr;
+    QDialog *aiChatDlg = nullptr;
 
 	QStringList m_columnCutBuffer;
 
