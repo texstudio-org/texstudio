@@ -1,5 +1,5 @@
 # sankey package
-# Matthew Bertucci 1/18/2022 for v3.0
+# Matthew Bertucci 2026/11/29 for v3.1.0
 
 #include:etoolbox
 #include:tikz
@@ -24,7 +24,15 @@
 name=%<name%>
 quantity=%<quantity%>
 angle=%<degrees%>
-at={%<x,y%>}
+at=(%<x,y%>)
+above=%<positioning%>
+below=%<positioning%>
+left=%<positioning%>
+right=%<positioning%>
+above left=%<positioning%>
+above right=%<positioning%>
+below left=%<positioning%>
+below right=%<positioning%>
 anchor=#center,left,right
 as=%<name%>
 forked={%<qty1/name1,qty2/name2,...%>}
@@ -101,6 +109,7 @@ ratio length=##L
 ratio=%<distance%>/%<number%>
 rotate=%<degrees%>
 minimum radius=##L
+prefer=#left,right,none
 outin steps=%<integer%>
 fill/.style={%<options%>}
 draw/.style={%<options%>}

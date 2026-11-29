@@ -1,5 +1,5 @@
 # mitthesis class
-# Matthew Bertucci 2026/08/23 for v1.24
+# Matthew Bertucci 2026/11/29 for v1.25
 
 #include:class-report
 #include:etoolbox
@@ -25,12 +25,11 @@ twoside
 \Author{%<full name%>}{%<department%>}[%<degree1%>]%<[degree2]...%>
 \CClicense{license type}{URL}#U
 \CMPShortenTop
-\CopyrightAuthor
-\DegreeDate{month}{year}
+\DegreeDate{month%text}{year}
 \DegreeMonth
 \DegreeYear
-\Degree{degree name}{department%text}
-\Institution{institution}
+\Degree{degree name%text}{department%text}
+\Institution{institution%text}
 \LGO
 \Reader{name}{title%text}{department%text}
 \SignatureBlockSize{fontsize cmd}
@@ -41,36 +40,45 @@ twoside
 \SuppressAcceptorError#*
 \SuppressMonthError#*
 \ThesisCommitteeName{text}
-\ThesisDate{date}
+\ThesisDate{date%text}
 \ThesisReaderName{text}
 \Tighten
+\TitlePageBookmark{text}
 \TitlePageProgramNote{text}
 
+\NomenSetup{options%keyvals}
 \begin{nomenclature}
-\begin{nomenclature}[space]
-\begin{nomenclature}[space][heading%text]
-\begin{nomenclature}[space][heading%text][level]
-\begin{nomenclature}[space][heading%text][level][style]
+\begin{nomenclature}[options%keyvals]
 \end{nomenclature}
-\begin{nomenclature*}
-\begin{nomenclature*}[space]
-\begin{nomenclature*}[space][heading%text]
-\begin{nomenclature*}[space][heading%text][level]
-\begin{nomenclature*}[space][heading%text][level][style]
-\end{nomenclature*}
+
+#keyvals:\NomenSetup,\begin{nomenclature}
+indent=##L
+title=%<text%>
+short-title=%<text%>
+heading=%<level%>
+toc=%<level%>
+columns=%<integer%>
+column-sep=##L
+#endkeyvals
 
 \EntryHeading{text}
 \entry{symbol}{description%text}
 
 \maketitle*
 
+\theSubFigure#S
+\subcaption{text}
+\begin{subfigure}{width}
+\begin{subfigure}[pos]{width}
+\end{subfigure}
+
 # not documented
 \ClassName#S
 \nomenwidth#S
-\nomname#S
 \savitemsep#S
 \versiondate#S
 \versionno#S
+\LoadDefaultFonts#S
 
 # package options
 #ifOption:fontset=fira-newtxsf
@@ -126,8 +134,6 @@ twoside
 #ifOption:mydesign
 #include:xcolor
 # loads dvipsnames, svgnames, and x11names options of xcolor
-#include:caption
-#include:subcaption
 # from dvipsnames option of xcolor
 Apricot#B
 Aquamarine#B

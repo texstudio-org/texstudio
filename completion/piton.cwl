@@ -1,5 +1,5 @@
 # piton package
-# Matthew Bertucci 2026/07/02 for v4.14
+# Matthew Bertucci 2026/11/29 for v4.14d
 
 #include:luacode
 #include:xcolor
@@ -151,6 +151,7 @@ splittable=%<integer%>
 tab-size=%<integer%>
 tabs-auto-gobble
 tcolorbox
+tcolorbox={%<tcolorbox keys%>}
 width=##L
 write=%<file%>
 #endkeyvals

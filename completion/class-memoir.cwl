@@ -1,4 +1,4 @@
-# updated 2025/10/03 for v3.8.4
+# updated 2026/11/29 for v3.8.5
 
 #include:iftex
 #include:array
@@ -1825,27 +1825,9 @@ titlingpage
 #endkeyvals
 
 # deprecated
-\Aref{key}#Sr
-\Bref{key}#Sr
-\Cref{key}#Sr
-\Pref{key}#Sr
-\Sref{key}#Sr
-\addtodef*{cmd}{prepend}{append}#S
-\addtodef{cmd}{prepend}{append}#S
-\addtoiargdef*{cmd}{prepend}{append}#S
-\addtoiargdef{cmd}{prepend}{append}#S
-\fref{key}#Sr
-\newloglike*{cmd}{string}#Sd
-\newloglike{cmd}{string}#Sd
-\patchcmdError{arg1}{arg2}#S
-\patchcommand{cmd}{start code}{end code}#S
-\pref{key}#Sr
-\provideloglike{cmd}{string}#Sd
-\settocpreprocessor{type}{code}#S
 \setverbatimbreak#S
 \tabsoff#S
 \tabson#S
-\tref{key}#Sr
 \verbatimbreakchar#S
 \wrappingoff#S
 \wrappingon#S
