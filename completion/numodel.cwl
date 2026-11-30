@@ -1,5 +1,5 @@
 # numodel package
-# Matthew Bertucci 2026/10/13 for v0.11.0
+# Matthew Bertucci 2026/11/29 for v0.14.0
 
 #include:amsmath
 #include:amssymb
@@ -12,6 +12,10 @@
 #include:tabularray
 #include:numodel-plot
 
+\begin{modelinstruction}
+\begin{modelinstruction}[options%keyvals]
+\end{modelinstruction}
+
 \computemodel
 \computemodel[options%keyvals]
 \copymodel[options%keyvals]{source}{copy}
@@ -20,10 +24,15 @@
 \diagrammodel[options%keyvals]{xvar}{yvar}{label%plain}
 \diagrammodel{xvar}{yvar}[extra]{label%plain}
 \diagrammodel{xvar}{yvar}{label%plain}
+\exportmodel{name}
+\exportmodel[options%keyvals]{name}
 \graphicmodel
 \graphicmodel[options%keyvals]
 \mcoordsp{prefix}{xvar}{yvar}
 \mcoords{xvar}{yvar}
+\modelinstructiontext
+\modelinstructiontext[options%keyvals]
+\mprovideunit{unit%cmd}{symbol}
 \mremoverule[prefix]{name}
 \mremoverule{name}
 \mrule*[options%keyvals]{LHS}{expr}
@@ -41,6 +50,7 @@
 \mvar[options%keyvals]{name}{text}{start}{unit}{sig}{type}
 \mvar{name}{text}{start}{unit}{sig}{type}
 \newmodelprefix{name}
+\newmodelprefix[options%keyvals]{name}
 \NumodelForEachVar{code}
 \numodelsetup{options%keyvals}
 \switchmodelprefix{name}
@@ -50,6 +60,8 @@
 \textmodel[options%keyvals]
 
 # not documented
+\numodelexportwarn{arg1}{arg2}#S
+\numodelexportwritten{arg}#S
 \numodelmaxiterwarning#S
 \NumodelDefNumCs{arg1}{arg2}{arg3}{arg4}{arg5}#S
 \NumodelDefPreCs{arg1}{arg2}{arg3}{arg4}#S

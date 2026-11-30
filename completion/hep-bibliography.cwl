@@ -17,9 +17,9 @@ style=#authoryear,authortitle,alphabetic,numeric,alphabetic-verb,authortitle-com
 \commalistbody#*
 \relateddelimerratum#*
 
-\ccite[prenote][postnote]{bibid}#C
-\ccite[postnote]{bibid}#C
+\ccite[prenote%text][postnote%text]{bibid}#C
+\ccite[postnote%text]{bibid}#C
 \ccite{bibid}#C
-\Ccite[prenote][postnote]{bibid}#C
-\Ccite[postnote]{bibid}#C
+\Ccite[prenote%text][postnote%text]{bibid}#C
+\Ccite[postnote%text]{bibid}#C
 \Ccite{bibid}#C

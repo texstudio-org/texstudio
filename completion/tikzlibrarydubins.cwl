@@ -1,10 +1,10 @@
 # dubins tikzlibrary
-# 2022/12/06 for v3.0.1
+# 2026/11/29 for v3.1.0
 
 #include:tikzlibrarycalc
 #include:etoolbox
 
-\ifpgfmathcond{condition}#*
-\dubinspath{options}#*
-\dubinspathset{options}#*
-\dubinspathcalc{options}#*
+\dubinspathcalc{options%keyvals}
+\dubinspathget{store name}{param}
+\dubinspathset{options%keyvals}
+\dubinspath{options%keyvals}

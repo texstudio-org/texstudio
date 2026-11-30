@@ -1,7 +1,7 @@
 # csquotes package, available from ctan
 # commands for csquotes users
 # dbitouze, 14.09.2013
-# Matthew Bertucci 2026/05/20 for v5.2p
+# Matthew Bertucci 2026/11/29 for v5.2p
 
 #include:etoolbox
 #include:keyval
@@ -17,53 +17,53 @@
 
 \textquote{text}
 \textquote*{text}
-\textquote[manual citation]{text}
-\textquote*[manual citation]{text}
-\textquote[manual citation][punct]{text}#*
-\textquote*[manual citation][punct]{text}#*
+\textquote[manual citation%text]{text}
+\textquote*[manual citation%text]{text}
+\textquote[manual citation%text][punct]{text}#*
+\textquote*[manual citation%text][punct]{text}#*
 
 \foreigntextquote{language}{text}
 \foreigntextquote*{language}{text}#*
-\foreigntextquote{language}[manual citation]{text}
-\foreigntextquote*{language}[manual citation]{text}#*
-\foreigntextquote{language}[manual citation][punct]{text}#*
-\foreigntextquote*{language}[manual citation][punct]{text}#*
-\foreigntextquote{language}[manual citation][punct]{text}#*
-\foreigntextquote*{language}[manual citation][punct]{text}#*
+\foreigntextquote{language}[manual citation%text]{text}
+\foreigntextquote*{language}[manual citation%text]{text}#*
+\foreigntextquote{language}[manual citation%text][punct]{text}#*
+\foreigntextquote*{language}[manual citation%text][punct]{text}#*
+\foreigntextquote{language}[manual citation%text][punct]{text}#*
+\foreigntextquote*{language}[manual citation%text][punct]{text}#*
 
 \hyphentextquote{language}{text}#*
 \hyphentextquote*{language}{text}#*
-\hyphentextquote{language}[manual citation]{text}#*
-\hyphentextquote*{language}[manual citation]{text}#*
-\hyphentextquote{language}[manual citation][punct]{text}#*
-\hyphentextquote*{language}[manual citation][punct]{text}#*
-\hyphentextquote{language}[manual citation][punct]{text}#*
-\hyphentextquote*{language}[manual citation][punct]{text}#*
+\hyphentextquote{language}[manual citation%text]{text}#*
+\hyphentextquote*{language}[manual citation%text]{text}#*
+\hyphentextquote{language}[manual citation%text][punct]{text}#*
+\hyphentextquote*{language}[manual citation%text][punct]{text}#*
+\hyphentextquote{language}[manual citation%text][punct]{text}#*
+\hyphentextquote*{language}[manual citation%text][punct]{text}#*
 
 \blockquote{text}
-\blockquote[manual citation]{text}
-\blockquote[manual citation][punct]{text}#*
+\blockquote[manual citation%text]{text}
+\blockquote[manual citation%text][punct]{text}#*
 
 \foreignblockquote{language}{text}
 \foreignblockquote*{language}{text}#*
-\foreignblockquote{language}[manual citation]{text}
-\foreignblockquote*{language}[manual citation]{text}#*
-\foreignblockquote{language}[manual citation][punct]{text}#*
-\foreignblockquote*{language}[manual citation][punct]{text}#*
+\foreignblockquote{language}[manual citation%text]{text}
+\foreignblockquote*{language}[manual citation%text]{text}#*
+\foreignblockquote{language}[manual citation%text][punct]{text}#*
+\foreignblockquote*{language}[manual citation%text][punct]{text}#*
 
 \hyphenblockquote{language}{text}#*
 \hyphenblockquote*{language}{text}#*
-\hyphenblockquote{language}[manual citation]{text}#*
-\hyphenblockquote*{language}[manual citation]{text}#*
-\hyphenblockquote{language}[manual citation][punct]{text}#*
-\hyphenblockquote*{language}[manual citation][punct]{text}#*
+\hyphenblockquote{language}[manual citation%text]{text}#*
+\hyphenblockquote*{language}[manual citation%text]{text}#*
+\hyphenblockquote{language}[manual citation%text][punct]{text}#*
+\hyphenblockquote*{language}[manual citation%text][punct]{text}#*
 
 \hybridblockquote{language}{text}#*
 \hybridblockquote*{language}{text}#*
-\hybridblockquote{language}[manual citation]{text}#*
-\hybridblockquote*{language}[manual citation]{text}#*
-\hybridblockquote{language}[manual citation][punct]{text}#*
-\hybridblockquote*{language}[manual citation][punct]{text}#*
+\hybridblockquote{language}[manual citation%text]{text}#*
+\hybridblockquote*{language}[manual citation%text]{text}#*
+\hybridblockquote{language}[manual citation%text][punct]{text}#*
+\hybridblockquote*{language}[manual citation%text][punct]{text}#*
 
 \setquotestyle{style}#*
 \setquotestyle[variant]{style}#*
@@ -95,141 +95,134 @@
 \VerbatimQuotes#*
 \DeleteQuotes#*
 
+\textcquote[prenote%text][postnote%text]{bibid}{text}#C
+\textcquote[postnote%text]{bibid}{text}#C
 \textcquote{bibid}{text}#C
-\textcquote[prenote]{bibid}{text}#C
-#\textcquote[][postnote]{bibid}{text}#*C
-#\textcquote[prenote][postnote]{bibid}{text}#*C
-#\textcquote{bibid}[punct]{text}#*C
-#\textcquote[prenote]{bibid}[punct]{text}#*C
-#\textcquote[][postnote]{bibid}[punct]{text}#*C
-#\textcquote[prenote][postnote]{bibid}[punct]{text}#*C
+\textcquote[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\textcquote[postnote%text]{bibid}[punct]{text}#C
+\textcquote{bibid}[punct]{text}#C
+\textcquote*[prenote%text][postnote%text]{bibid}{text}#C
+\textcquote*[postnote%text]{bibid}{text}#C
 \textcquote*{bibid}{text}#C
-\textcquote*[prenote]{bibid}{text}#C
-#\textcquote*[][postnote]{bibid}{text}#*C
-#\textcquote*[prenote][postnote]{bibid}{text}#*C
-#\textcquote*{bibid}[punct]{text}#*C
-#\textcquote*[prenote]{bibid}[punct]{text}#*C
-#\textcquote*[][postnote]{bibid}[punct]{text}#*C
-#\textcquote*[prenote][postnote]{bibid}[punct]{text}#*C
+\textcquote*[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\textcquote*[postnote%text]{bibid}[punct]{text}#C
+\textcquote*{bibid}[punct]{text}#C
 
+\foreigntextcquote{language}[prenote%text][postnote%text]{bibid}{text}#C
+\foreigntextcquote{language}[postnote%text]{bibid}{text}#C
 \foreigntextcquote{language}{bibid}{text}#C
-\foreigntextcquote{language}[prenote]{bibid}{text}#C
-#\foreigntextcquote{language}[][postnote]{bibid}{text}#*C
-#\foreigntextcquote{language}[prenote][postnote]{bibid}{text}#*C
-#\foreigntextcquote{language}{bibid}[punct]{text}#*C
-#\foreigntextcquote{language}[prenote]{bibid}[punct]{text}#*C
-#\foreigntextcquote{language}[][postnote]{bibid}[punct]{text}#*C
-#\foreigntextcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\foreigntextcquote{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\foreigntextcquote{language}[postnote%text]{bibid}[punct]{text}#C
+\foreigntextcquote{language}{bibid}[punct]{text}#C
+\foreigntextcquote*{language}[prenote%text][postnote%text]{bibid}{text}#C
+\foreigntextcquote*{language}[postnote%text]{bibid}{text}#C
 \foreigntextcquote*{language}{bibid}{text}#C
-\foreigntextcquote*{language}[prenote]{bibid}{text}#C
-#\foreigntextcquote*{language}[][postnote]{bibid}{text}#*C
-#\foreigntextcquote*{language}[prenote][postnote]{bibid}{text}#*C
-#\foreigntextcquote*{language}{bibid}[punct]{text}#*C
-#\foreigntextcquote*{language}[prenote]{bibid}[punct]{text}#*C
-#\foreigntextcquote*{language}[][postnote]{bibid}[punct]{text}#*C
-#\foreigntextcquote*{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\foreigntextcquote*{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\foreigntextcquote*{language}[postnote%text]{bibid}[punct]{text}#C
+\foreigntextcquote*{language}{bibid}[punct]{text}#C
 
+\hyphentextcquote{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hyphentextcquote{language}[postnote%text]{bibid}{text}#C
 \hyphentextcquote{language}{bibid}{text}#C
-\hyphentextcquote{language}[prenote]{bibid}{text}#C
-#\hyphentextcquote{language}[][postnote]{bibid}{text}#*C
-#\hyphentextcquote{language}[prenote][postnote]{bibid}{text}#*C
-#\hyphentextcquote{language}{bibid}[punct]{text}#*C
-#\hyphentextcquote{language}[prenote]{bibid}[punct]{text}#*C
-#\hyphentextcquote{language}[][postnote]{bibid}[punct]{text}#*C
-#\hyphentextcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\hyphentextcquote{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hyphentextcquote{language}[postnote%text]{bibid}[punct]{text}#C
+\hyphentextcquote{language}{bibid}[punct]{text}#C
+\hyphentextcquote*{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hyphentextcquote*{language}[postnote%text]{bibid}{text}#C
 \hyphentextcquote*{language}{bibid}{text}#C
-\hyphentextcquote*{language}[prenote]{bibid}{text}#C
-#\hyphentextcquote*{language}[][postnote]{bibid}{text}#*C
-#\hyphentextcquote*{language}[prenote][postnote]{bibid}{text}#*C
-#\hyphentextcquote*{language}{bibid}[punct]{text}#*C
-#\hyphentextcquote*{language}[prenote]{bibid}[punct]{text}#*C
-#\hyphentextcquote*{language}[][postnote]{bibid}[punct]{text}#*C
-#\hyphentextcquote*{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\hyphentextcquote*{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hyphentextcquote*{language}[postnote%text]{bibid}[punct]{text}#C
+\hyphentextcquote*{language}{bibid}[punct]{text}#C
 
-
+\blockcquote[prenote%text][postnote%text]{bibid}{text}#C
+\blockcquote[postnote%text]{bibid}{text}#C
 \blockcquote{bibid}{text}#C
-\blockcquote[prenote]{bibid}{text}#C
-#\blockcquote[][postnote]{bibid}{text}#*C
-#\blockcquote[prenote][postnote]{bibid}{text}#*C
-#\blockcquote{bibid}[punct]{text}#*C
-#\blockcquote[prenote]{bibid}[punct]{text}#*C
-#\blockcquote[][postnote]{bibid}[punct]{text}#*C
-#\blockcquote[prenote][postnote]{bibid}[punct]{text}#*C
+\blockcquote[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\blockcquote[postnote%text]{bibid}[punct]{text}#C
+\blockcquote{bibid}[punct]{text}#C
+\blockcquote*[prenote%text][postnote%text]{bibid}{text}#C
+\blockcquote*[postnote%text]{bibid}{text}#C
+\blockcquote*{bibid}{text}#C
+\blockcquote*[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\blockcquote*[postnote%text]{bibid}[punct]{text}#C
+\blockcquote*{bibid}[punct]{text}#C
 
+\foreignblockcquote{language}[prenote%text][postnote%text]{bibid}{text}#C
+\foreignblockcquote{language}[postnote%text]{bibid}{text}#C
 \foreignblockcquote{language}{bibid}{text}#C
-\foreignblockcquote{language}[prenote]{bibid}{text}#C
-#\foreignblockcquote{language}[][postnote]{bibid}{text}#*C
-#\foreignblockcquote{language}[prenote][postnote]{bibid}{text}#*C
-#\foreignblockcquote{language}{bibid}[punct]{text}#*C
-#\foreignblockcquote{language}[prenote]{bibid}[punct]{text}#*C
-#\foreignblockcquote{language}[][postnote]{bibid}[punct]{text}#*C
-#\foreignblockcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\foreignblockcquote{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\foreignblockcquote{language}[postnote%text]{bibid}[punct]{text}#C
+\foreignblockcquote{language}{bibid}[punct]{text}#C
+\foreignblockcquote*{language}[prenote%text][postnote%text]{bibid}{text}#C
+\foreignblockcquote*{language}[postnote%text]{bibid}{text}#C
+\foreignblockcquote*{language}{bibid}{text}#C
+\foreignblockcquote*{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\foreignblockcquote*{language}[postnote%text]{bibid}[punct]{text}#C
+\foreignblockcquote*{language}{bibid}[punct]{text}#C
 
-#\hyphenblockcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
-
+\hyphenblockcquote{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hyphenblockcquote{language}[postnote%text]{bibid}{text}#C
 \hyphenblockcquote{language}{bibid}{text}#C
-\hyphenblockcquote{language}[prenote]{bibid}{text}#C
-#\hyphenblockcquote{language}[][postnote]{bibid}{text}#*C
-#\hyphenblockcquote{language}[prenote][postnote]{bibid}{text}#*C
-#\hyphenblockcquote{language}{bibid}[punct]{text}#*C
-#\hyphenblockcquote{language}[prenote]{bibid}[punct]{text}#*C
-#\hyphenblockcquote{language}[][postnote]{bibid}[punct]{text}#*C
-#\hyphenblockcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\hyphenblockcquote{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hyphenblockcquote{language}[postnote%text]{bibid}[punct]{text}#C
+\hyphenblockcquote{language}{bibid}[punct]{text}#C
+\hyphenblockcquote*{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hyphenblockcquote*{language}[postnote%text]{bibid}{text}#C
+\hyphenblockcquote*{language}{bibid}{text}#C
+\hyphenblockcquote*{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hyphenblockcquote*{language}[postnote%text]{bibid}[punct]{text}#C
+\hyphenblockcquote*{language}{bibid}[punct]{text}#C
 
-#\hybridblockcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
-
+\hybridblockcquote{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hybridblockcquote{language}[postnote%text]{bibid}{text}#C
 \hybridblockcquote{language}{bibid}{text}#C
-\hybridblockcquote{language}[prenote]{bibid}{text}#C
-#\hybridblockcquote{language}[][postnote]{bibid}{text}#*C
-#\hybridblockcquote{language}[prenote][postnote]{bibid}{text}#*C
-#\hybridblockcquote{language}{bibid}[punct]{text}#*C
-#\hybridblockcquote{language}[prenote]{bibid}[punct]{text}#*C
-#\hybridblockcquote{language}[][postnote]{bibid}[punct]{text}#*C
-#\hybridblockcquote{language}[prenote][postnote]{bibid}[punct]{text}#*C
+\hybridblockcquote{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hybridblockcquote{language}[postnote%text]{bibid}[punct]{text}#C
+\hybridblockcquote{language}{bibid}[punct]{text}#C
+\hybridblockcquote*{language}[prenote%text][postnote%text]{bibid}{text}#C
+\hybridblockcquote*{language}[postnote%text]{bibid}{text}#C
+\hybridblockcquote*{language}{bibid}{text}#C
+\hybridblockcquote*{language}[prenote%text][postnote%text]{bibid}[punct]{text}#C
+\hybridblockcquote*{language}[postnote%text]{bibid}[punct]{text}#C
+\hybridblockcquote*{language}{bibid}[punct]{text}#C
 
 \begin{displayquote}
-\begin{displayquote}[manual citation]
-\begin{displayquote}[manual citation][punct]#*
+\begin{displayquote}[manual citation%text]
+\begin{displayquote}[manual citation%text][punct]#*
 \end{displayquote}
 
 \begin{foreigndisplayquote}{language}
-\begin{foreigndisplayquote}{language}[manual citation]
-\begin{foreigndisplayquote}{language}[manual citation][punct]#*
+\begin{foreigndisplayquote}{language}[manual citation%text]
+\begin{foreigndisplayquote}{language}[manual citation%text][punct]#*
 \end{foreigndisplayquote}
 
 \begin{hyphendisplayquote}{language}
-\begin{hyphendisplayquote}{language}[manual citation]
-\begin{hyphendisplayquote}{language}[manual citation][punct]#*
+\begin{hyphendisplayquote}{language}[manual citation%text]
+\begin{hyphendisplayquote}{language}[manual citation%text][punct]#*
 \end{hyphendisplayquote}
 
 \begin{displaycquote}{bibid}#C
-\begin{displaycquote}[prenote]{bibid}#C
-#\begin{displaycquote}[][postnote]{bibid}#*C
-#\begin{displaycquote}[prenote][postnote]{bibid}#*C
-#\begin{displaycquote}{bibid}[punct]#*C
-#\begin{displaycquote}[prenote]{bibid}[punct]#*C
-#\begin{displaycquote}[][postnote]{bibid}[punct]#*C
-#\begin{displaycquote}[prenote][postnote]{bibid}[punct]#*C
+\begin{displaycquote}[postnote%text]{bibid}#C
+\begin{displaycquote}[prenote%text][postnote%text]{bibid}#C
+\begin{displaycquote}{bibid}[punct]#C
+\begin{displaycquote}[postnote%text]{bibid}[punct]#C
+\begin{displaycquote}[prenote%text][postnote%text]{bibid}[punct]#C
 \end{displaycquote}
 
-\begin{foreigndisplaycquote}{bibid}#C
-\begin{foreigndisplaycquote}[prenote]{bibid}#C
-#\begin{foreigndisplaycquote}[][postnote]{bibid}#*C
-#\begin{foreigndisplaycquote}[prenote][postnote]{bibid}#*C
-#\begin{foreigndisplaycquote}{bibid}[punct]#*C
-#\begin{foreigndisplaycquote}[prenote]{bibid}[punct]#*C
-#\begin{foreigndisplaycquote}[][postnote]{bibid}[punct]#*C
-#\begin{foreigndisplaycquote}[prenote][postnote]{bibid}[punct]#*C
+\begin{foreigndisplaycquote}{language}{bibid}#C
+\begin{foreigndisplaycquote}{language}[postnote%text]{bibid}#C
+\begin{foreigndisplaycquote}{language}[prenote%text][postnote%text]{bibid}#C
+\begin{foreigndisplaycquote}{language}{bibid}[punct]#C
+\begin{foreigndisplaycquote}{language}[postnote%text]{bibid}[punct]#C
+\begin{foreigndisplaycquote}{language}[prenote%text][postnote%text]{bibid}[punct]#C
 \end{foreigndisplaycquote}
 
-\begin{hyphendisplaycquote}{bibid}#C
-\begin{hyphendisplaycquote}[prenote]{bibid}#C
-#\begin{hyphendisplaycquote}[][postnote]{bibid}#*C
-#\begin{hyphendisplaycquote}[prenote][postnote]{bibid}#*C
-#\begin{hyphendisplaycquote}{bibid}[punct]#*C
-#\begin{hyphendisplaycquote}[prenote]{bibid}[punct]#*C
-#\begin{hyphendisplaycquote}[][postnote]{bibid}[punct]#*C
-#\begin{hyphendisplaycquote}[prenote][postnote]{bibid}[punct]#*C
+\begin{hyphendisplaycquote}{language}{bibid}#C
+\begin{hyphendisplaycquote}{language}[postnote%text]{bibid}#C
+\begin{hyphendisplaycquote}{language}[prenote%text][postnote%text]{bibid}#C
+\begin{hyphendisplaycquote}{language}{bibid}[punct]#C
+\begin{hyphendisplaycquote}{language}[postnote%text]{bibid}[punct]#C
+\begin{hyphendisplaycquote}{language}[prenote%text][postnote%text]{bibid}[punct]#C
 \end{hyphendisplaycquote}
 
 \textelp{}

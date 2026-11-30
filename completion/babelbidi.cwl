@@ -1,5 +1,5 @@
 # babelbidi package
-# Matthew Bertucci 2026/11/17 for v1.2.0
+# Matthew Bertucci 2026/11/29 for v1.3.0
 
 #include:iftex
 #include:xkeyval
@@ -18,6 +18,7 @@ latin=%<language%>
 layout=%<selectors%>
 logostyle=#auto,simple
 ltr=%<language%>
+mintedunicode#true,false
 rtl=%<language%>
 textwidthfootnoterule
 #endkeyvals

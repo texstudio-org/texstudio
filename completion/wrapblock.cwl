@@ -1,5 +1,5 @@
 # wrapblock package
-# Matthew Bertucci 2026/11/19 for v0.1.3
+# Matthew Bertucci 2026/11/29 for v0.1.5
 
 \wrapblockset{keyvals}
 \begin{wrapblock}{content%text}
@@ -14,4 +14,6 @@ width=##L
 hsep=##L
 vsep=##L
 defer#true,false
+fit min=%<number%>
+fit max=%<number%>
 #endkeyvals

@@ -1,5 +1,5 @@
 # LuaCJK package
-# Matthew Bertucci 2026/11/15 for v0.0.2
+# Matthew Bertucci 2026/11/29 for v0.1.1
 
 #include:luatex
 #include:fontspec
@@ -8,10 +8,8 @@
 \addCJKfontfeatures{font features%keyvals}
 \CJKfamilydefault#*
 \CJKfamily{family}
-\CJKfontspec[font features%keyvals]{font}#*
-\CJKfontspec[font features%keyvals]{font}[font features%keyvals]#S
+\CJKfontspec[font features%keyvals]{font}
 \CJKfontspec{font}
-\CJKfontspec{font}[font features%keyvals]
 \CJKrmdefault#*
 \CJKsfdefault#*
 \CJKttdefault#*

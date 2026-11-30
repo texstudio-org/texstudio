@@ -32,8 +32,8 @@
 \overhang#*
 \publisher{name}
 \sidecite{bibid}#C
-\sidecite[postnote]{bibid}#C
-\sidecite[prenote][postnote]{bibid}#C
+\sidecite[postnote%text]{bibid}#C
+\sidecite[prenote%text][postnote%text]{bibid}#C
 \thesis{text}
 darkgray#B
 
