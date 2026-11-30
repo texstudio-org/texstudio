@@ -86,40 +86,40 @@ per=#page,section,chapter,none
 \begin{text*}[width factor]
 \end{text*}
 \sidecite{bibid}#C
-\sidecite[postnote]{bibid}#*C
-\sidecite[prenote][postnote]{bibid}#*C
+\sidecite[postnote%text]{bibid}#*C
+\sidecite[prenote%text][postnote%text]{bibid}#*C
 \sidecite|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sidecite*{bibid}#C
-\sidecite*[postnote]{bibid}#*C
-\sidecite*[prenote][postnote]{bibid}#*C
+\sidecite*[postnote%text]{bibid}#*C
+\sidecite*[prenote%text][postnote%text]{bibid}#*C
 \sidecite*|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sidecitebefore{bibid}#C
-\sidecitebefore[postnote]{bibid}#*C
-\sidecitebefore[prenote][postnote]{bibid}#*C
+\sidecitebefore[postnote%text]{bibid}#*C
+\sidecitebefore[prenote%text][postnote%text]{bibid}#*C
 \sidecitebefore|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sidecitebefore*{bibid}#C
-\sidecitebefore*[postnote]{bibid}#*C
-\sidecitebefore*[prenote][postnote]{bibid}#*C
+\sidecitebefore*[postnote%text]{bibid}#*C
+\sidecitebefore*[prenote%text][postnote%text]{bibid}#*C
 \sidecitebefore*|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sideciteafter{bibid}#C
-\sideciteafter[postnote]{bibid}#*C
-\sideciteafter[prenote][postnote]{bibid}#*C
+\sideciteafter[postnote%text]{bibid}#*C
+\sideciteafter[prenote%text][postnote%text]{bibid}#*C
 \sideciteafter|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sideciteafter*{bibid}#C
-\sideciteafter*[postnote]{bibid}#*C
-\sideciteafter*[prenote][postnote]{bibid}#*C
+\sideciteafter*[postnote%text]{bibid}#*C
+\sideciteafter*[prenote%text][postnote%text]{bibid}#*C
 \sideciteafter*|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sidecitemark
 \sidecitemark(%<mark%>)!%<color%>!
 \sidecitemark*
 \sidecitemark*(%<mark%>)!%<color%>!
 \sidecitet{bibid}#C
-\sidecitet[postnote]{bibid}#*C
-\sidecitet[prenote][postnote]{bibid}#*C
+\sidecitet[postnote%text]{bibid}#*C
+\sidecitet[prenote%text][postnote%text]{bibid}#*C
 \sidecitet|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 \sidecitet*{bibid}#C
-\sidecitet*[postnote]{bibid}#*C
-\sidecitet*[prenote][postnote]{bibid}#*C
+\sidecitet*[postnote%text]{bibid}#*C
+\sidecitet*[prenote%text][postnote%text]{bibid}#*C
 \sidecitet*|%<float offset%>|<%<fixed offset%>>(%<mark%>)!%<color%>![%<prenote%>][%<postnote%>]{%<bibid%>}
 
 # not in main documentation

@@ -28,19 +28,19 @@ apamaxprtauth=%<number%>
 # from apa.cbx
 \apashortdash#*
 \citeresetapa#*
-\fullcitebib[prenote][postnote]{bibid}#*C
-\fullcitebib[postnote]{bibid}#*C
+\fullcitebib[prenote%text][postnote%text]{bibid}#*C
+\fullcitebib[postnote%text]{bibid}#*C
 \fullcitebib{bibid}#*C
-\nptextcite[prenote][postnote]{bibid}#C
-\nptextcite[postnote]{bibid}#C
+\nptextcite[prenote%text][postnote%text]{bibid}#C
+\nptextcite[postnote%text]{bibid}#C
 \nptextcite{bibid}#C
 \nptextcites{bibid}{bibid}#*C
-\nptextcites(post){bibid}{bibid}#*C
-\nptextcites(pre)(post){bibid}{bibid}#*C
-\nptextcites(pre)(post)[post]{bibid}[post]{bibid}#*C
+\nptextcites(post%text){bibid}{bibid}#*C
+\nptextcites(pre%text)(post%text){bibid}{bibid}#*C
+\nptextcites(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
 \nptextcites[post]{bibid}[post]{bibid}#*C
 \nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
 #endif
 
 \AddBibFile{bib file}#*
@@ -49,14 +49,14 @@ apamaxprtauth=%<number%>
 \begin{bibhyphenation}#*
 \end{bibhyphenation}#*
 \mcite{bibid}{bibid}#C
-\mcite(post){bibid}{bibid}#*C
-\mcite(pre)(post){bibid}{bibid}#C
-\mcite(pre)(post)[post]{bibid}[post]{bibid}#*C
+\mcite(post%text){bibid}{bibid}#*C
+\mcite(pre%text)(post%text){bibid}{bibid}#C
+\mcite(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
 \mcite[post]{bibid}[post]{bibid}#*C
 \mcite[pre][post]{bibid}[pre][post]{bibid}#*C
-\mcite(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\mcite(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#C
 
 # deprecated
 \citenobr{bibid}#SC
-\citenobr[postnote]{bibid}#SC
-\citenobr[prenote][postnote]{bibid}#SC
+\citenobr[postnote%text]{bibid}#SC
+\citenobr[prenote%text][postnote%text]{bibid}#SC

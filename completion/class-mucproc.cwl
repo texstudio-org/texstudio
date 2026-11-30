@@ -133,19 +133,19 @@ apamaxprtauth=%<number%>
 # from apa.cbx
 \apashortdash#*
 \citeresetapa#*
-\fullcitebib[prenote][postnote]{bibid}#*C
-\fullcitebib[postnote]{bibid}#*C
+\fullcitebib[prenote%text][postnote%text]{bibid}#*C
+\fullcitebib[postnote%text]{bibid}#*C
 \fullcitebib{bibid}#*C
-\nptextcite[prenote][postnote]{bibid}#C
-\nptextcite[postnote]{bibid}#C
+\nptextcite[prenote%text][postnote%text]{bibid}#C
+\nptextcite[postnote%text]{bibid}#C
 \nptextcite{bibid}#C
 \nptextcites{bibid}{bibid}#*C
-\nptextcites(pre){bibid}{bibid}#*C
-\nptextcites(pre)(post){bibid}{bibid}#*C
-\nptextcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
+\nptextcites(pre%text){bibid}{bibid}#*C
+\nptextcites(pre%text)(post%text){bibid}{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
 \nptextcites[pre]{bibid}[pre]{bibid}#*C
 \nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
 
 # from T1 option of fontenc option of biblatex
 \DH#n
