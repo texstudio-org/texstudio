@@ -1,5 +1,5 @@
 # xlistings package
-# Matthew Bertucci 2026/11/11 for v1.1.1
+# Matthew Bertucci 2026/11/20 for v1.2.0
 
 #include:kvoptions
 #include:etoolbox
@@ -48,6 +48,7 @@ style=%<style%>
 \xlstInlineLead{material}
 \xlsti{language}{code%definition}
 \xlstlangoverride{language}{options%keyvals}
+\xlstLanguageFileAlias{name}{file}
 \xlstmintedwithlangbadge
 \xlstmintedwithoutlangbadge
 \xlstSetFrameRule{length}

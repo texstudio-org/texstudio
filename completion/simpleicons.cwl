@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/11/13 for v16.37.0
+# Matthew Bertucci 2026/11/20 for v16.38.0
 
 #include:iftex
 
@@ -1591,6 +1591,7 @@ kinsta
 kirby
 kit
 kitsu
+kitty
 kiwix
 klarna
 kleinanzeigen
@@ -3087,6 +3088,7 @@ tradingview
 trae
 traefikmesh
 traefikproxy
+trafficdotcv
 trailforks
 trainerroad
 trakt
