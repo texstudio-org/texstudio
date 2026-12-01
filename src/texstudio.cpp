@@ -5233,6 +5233,7 @@ void Texstudio::normalCompletion()
 	switch (type) {
 	case Token::command:
 	case Token::commandUnknown:
+	case Token::definition:
 		if (mCompleterNeedsUpdate) updateCompleter();
 		currentEditorView()->complete(LatexCompleter::CF_FORCE_VISIBLE_LIST);
 		break;
