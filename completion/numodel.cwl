@@ -1,5 +1,5 @@
 # numodel package
-# Matthew Bertucci 2026/11/29 for v0.14.0
+# Matthew Bertucci 2026/11/30 for v0.15.0
 
 #include:amsmath
 #include:amssymb
@@ -63,12 +63,8 @@
 \numodelexportwarn{arg1}{arg2}#S
 \numodelexportwritten{arg}#S
 \numodelmaxiterwarning#S
-\NumodelDefNumCs{arg1}{arg2}{arg3}{arg4}{arg5}#S
-\NumodelDefPreCs{arg1}{arg2}{arg3}{arg4}#S
-\NumodelDefQtyCs{arg1}{arg2}{arg3}{arg4}{arg5}{arg6}#S
 \NumodelNumInput{arg}#S
-\NumodelNumRounded{arg1}{arg2}#S
 \NumodelQtyInput{arg1}{arg2}#S
-\NumodelQtyRounded{arg1}{arg2}{arg3}#S
-\NumodelStartNum{arg1}{arg2}{arg3}{arg4}#S
-\NumodelStartQty{arg1}{arg2}{arg3}{arg4}{arg5}#S
+\NumodelStartNum{arg1}{arg2}{arg3}{arg4}{arg5}#S
+\NumodelStartPre{arg1}{arg2}{arg3}{arg4}#S
+\NumodelStartQty{arg1}{arg2}{arg3}{arg4}{arg5}{arg6}#S
