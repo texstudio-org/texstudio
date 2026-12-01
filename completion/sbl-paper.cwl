@@ -81,17 +81,17 @@ useseries#true,false
 \setuppostnotes#*
 # from sbl.cbx
 \citefullauthor{bibid}#C
-\citefullauthor[postnote]{bibid}#C
-\citefullauthor[prenote][postnote]{bibid}#C
+\citefullauthor[postnote%text]{bibid}#C
+\citefullauthor[prenote%text][postnote%text]{bibid}#C
 \citefullauthor*{bibid}#C
-\citefullauthor*[postnote]{bibid}#C
-\citefullauthor*[prenote][postnote]{bibid}#C
+\citefullauthor*[postnote%text]{bibid}#C
+\citefullauthor*[prenote%text][postnote%text]{bibid}#C
 \Citefullauthor{bibid}#C
-\Citefullauthor[postnote]{bibid}#C
-\Citefullauthor[prenote][postnote]{bibid}#C
+\Citefullauthor[postnote%text]{bibid}#C
+\Citefullauthor[prenote%text][postnote%text]{bibid}#C
 \Citefullauthor*{bibid}#C
-\Citefullauthor*[postnote]{bibid}#C
-\Citefullauthor*[prenote][postnote]{bibid}#C
+\Citefullauthor*[postnote%text]{bibid}#C
+\Citefullauthor*[prenote%text][postnote%text]{bibid}#C
 \citejournal{bibid}#C
 \citeseries{bibid}#C
 \citeshorthand{bibid}#C

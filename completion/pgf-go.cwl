@@ -1,5 +1,5 @@
 # pgf-go package
-# Matthew Bertucci 2026/11/02 for v0.2026.10.30
+# Matthew Bertucci 2026/11/29 for v0.2026.11.27
 
 #include:tikz
 #include:tikzlibrarypatterns
@@ -82,23 +82,32 @@ wainwhite#B
 \begin{pgfgosgf}{name}
 \begin{pgfgosgf}[options%keyvals]{name}
 \end{pgfgosgf}
-\pgfgodefinesgf{name}{file}
+\pgfgocandidates
+\pgfgocandidates[options%keyvals]
 \pgfgodefinesgf[options%keyvals]{name}{file}
-\sgf{file}
-\sgf[options%keyvals]{file}
-\sgfcomment{file}{move}
-\sgfcomment[options%keyvals]{file}{move}
-\sgfinfo{file}{property}
-\sgfinfo[options%keyvals]{file}{property}
-\sgfanimation{file}
-\sgfanimation[options%keyvals]{file}
-\pgfgovariationmove
-\pgfgowinner
+\pgfgodefinesgf{name}{file}
+\pgfgolead
+\pgfgoloss
 \pgfgopoints
-\sgfdiagrams{file}
+\pgfgoprior
+\pgfgovariationmove
+\pgfgovisits
+\pgfgowinner
+\pgfgowinrate
+\sgf[options%keyvals]{file}
+\sgfanimation[options%keyvals]{file}
+\sgfanimation{file}
+\sgfcomment[options%keyvals]{file}{move}
+\sgfcomment{file}{move}
 \sgfdiagrams[options%keyvals]{file}
-\sgfproblem{file}
+\sgfdiagrams{file}
+\sgfgraph[options%keyvals]{file}
+\sgfgraph{file}
+\sgfinfo[options%keyvals]{file}{property}
+\sgfinfo{file}{property}
 \sgfproblem[options%keyvals]{file}
+\sgfproblem{file}
+\sgf{file}
 
 # from pgf-go-territory.sty
 \territory{polygon}

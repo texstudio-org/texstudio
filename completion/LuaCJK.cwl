@@ -1,5 +1,5 @@
 # LuaCJK package
-# Matthew Bertucci 2026/11/12 for v0.0.1
+# Matthew Bertucci 2026/11/29 for v0.1.1
 
 #include:luatex
 #include:fontspec
@@ -37,10 +37,14 @@
 \LuaCJKShipoutHook{code}
 \LuaCJKVerbAddon
 \LuaCJKversion#*
-\newCJKfontfamily[family]{command}[font features%keyvals]{font}#d
+\newCJKfontfamily[family]{command}[font features%keyvals]{font}#*d
+\newCJKfontfamily[family]{command}[font features%keyvals]{font}[font features%keyvals]#Sd
 \newCJKfontfamily[family]{command}{font}#d
-\newCJKfontfamily{command}[font features%keyvals]{font}#d
+\newCJKfontfamily[family]{command}{font}[font features%keyvals]#d
+\newCJKfontfamily{command}[font features%keyvals]{font}#*d
+\newCJKfontfamily{command}[font features%keyvals]{font}[font features%keyvals]#Sd
 \newCJKfontfamily{command}{font}#d
+\newCJKfontfamily{command}{font}[font features%keyvals]#d
 \normalspacedchars{char list}
 \setCJKfallbackfamilyfont{family}[font features%keyvals]{font}#*
 \setCJKfallbackfamilyfont{family}[font features%keyvals]{font}[font features%keyvals]#S

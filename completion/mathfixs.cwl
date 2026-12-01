@@ -1,5 +1,5 @@
 # mathfixs package
-# Matthew Bertucci 2026/03/31 for v1.2
+# Matthew Bertucci 2026/11/29 for v1.2.2
 
 #include:keyval
 
@@ -11,6 +11,7 @@ fracclass=%<class%>
 fracdelimclass=%<class%>
 rfrac
 rfrac=%<command%>
+halves
 vfrac
 vfrac=%<command%>
 vfracclass=%<class%>
@@ -181,6 +182,13 @@ dual=%<command%>
 
 #ifOption:rfrac
 \rfrac{numerator}{denominator}#m
+#endif
+
+#ifOption:halves
+\half#m
+\quarter#m
+\ihalf#m
+\iquarter#m
 #endif
 
 #ifOption:vfrac

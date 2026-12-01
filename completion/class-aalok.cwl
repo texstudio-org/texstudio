@@ -49,8 +49,8 @@
 \aalokDate#S
 \aalokName#S
 \aalokVersion#S
-\citetitleyear[postnote]{bibid}#*C
-\citetitleyear[prenote][postnote]{bibid}#*C
+\citetitleyear[postnote%text]{bibid}#*C
+\citetitleyear[prenote%text][postnote%text]{bibid}#*C
 \citetitleyear{bibid}#*C
 \endparsecomma#S
 \ifखासगीवितरण#*

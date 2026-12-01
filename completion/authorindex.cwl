@@ -24,7 +24,7 @@ withbib
 \aibibcite#*
 \aibibindex{pages}
 \aibibpage{page}
-\aicite[postnote]{bibid}#C
+\aicite[postnote%text]{bibid}#C
 \aicite{bibid}#C
 \aiexplicit#*
 \aifilename{file}#*
