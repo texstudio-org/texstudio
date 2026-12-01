@@ -1896,6 +1896,7 @@ void Texstudio::createStatusBar()
 
 void Texstudio::updateCaption()
 {
+	const bool displayNamesChanged = editors->updateDisplayNames();
 	if (!currentEditorView()) documents.currentDocument = nullptr;
 	else {
 		documents.currentDocument = currentEditorView()->document;
@@ -1910,7 +1911,7 @@ void Texstudio::updateCaption()
 			file = currentEditorView()->displayNameForUI();
 		title = file + " - " + TEXSTUDIO;
 		updateStatusBarEncoding();
-		updateOpenDocumentMenu(true);
+		updateOpenDocumentMenu(!displayNamesChanged);
 		newDocumentLineEnding();
 	}
 	setWindowTitle(title);

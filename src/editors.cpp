@@ -137,7 +137,9 @@ void Editors::insertEditor(LatexEditorView *edView, TxsTabWidget *tabWidget, int
 		}
 		splitter->setSizes(sizes);
 	}
+	edView->m_editors = this;
 	tabWidget->insertEditor(edView, pos, asCurrent);
+	updateDisplayNames();
 	connect(edView, SIGNAL(focusReceived()), this, SLOT(setCurrentEditorFromSender()));
 	if (asCurrent) {
 		setCurrentEditor(edView);
@@ -195,10 +197,65 @@ void Editors::removeEditor(LatexEditorView *edView, TxsTabWidget *tabWidget)
 		}
 	}
 	tabWidget->removeEditor(edView);
+	edView->m_editors.clear();
 	if (tabWidget->isEmpty() && tabWidget != tabGroups[0]) {
 		tabWidget->hide();
 	}
 	if (b) changes->release();
+}
+
+// Refresh from open editors without shortening previously assigned distinguishing prefixes.
+void Editors::updateUniqueDocumentNames()
+{
+    QHash<QString, QString> names;
+    foreach (LatexEditorView *view, editors()) {
+        const QString fileName = view->editor->fileName();
+        if (fileName.isEmpty()) continue;
+        const QString path = QDir::cleanPath(QFileInfo(fileName).absoluteFilePath());
+        names.insert(path, m_uniqueDocumentNames.value(path)); // Count each distinct file only once.
+    }
+    if (names == m_uniqueDocumentNames) return;
+    QHash<QString, int> suffixCounts;
+    for (auto it = names.constBegin(); it != names.constEnd(); ++it) {
+        const QStringList parts = it.key().split('/');
+        for (int i = parts.size() - 1; i >= 0; --i)
+            ++suffixCounts[parts.mid(i).join('/')];
+    }
+    for (auto it = names.begin(); it != names.end(); ++it) {
+        const QStringList parts = it.key().split('/');
+        const QString previous = QDir::fromNativeSeparators(it.value());
+        for (int i = parts.size() - 1; i >= 0; --i) {
+            const QString suffix = parts.mid(i).join('/');
+            if (suffix.size() >= previous.size() && suffixCounts.value(suffix) == 1) {
+                it.value() = QDir::toNativeSeparators(suffix);
+                break;
+            }
+        }
+    }
+    m_uniqueDocumentNames = names;
+}
+
+QString Editors::uniqueDocumentName(const QString &fileName) const
+{
+    return m_uniqueDocumentNames.value(QDir::cleanPath(QFileInfo(fileName).absoluteFilePath()));
+}
+
+bool Editors::updateDisplayNames()
+{
+	updateUniqueDocumentNames();
+	bool changed = false;
+	foreach (TxsTabWidget *group, tabGroups) {
+		for (int i = 0; i < group->count(); ++i) {
+			LatexEditorView *view = qobject_cast<LatexEditorView *>(group->widget(i));
+			if (!view) continue;
+			const QString name = view->displayNameForUI();
+			if (group->tabText(i) != name) {
+				group->setTabText(i, name);
+				changed = true;
+			}
+		}
+	}
+	return changed;
 }
 
 bool Editors::containsEditor(LatexEditorView *edView) const

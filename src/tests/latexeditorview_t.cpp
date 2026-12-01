@@ -3,13 +3,178 @@
 #include "mostQtHeaders.h"
 #include "latexeditorview_t.h"
 #include "latexeditorview.h"
+#include "latexeditorview_config.h"
 #include "latexdocument.h"
 #include "qdocumentcursor.h"
 #include "qdocument.h"
 #include "qeditor.h"
 #include "testutil.h"
+#include "editors.h"
+#include "txstabwidget.h"
 #include <QtTest/QtTest>
 LatexEditorViewTest::LatexEditorViewTest(LatexEditorView* view): edView(view){}
+
+void LatexEditorViewTest::displayNameForUI_data()
+{
+    QTest::addColumn<QString>("file");
+    QTest::addColumn<QString>("otherFile");
+    QTest::addColumn<bool>("hidden");
+    QTest::addColumn<QString>("expected");
+    QTest::newRow("unique") << "book/main.tex" << "slides/intro.tex" << false << "main.tex";
+    QTest::newRow("one directory") << "book/main.tex" << "slides/main.tex" << false << "book/main.tex";
+    QTest::newRow("shared directories") << "book/chapters/main.tex" << "slides/chapters/main.tex"
+        << false << "book/chapters/main.tex";
+    QTest::newRow("ampersands") << "book&notes/main&index.tex" << "slides/main&index.tex"
+        << false << "book&&notes/main&&index.tex";
+    QTest::newRow("hidden document") << "book/main.tex" << "slides/main.tex" << true << "main.tex";
+    QTest::newRow("same path") << "book/main.tex" << "book/main.tex" << false << "main.tex";
+}
+
+void LatexEditorViewTest::displayNameForUI()
+{
+    QFETCH(QString, file);
+    QFETCH(QString, otherFile);
+    QFETCH(bool, hidden);
+    QFETCH(QString, expected);
+    LatexEditorViewConfig config = *edView->getConfig();
+    LatexDocuments documents;
+    LatexDocument other;
+    const QDir base(QDir::temp().absoluteFilePath("txs-display-names"));
+    other.setFileName(base.absoluteFilePath(otherFile));
+    documents.addDocument(&other, hidden);
+    LatexDocument doc;
+    documents.addDocument(&doc);
+    Editors editors;
+    auto *tabs = new TxsTabWidget;
+    editors.addTabWidget(tabs);
+    LatexEditorView otherView(nullptr, &config, &other);
+    otherView.editor->setFileName(base.absoluteFilePath(otherFile));
+    other.setEditorView(&otherView);
+    LatexEditorView view(nullptr, &config, &doc);
+    view.editor->setFileName(base.absoluteFilePath(file));
+    doc.setEditorView(&view);
+    QCOMPARE(view.displayNameForUI(), view.displayName().replace('&', "&&"));
+    editors.addEditor(&view, false);
+    if (!hidden) editors.addEditor(&otherView, false);
+    QCOMPARE(view.displayNameForUI(), QDir::toNativeSeparators(expected));
+    QCOMPARE(tabs->tabText(0), view.displayNameForUI());
+    if (!hidden) editors.removeEditor(&otherView);
+    editors.removeEditor(&view);
+}
+
+void LatexEditorViewTest::displayNameForUIChanges()
+{
+    LatexEditorViewConfig config = *edView->getConfig();
+    LatexDocuments documents;
+    LatexDocument other;
+    const QDir base(QDir::temp().absoluteFilePath("txs-display-names"));
+    LatexDocument doc;
+    documents.addDocument(&doc);
+    Editors editors;
+    auto *tabs = new TxsTabWidget;
+    editors.addTabWidget(tabs);
+    LatexEditorView view(nullptr, &config, &doc);
+    view.editor->setFileName(base.absoluteFilePath("book/main.tex"));
+    doc.setEditorView(&view);
+    editors.addEditor(&view, false);
+    QCOMPARE(view.displayNameForUI(), QString("main.tex"));
+    documents.addDocument(&other);
+    LatexEditorView otherView(nullptr, &config, &other);
+    otherView.editor->setFileName(base.absoluteFilePath("slides/main.tex"));
+    other.setEditorView(&otherView);
+    editors.addEditor(&otherView, false);
+    QCOMPARE(view.displayNameForUI(), QDir::toNativeSeparators("book/main.tex"));
+    QCOMPARE(tabs->tabText(0), view.displayNameForUI());
+    QCOMPARE(tabs->tabText(1), QDir::toNativeSeparators("slides/main.tex"));
+    otherView.editor->setFileName(base.absoluteFilePath("slides/intro.tex"));
+    other.setEditorView(&otherView);
+    editors.updateDisplayNames();
+    QCOMPARE(view.displayNameForUI(), QDir::toNativeSeparators("book/main.tex"));
+    editors.removeEditor(&otherView);
+    editors.updateDisplayNames();
+    QCOMPARE(view.displayNameForUI(), QDir::toNativeSeparators("book/main.tex"));
+
+    // A later collision can require more of the path, but removing it must not shorten the label.
+    otherView.editor->setFileName(base.absoluteFilePath("slides/book/main.tex"));
+    other.setEditorView(&otherView);
+    editors.addEditor(&otherView, false);
+    const QString longerName = QDir::toNativeSeparators("txs-display-names/book/main.tex");
+    QCOMPARE(view.displayNameForUI(), longerName);
+    editors.removeEditor(&otherView);
+    editors.updateDisplayNames();
+    QCOMPARE(view.displayNameForUI(), longerName);
+    QCOMPARE(tabs->tabText(0), longerName);
+    QCOMPARE(otherView.displayNameForUI(), QString("main.tex"));
+
+    view.editor->setFileName(base.absoluteFilePath("book/intro.tex"));
+    doc.setEditorView(&view);
+    editors.updateDisplayNames();
+    QCOMPARE(view.displayNameForUI(), QString("intro.tex"));
+    view.editor->setFileName(QString());
+    doc.setEditorView(&view);
+    editors.updateDisplayNames();
+    const QString untitled = view.displayName().replace('&', "&&");
+    QCOMPARE(view.displayNameForUI(), untitled);
+    QCOMPARE(tabs->tabText(0), untitled);
+    editors.removeEditor(&view);
+}
+
+void LatexEditorViewTest::displayNameForUISplitEditors()
+{
+    LatexEditorViewConfig config = *edView->getConfig();
+    LatexDocuments documents;
+    LatexDocument doc, other;
+    documents.addDocument(&doc);
+    documents.addDocument(&other);
+    Editors editors;
+    auto *left = new TxsTabWidget;
+    auto *right = new TxsTabWidget;
+    editors.addTabWidget(left);
+    editors.addTabWidget(right);
+    const QDir base(QDir::temp().absoluteFilePath("txs-display-names"));
+    LatexEditorView view(nullptr, &config, &doc);
+    view.editor->setFileName(base.absoluteFilePath("book/main.tex"));
+    doc.setEditorView(&view);
+    LatexEditorView otherView(nullptr, &config, &other);
+    otherView.editor->setFileName(base.absoluteFilePath("slides/intro.tex"));
+    other.setEditorView(&otherView);
+    editors.addEditor(&view, false);
+    editors.addEditor(&otherView, false);
+    editors.moveToTabGroup(&otherView, 1, -1);
+    QCOMPARE(left->count(), 1);
+    QCOMPARE(right->count(), 1);
+    QCOMPARE(left->tabText(0), QString("main.tex"));
+    QCOMPARE(right->tabText(0), QString("intro.tex"));
+
+    // A collision across panes must update both labels.
+    otherView.editor->setFileName(base.absoluteFilePath("slides/main.tex"));
+    other.setEditorView(&otherView);
+    editors.updateDisplayNames();
+    const QString bookName = QDir::toNativeSeparators("book/main.tex");
+    const QString slidesName = QDir::toNativeSeparators("slides/main.tex");
+    QCOMPARE(view.displayNameForUI(), bookName);
+    QCOMPARE(otherView.displayNameForUI(), slidesName);
+    QCOMPARE(left->tabText(0), bookName);
+    QCOMPARE(right->tabText(0), slidesName);
+
+    // Move both views between panes without changing their assigned names.
+    editors.moveToTabGroup(&otherView, 0, -1);
+    QCOMPARE(left->count(), 2);
+    QCOMPARE(right->count(), 0);
+    QCOMPARE(left->tabText(left->indexOf(&view)), bookName);
+    QCOMPARE(left->tabText(left->indexOf(&otherView)), slidesName);
+    editors.moveToTabGroup(&view, 1, -1);
+    QCOMPARE(left->tabText(0), slidesName);
+    QCOMPARE(right->tabText(0), bookName);
+    QCOMPARE(view.displayNameForUI(), bookName);
+    QCOMPARE(otherView.displayNameForUI(), slidesName);
+
+    editors.removeEditor(&otherView);
+    editors.updateDisplayNames();
+    QCOMPARE(view.displayNameForUI(), bookName);
+    QCOMPARE(right->tabText(0), bookName);
+    editors.removeEditor(&view);
+}
 
 void LatexEditorViewTest::insertHardLineBreaks_data(){
 	QTest::addColumn<QString>("text");
