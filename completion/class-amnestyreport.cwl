@@ -27,11 +27,11 @@ logo
 nologo
 #endkeyvals
 
-\citep[prenote][postnote]{bibid}#*C
-\citep[postnote]{bibid}#*C
+\citep[prenote%text][postnote%text]{bibid}#*C
+\citep[postnote%text]{bibid}#*C
 \citep{bibid}#*C
-\citet[prenote][postnote]{bibid}#*C
-\citet[postnote]{bibid}#*C
+\citet[prenote%text][postnote%text]{bibid}#*C
+\citet[postnote%text]{bibid}#*C
 \citet{bibid}#*C
 \condensed#S
 AmnestyYellow#B

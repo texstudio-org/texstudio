@@ -1,10 +1,11 @@
 # lua-font-config package
-# Matthew Bertucci 2026/10/19 for v0.1
+# Matthew Bertucci 2026/11/29 for v0.3.1
 
 #include:svn-prov
 #include:lua-unicode-math
 
 \fontconfig{keyvals}
+\fontconfig[font set id]{keyvals}
 
 #keyvals:\fontconfig
 rm=%<family name%>
@@ -19,3 +20,8 @@ math=%<family name%>
 math={%<keyvals%>}
 debug={%<keyvals%>}
 #endkeyvals
+
+\newfontset{id}
+\newfontset[base id]{id}
+\usefontset{id}
+\normalmath

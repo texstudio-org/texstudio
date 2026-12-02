@@ -1,5 +1,5 @@
 # LuaCJKfntef package
-# Matthew Bertucci 2026/11/12 for v0.0.1
+# Matthew Bertucci 2026/11/29 for v0.1.1
 
 #include:LuaCJK
 #include:lua-ul
@@ -29,3 +29,4 @@
 \CJKxout[options%keyvals]{text}
 \CJKxout{text}
 \LuaCJKemdescent
+\LuaCJKfntefsetup{keyvals}

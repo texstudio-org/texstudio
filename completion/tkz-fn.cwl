@@ -1,5 +1,5 @@
 # tkz-fn package
-# Matthew Bertucci 2026/11/04 for v1.01c
+# Matthew Bertucci 2026/11/29 for v1.02c
 
 #include:iftex
 #include:tikz
@@ -49,6 +49,7 @@ fr
 \tkzFnLabelPoints[options%keyvals](point1,point2,...)
 \tkzFnMarkPoints(function)(x values)
 \tkzFnMarkPoints[options%keyvals](function)(x values)
+\tkzFnNbZeros
 \tkzFnParam[%<options%>]{%<x(t)%>}{%<y(t)%>}
 \tkzFnParam{%<x(t)%>}{%<y(t)%>}
 \tkzFnPolar[%<options%>]{%<ρ(t)%>}
@@ -74,3 +75,5 @@ fr
 \tkzFnVLines[options%keyvals]{list}
 \tkzFnVLines{list}
 \tkzFnVLine{list}
+\tkzFnZeros(function)
+\tkzFnZeros[options%keyvals](function)

@@ -106,9 +106,9 @@ noinlinepar
 \langscicheckmark
 \langscicross
 \citegen{bibid}#C
-\citegen[postnote]{bibid}#C
+\citegen[postnote%text]{bibid}#C
 \citeapo{bibid}#C
-\citeapo[postnote]{bibid}#C
+\citeapo[postnote%text]{bibid}#C
 \protectedex{text}
 \largerpage
 \largerpage[factor]

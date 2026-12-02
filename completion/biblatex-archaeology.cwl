@@ -51,160 +51,160 @@ volumeafterseries#true,false
 #endkeyvals
 
 \citeissue{bibid}#C
-\citeissue[postnote]{bibid}#C
-\citeissue[prenote][postnote]{bibid}#C
+\citeissue[postnote%text]{bibid}#C
+\citeissue[prenote%text][postnote%text]{bibid}#C
 
 \fciteissue{bibid}#C
-\fciteissue[postnote]{bibid}#C
-\fciteissue[prenote][postnote]{bibid}#C
+\fciteissue[postnote%text]{bibid}#C
+\fciteissue[prenote%text][postnote%text]{bibid}#C
 
 \pciteissue{bibid}#C
-\pciteissue[postnote]{bibid}#C
-\pciteissue[prenote][postnote]{bibid}#C
+\pciteissue[postnote%text]{bibid}#C
+\pciteissue[prenote%text][postnote%text]{bibid}#C
 
 \citeissues{bibid}{bibid}#C
-\citeissues(pre){bibid}{bibid}#*C
-\citeissues(pre)(post){bibid}{bibid}#C
-\citeissues(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\citeissues[pre]{bibid}[pre]{bibid}#*C
-\citeissues[pre][post]{bibid}[pre][post]{bibid}#*C
-\citeissues(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\citeissues(pre%text){bibid}{bibid}#*C
+\citeissues(pre%text)(post%text){bibid}{bibid}#C
+\citeissues(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\citeissues[pre%text]{bibid}[pre%text]{bibid}#*C
+\citeissues[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\citeissues(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \fciteissues{bibid}{bibid}#C
-\fciteissues(pre){bibid}{bibid}#*C
-\fciteissues(pre)(post){bibid}{bibid}#C
-\fciteissues(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\fciteissues[pre]{bibid}[pre]{bibid}#*C
-\fciteissues[pre][post]{bibid}[pre][post]{bibid}#*C
-\fciteissues(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\fciteissues(pre%text){bibid}{bibid}#*C
+\fciteissues(pre%text)(post%text){bibid}{bibid}#C
+\fciteissues(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\fciteissues[pre%text]{bibid}[pre%text]{bibid}#*C
+\fciteissues[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\fciteissues(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \pciteissues{bibid}{bibid}#C
-\pciteissues(pre){bibid}{bibid}#*C
-\pciteissues(pre)(post){bibid}{bibid}#C
-\pciteissues(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\pciteissues[pre]{bibid}[pre]{bibid}#*C
-\pciteissues[pre][post]{bibid}[pre][post]{bibid}#*C
-\pciteissues(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\pciteissues(pre%text){bibid}{bibid}#*C
+\pciteissues(pre%text)(post%text){bibid}{bibid}#C
+\pciteissues(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\pciteissues[pre%text]{bibid}[pre%text]{bibid}#*C
+\pciteissues[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\pciteissues(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \posscite{bibid}#C
-\posscite[postnote]{bibid}#C
-\posscite[prenote][postnote]{bibid}#C
+\posscite[postnote%text]{bibid}#C
+\posscite[prenote%text][postnote%text]{bibid}#C
 
 \Posscite{bibid}#C
-\Posscite[postnote]{bibid}#C
-\Posscite[prenote][postnote]{bibid}#C
+\Posscite[postnote%text]{bibid}#C
+\Posscite[prenote%text][postnote%text]{bibid}#C
 
 \posscites{bibid}{bibid}#C
-\posscites(pre){bibid}{bibid}#*C
-\posscites(pre)(post){bibid}{bibid}#C
-\posscites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\posscites[pre]{bibid}[pre]{bibid}#*C
-\posscites[pre][post]{bibid}[pre][post]{bibid}#*C
-\posscites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\posscites(pre%text){bibid}{bibid}#*C
+\posscites(pre%text)(post%text){bibid}{bibid}#C
+\posscites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\posscites[pre%text]{bibid}[pre%text]{bibid}#*C
+\posscites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\posscites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \Posscites{bibid}{bibid}#C
-\Posscites(pre){bibid}{bibid}#*C
-\Posscites(pre)(post){bibid}{bibid}#C
-\Posscites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\Posscites[pre]{bibid}[pre]{bibid}#*C
-\Posscites[pre][post]{bibid}[pre][post]{bibid}#*C
-\Posscites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\Posscites(pre%text){bibid}{bibid}#*C
+\Posscites(pre%text)(post%text){bibid}{bibid}#C
+\Posscites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\Posscites[pre%text]{bibid}[pre%text]{bibid}#*C
+\Posscites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\Posscites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \shortformcite{bibid}#C
-\shortformcite[postnote]{bibid}#C
-\shortformcite[prenote][postnote]{bibid}#C
+\shortformcite[postnote%text]{bibid}#C
+\shortformcite[prenote%text][postnote%text]{bibid}#C
 
 \shortformcites{bibid}{bibid}#C
-\shortformcites(pre){bibid}{bibid}#*C
-\shortformcites(pre)(post){bibid}{bibid}#C
-\shortformcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\shortformcites[pre]{bibid}[pre]{bibid}#*C
-\shortformcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\shortformcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\shortformcites(pre%text){bibid}{bibid}#*C
+\shortformcites(pre%text)(post%text){bibid}{bibid}#C
+\shortformcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\shortformcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\shortformcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\shortformcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \sfcite{bibid}#C
-\sfcite[postnote]{bibid}#C
-\sfcite[prenote][postnote]{bibid}#C
+\sfcite[postnote%text]{bibid}#C
+\sfcite[prenote%text][postnote%text]{bibid}#C
 
 \sfcites{bibid}{bibid}#C
-\sfcites(pre){bibid}{bibid}#*C
-\sfcites(pre)(post){bibid}{bibid}#C
-\sfcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\sfcites[pre]{bibid}[pre]{bibid}#*C
-\sfcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\sfcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\sfcites(pre%text){bibid}{bibid}#*C
+\sfcites(pre%text)(post%text){bibid}{bibid}#C
+\sfcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\sfcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\sfcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\sfcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \reviewcite{bibid}#C
-\reviewcite[postnote]{bibid}#C
-\reviewcite[prenote][postnote]{bibid}#C
+\reviewcite[postnote%text]{bibid}#C
+\reviewcite[prenote%text][postnote%text]{bibid}#C
 
 \previewcite{bibid}#C
-\previewcite[postnote]{bibid}#C
-\previewcite[prenote][postnote]{bibid}#C
+\previewcite[postnote%text]{bibid}#C
+\previewcite[prenote%text][postnote%text]{bibid}#C
 
 \textreviewcite{bibid}#C
-\textreviewcite[postnote]{bibid}#C
-\textreviewcite[prenote][postnote]{bibid}#C
+\textreviewcite[postnote%text]{bibid}#C
+\textreviewcite[prenote%text][postnote%text]{bibid}#C
 
 \Reviewcite{bibid}#C
-\Reviewcite[postnote]{bibid}#C
-\Reviewcite[prenote][postnote]{bibid}#C
+\Reviewcite[postnote%text]{bibid}#C
+\Reviewcite[prenote%text][postnote%text]{bibid}#C
 
 \Previewcite{bibid}#C
-\Previewcite[postnote]{bibid}#C
-\Previewcite[prenote][postnote]{bibid}#C
+\Previewcite[postnote%text]{bibid}#C
+\Previewcite[prenote%text][postnote%text]{bibid}#C
 
 \Textreviewcite{bibid}#C
-\Textreviewcite[postnote]{bibid}#C
-\Textreviewcite[prenote][postnote]{bibid}#C
+\Textreviewcite[postnote%text]{bibid}#C
+\Textreviewcite[prenote%text][postnote%text]{bibid}#C
 
 \reviewcites{bibid}{bibid}#C
-\reviewcites(pre){bibid}{bibid}#*C
-\reviewcites(pre)(post){bibid}{bibid}#C
-\reviewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\reviewcites[pre]{bibid}[pre]{bibid}#*C
-\reviewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\reviewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\reviewcites(pre%text){bibid}{bibid}#*C
+\reviewcites(pre%text)(post%text){bibid}{bibid}#C
+\reviewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\reviewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\reviewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\reviewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \previewcites{bibid}{bibid}#C
-\previewcites(pre){bibid}{bibid}#*C
-\previewcites(pre)(post){bibid}{bibid}#C
-\previewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\previewcites[pre]{bibid}[pre]{bibid}#*C
-\previewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\previewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\previewcites(pre%text){bibid}{bibid}#*C
+\previewcites(pre%text)(post%text){bibid}{bibid}#C
+\previewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\previewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\previewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\previewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \textreviewcites{bibid}{bibid}#C
-\textreviewcites(pre){bibid}{bibid}#*C
-\textreviewcites(pre)(post){bibid}{bibid}#C
-\textreviewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\textreviewcites[pre]{bibid}[pre]{bibid}#*C
-\textreviewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\textreviewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\textreviewcites(pre%text){bibid}{bibid}#*C
+\textreviewcites(pre%text)(post%text){bibid}{bibid}#C
+\textreviewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\textreviewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\textreviewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\textreviewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \Reviewcites{bibid}{bibid}#C
-\Reviewcites(pre){bibid}{bibid}#*C
-\Reviewcites(pre)(post){bibid}{bibid}#C
-\Reviewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\Reviewcites[pre]{bibid}[pre]{bibid}#*C
-\Reviewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\Reviewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\Reviewcites(pre%text){bibid}{bibid}#*C
+\Reviewcites(pre%text)(post%text){bibid}{bibid}#C
+\Reviewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\Reviewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\Reviewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\Reviewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \Previewcites{bibid}{bibid}#C
-\Previewcites(pre){bibid}{bibid}#*C
-\Previewcites(pre)(post){bibid}{bibid}#C
-\Previewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\Previewcites[pre]{bibid}[pre]{bibid}#*C
-\Previewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\Previewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\Previewcites(pre%text){bibid}{bibid}#*C
+\Previewcites(pre%text)(post%text){bibid}{bibid}#C
+\Previewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\Previewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\Previewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\Previewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \Textreviewcites{bibid}{bibid}#C
-\Textreviewcites(pre){bibid}{bibid}#*C
-\Textreviewcites(pre)(post){bibid}{bibid}#C
-\Textreviewcites(pre)(post)[pre]{bibid}[pre]{bibid}#*C
-\Textreviewcites[pre]{bibid}[pre]{bibid}#*C
-\Textreviewcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\Textreviewcites(pre)(post)[pre][post]{bibid}[pre][post]{bibid}#C
+\Textreviewcites(pre%text){bibid}{bibid}#*C
+\Textreviewcites(pre%text)(post%text){bibid}{bibid}#C
+\Textreviewcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\Textreviewcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\Textreviewcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\Textreviewcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 
 \DefineGenitiveApostropheChars{language}{csv}
 \DeclareGenitiveApostropheChars{csv}

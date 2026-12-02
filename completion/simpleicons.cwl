@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/10/30 for v16.36.0
+# Matthew Bertucci 2026/11/20 for v16.38.0
 
 #include:iftex
 
@@ -1591,6 +1591,7 @@ kinsta
 kirby
 kit
 kitsu
+kitty
 kiwix
 klarna
 kleinanzeigen
@@ -1997,6 +1998,7 @@ netlify
 nette
 netto
 neutralinojs
+newapi
 newbalance
 newegg
 newgrounds
@@ -2077,6 +2079,7 @@ obsidian
 obsstudio
 obtainium
 ocaml
+oceanbase
 oclc
 oclif
 octanerender
@@ -3085,6 +3088,7 @@ tradingview
 trae
 traefikmesh
 traefikproxy
+trafficdotcv
 trailforks
 trainerroad
 trakt
@@ -3459,6 +3463,7 @@ zigbee
 zigbee2mqtt
 ziggo
 zilch
+zilliz
 zillow
 zingat
 zod
