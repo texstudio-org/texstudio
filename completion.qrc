@@ -519,6 +519,7 @@
 <file>completion/bytefield.cwl</file>
 <file>completion/byzantinemusic.cwl</file>
 <file>completion/cabin.cwl</file>
+<file>completion/cadcube.cwl</file>
 <file>completion/cahierprof.cwl</file>
 <file>completion/caladea.cwl</file>
 <file>completion/calcage.cwl</file>
@@ -2147,6 +2148,7 @@
 <file>completion/keyvaltable.cwl</file>
 <file>completion/Kinigcap.cwl</file>
 <file>completion/kix.cwl</file>
+<file>completion/kleinbottle.cwl</file>
 <file>completion/knitting.cwl</file>
 <file>completion/knowledge.cwl</file>
 <file>completion/knufakelogo.cwl</file>
@@ -3699,6 +3701,7 @@
 <file>completion/stex-tikzinput.cwl</file>
 <file>completion/stfloats.cwl</file>
 <file>completion/stickstootext.cwl</file>
+<file>completion/stickyflow.cwl</file>
 <file>completion/stix2.cwl</file>
 <file>completion/stmaryrd.cwl</file>
 <file>completion/stocksize.cwl</file>
