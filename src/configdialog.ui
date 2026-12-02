@@ -344,6 +344,16 @@
                     </item>
                    </widget>
                   </item>
+                  <item row="11" column="0" colspan="4">
+                   <widget class="QCheckBox" name="checkBoxWrapEditorTabs">
+                    <property name="text">
+                     <string>Wrap editor tabs into multiple rows</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Show additional rows instead of scroll buttons when editor tabs do not fit. Each split editor view wraps independently.</string>
+                    </property>
+                   </widget>
+                  </item>
                  </layout>
                 </widget>
                </item>
@@ -3602,9 +3612,9 @@ them here.</string>
                     <property name="toolTip">
                      <string>AI model to use for responses. You can type custom model names for any provider.
 Examples:
-• Perplexity: sonar, sonar-pro, sonar-deep-research  
+• Perplexity: sonar, sonar-pro, sonar-deep-research
 • Gemini: gemini-2.5-pro, gemini-2.5-flash
-• Claude: claude-opus-4-0, claude-sonnet-4-0	
+• Claude: claude-opus-4-0, claude-sonnet-4-0
 • Local: deepseek-r1, llama3.3</string>
                     </property>
                     <item>

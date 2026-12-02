@@ -727,6 +727,7 @@ ConfigManager::ConfigManager(QObject *parent): QObject (parent),
 
     registerOption("GUI/Style", &modernStyle, defaultStyle, &pseudoDialog->comboBoxInterfaceModernStyle);
 	registerOption("GUI/Icon Theme", &iconTheme, 0, &pseudoDialog->comboBoxInterfaceIconTheme);
+	registerOption("GUI/Wrap Editor Tabs", &editorConfig->wrapEditorTabs, false, &pseudoDialog->checkBoxWrapEditorTabs);
 #if defined Q_WS_X11 || defined Q_OS_LINUX
 	interfaceFontFamily = "<later>";
 	interfaceStyle = "<later>";

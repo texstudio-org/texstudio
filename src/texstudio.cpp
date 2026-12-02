@@ -14,10 +14,10 @@
 
 #include <csignal>
 #include <cstdlib>
+#include <QAtomicInt>
 #ifndef Q_OS_WIN
 #include <unistd.h>
 #endif
-#include <QAtomicInt>
 #include "texstudio.h"
 #include "latexeditorview.h"
 
@@ -295,6 +295,7 @@ Texstudio::Texstudio(QWidget *parent, Qt::WindowFlags flags, QSplashScreen *spla
 	TxsTabWidget *rightEditors = new TxsTabWidget(this);
     rightEditors->setInterfaceStyle(configManager.interfaceStyle);
 	editors->addTabWidget(rightEditors);
+	editors->setMultiRowTabs(configManager.editorConfig->wrapEditorTabs);
 
     connect(&documents, SIGNAL(docToHide(LatexEditorView*)), editors, SLOT(removeEditor(LatexEditorView*)));
 	connect(editors, SIGNAL(currentEditorChanged()), SLOT(currentEditorChanged()));
@@ -7745,6 +7746,7 @@ void Texstudio::generalOptions()
         QApplication::setOverrideCursor(Qt::WaitCursor);
 
         configManager.editorConfig->settingsChanged();
+        editors->setMultiRowTabs(configManager.editorConfig->wrapEditorTabs);
 
         spellerManager.setDictPaths(configManager.parseDirList(configManager.spellDictDir));
         spellerManager.setDefaultSpeller(configManager.spellLanguage);

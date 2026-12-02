@@ -573,6 +573,11 @@ void Editors::updatePalette()
     }
 }
 
+void Editors::setMultiRowTabs(bool enabled)
+{
+	foreach (TxsTabWidget *group, tabGroups) group->setMultiRow(enabled);
+}
+
 /*!
  * Move the editor to the given tabWidget at position targetIndex (if < 0, append).
  */
@@ -590,7 +595,6 @@ void Editors::moveToTabGroup(LatexEditorView *edView, TxsTabWidget *target, int 
 		int currentIndex = target->indexOf(edView);
 		if (currentIndex != targetIndex) {  // nothing todo otherwise
 			target->moveTab(target->indexOf(edView), targetIndex);
-			emit editorsReordered();
 		}
 	} else {
 		bool b = changes->block();

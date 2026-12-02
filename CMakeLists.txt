@@ -283,6 +283,7 @@ if(${TEXSTUDIO_ENABLE_TESTS})
 		src/tests/aichatassistant_t.h
 		src/tests/buildmanager_t.h
 		src/tests/codesnippet_t.h
+		src/tests/editortabbar_t.h
 		src/tests/encoding_t.h
 		src/tests/execprogram_t.h
 		src/tests/git_t.h
@@ -316,6 +317,7 @@ if(${TEXSTUDIO_ENABLE_TESTS})
 	)
 	set(SOURCE_FILES ${SOURCE_FILES}
 		src/tests/codesnippet_t.cpp
+		src/tests/editortabbar_t.cpp
 		src/tests/encoding_t.cpp
 		src/tests/execprogram_t.cpp
 		src/tests/git_t.cpp

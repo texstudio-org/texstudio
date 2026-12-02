@@ -2,6 +2,7 @@
 #define Header_TxStab_Widget
 
 #include "mostQtHeaders.h"
+#include "editortabbar.h"
 
 class LatexEditorView;
 
@@ -27,6 +28,8 @@ public:
 	bool currentEditorViewIsLast() const;
 
     void setInterfaceStyle(const QString style);
+	void setMultiRow(bool enabled);
+	void setTabToolTip(int index, const QString &text);
 
 signals:
 	void tabMoved(int from, int to);
@@ -57,6 +60,7 @@ protected slots:
 private slots:
 	void currentTabAboutToChange(int from, int to);
     void onTabCloseRequest(int i);
+	void forwardTabBarContextMenu(const QPoint &point);
 
 private:
 	bool m_active;
@@ -64,19 +68,5 @@ private:
 };
 Q_DECLARE_METATYPE(TxsTabWidget *)
 
-
-class ChangeAwareTabBar : public QTabBar
-{
-	Q_OBJECT
-public:
-
-signals:
-	void currentTabAboutToChange(int from, int to);
-	void tabLeftClicked();
-	void middleMouseButtonPressed(int tabNr);
-
-protected:
-	virtual void mousePressEvent(QMouseEvent *event);
-};
 
 #endif // TXSTABWIDGET_H
