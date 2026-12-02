@@ -1098,6 +1098,7 @@
 <file>completion/codelisting.cwl</file>
 <file>completion/codemwe.cwl</file>
 <file>completion/codesection.cwl</file>
+<file>completion/codeverbatim.cwl</file>
 <file>completion/coelacanth.cwl</file>
 <file>completion/coffeestains.cwl</file>
 <file>completion/collargs.cwl</file>
