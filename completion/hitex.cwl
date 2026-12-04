@@ -1,18 +1,24 @@
 # hitex format
 # Matthew Bertucci 2026/11/17 for v2.0
 
-\HINTversion#*
-\HINTminorversion#*
-\HiTeXversion#*
-\HINTimage %<= <name> <width> <height>%>#*
-\HINTstartlink %<<destination>%>#*
-\HINTendlink#*
+\HINTafter %<= %>{%<vertical list%>}#*
+\HINTbefore %<= %>{%<vertical list%>}#*
+\HINTcolor#*
+\HINTdefaultcolor#*
+\HINTdefaultlinkcolor#*
 \HINTdest %<<label> <placement>%>#*
+\HINTendcolor#*
+\HINTendlink#*
+\HINTimage %<= <name> <width> <height>%>#*
+\HINTlinkcolor#*
+\HINTminorversion#*
 \HINToutline %<<destination> <depth>%> {%<horizontal list%>}#*
 \HINTsetpage %<<integer> = <name> <priority> <width> <height>%> {%<vertical list%>}#*
+\HINTsetstream#*
+\HINTstartlink %<<destination>%>#*
 \HINTstream %<<integer>%>#*
-\HINTbefore %<= %>{%<vertical list%>}#*
-\HINTafter %<= %>{%<vertical list%>}#*
+\HINTversion#*
+\HiTeXversion#*
 
 \Udelcode#*
 \Udelcodenum#*
