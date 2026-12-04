@@ -1,5 +1,5 @@
 # ctexbeamer class
-# Matthew Bertucci 2026/06/25 for v2.6.0
+# Matthew Bertucci 2026/12/03 for v2.6.6
 
 # does not actually load ctex, but defines all the same commands
 #include:ctex
@@ -18,6 +18,7 @@ punct=#quanjiao,banjiao,kaiming,CCT,plain
 space=#true,false,auto
 autoindent=
 experiment/font-size-system=#word,letterpress,%<自定义名称%>
+engine=%<engine%>
 # options passed to beamer class
 usepdftitle#true,false
 envcountsect

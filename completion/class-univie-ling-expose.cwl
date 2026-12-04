@@ -1,5 +1,5 @@
 # univie-ling-expose class
-# Matthew Bertucci 2024/06/28 for v.2.6
+# Matthew Bertucci 2026/12/03 for v.2.10
 
 #include:class-scrartcl
 #include:array
@@ -28,16 +28,16 @@
 
 #keyvals:\documentclass/univie-ling-expose#c
 all#true,false
-biblatex#true,false
 apa#true,false
+biblatex#true,false
 caption#true,false
-ref#true,false
 covington#true,false
 draftmark=#true,false,firstpage
+fontenc={%<enc1,enc2,...%>}
+fonts=#ps,otf,none
 microtype#true,false
 polyglossia#true,false
-fonts=#ps,otf,none
-fontenc={%<enc1,enc2,...%>}
+ref#true,false
 #endkeyvals
 
 #ifOption:apa
@@ -70,10 +70,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def
@@ -175,10 +175,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def

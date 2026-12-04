@@ -1,5 +1,5 @@
 # cancel.cwl
-# Edson 27-12-2010; Matthew Bertucci 27-8-2021
+# Edson 27-12-2010; Matthew Bertucci 03-12-2026
 
 #keyvals:\usepackage/cancel#c
 samesize
@@ -10,9 +10,10 @@ overlap
 thicklines
 #endkeyvals
 
-\cancel{expression}#m
-\bcancel{expression}#m
-\xcancel{expression}#m
+\cancel{expression}
+\bcancel{expression}
+\xcancel{expression}
+\hcancel{expression}
 \cancelto{value}{expression}#m
 
 \CancelColor#*
