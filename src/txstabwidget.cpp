@@ -341,3 +341,52 @@ void ChangeAwareTabBar::mousePressEvent(QMouseEvent *event)
 		emit tabLeftClicked();
 	}
 }
+
+void ChangeAwareTabBar::resizeEvent(QResizeEvent *event)
+{
+	const int newW = event->size().width();
+	const int cur = currentIndex();
+	const int curTabWidth = (cur >= 0) ? tabRect(cur).width() : 0;
+	const int collapseThreshold = curTabWidth + 45;
+
+	if (cur >= 0 && curTabWidth > 0 && newW < collapseThreshold && m_savedActiveTabLeft < 0) {
+		m_savedActiveTabLeft = tabRect(cur).left();
+		m_savedIndex = cur;
+	}
+
+	QTabBar::resizeEvent(event);
+
+	if (cur >= 0 && curTabWidth > 0 && newW < collapseThreshold) {
+		// Wenn Qt den Tab wieder an x = 0 zurückgeschnappt hat, rechten Rand bündig
+		// an den Scroll-Buttons ausrichten -> Tab wandert nach links raus, Close-Button bleibt sichtbar
+		if (tabRect(cur).left() >= 0 && cur > 0) {
+			const QSignalBlocker blocker(this);
+			setCurrentIndex(0);
+			setCurrentIndex(cur);
+		}
+		return;
+	}
+
+	if (m_savedActiveTabLeft >= 0) {
+		const int savedLeft = m_savedActiveTabLeft;
+		const int savedIdx = m_savedIndex;
+		m_savedActiveTabLeft = -1;
+		m_savedIndex = -1;
+
+		QTimer::singleShot(0, this, [this, savedLeft, savedIdx]() {
+			const int current = currentIndex();
+			if (current <= 0 || count() <= 1) return;
+
+			const QSignalBlocker blocker(this);
+			setCurrentIndex(0);
+			setCurrentIndex(current);
+
+			if (current == savedIdx) {
+				for (int next = current + 1; next < count() && tabRect(current).left() > savedLeft; ++next) {
+					setCurrentIndex(next);
+				}
+				setCurrentIndex(current);
+			}
+		});
+	}
+}
