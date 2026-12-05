@@ -1,17 +1,18 @@
 # gyoudori package
-# Matthew Bertucci 2026/10/29 for v20261026.0
+# Matthew Bertucci 2026/12/04 for v20261204.0
 
 #keyvals:\usepackage/gyoudori#c
-displaymath#true,false
-float#true,false
-indent#true,false
-floatsep=##L
-textfloatsep=##L
-intextsep=##L
 dblfloatsep=##L
 dbltextfloatsep=##L
-overflow=#warning,error
+displaymath#true,false
+displaymathbreak#true,false
 displaymathextra=%<integer%>
+float#true,false
+floatsep=##L
+indent#true,false
+intextsep=##L
+overflow=#warning,error
+textfloatsep=##L
 #endkeyvals
 
 \begin{gyoudori}{lines}

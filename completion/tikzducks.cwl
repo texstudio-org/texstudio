@@ -1,5 +1,5 @@
 # tikzducks package
-# Matthew Bertucci 2025/12/17 for v2.2
+# Matthew Bertucci 2026/12/04 for v2.3
 
 #include:tikz
 #include:tikzlibrarypatterns.meta
@@ -238,6 +238,8 @@ present=#%color
 present top=#%color
 present bottom=#%color
 present ribbon=#%color
+wheels
+wheels=#%color
 name=%<name%>
 stripes
 stripes={%<code%>}
