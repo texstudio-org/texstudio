@@ -1897,6 +1897,7 @@ void Texstudio::createStatusBar()
 
 void Texstudio::updateCaption()
 {
+	const bool displayNamesChanged = editors->updateDisplayNames();
 	if (!currentEditorView()) documents.currentDocument = nullptr;
 	else {
 		documents.currentDocument = currentEditorView()->document;
@@ -1908,10 +1909,10 @@ void Texstudio::updateCaption()
 	} else {
 		QString file = QDir::toNativeSeparators(getCurrentFileName());
 		if (file.isEmpty())
-			file = currentEditorView()->displayNameForUI();
+			file = editors->displayNameForUI(currentEditorView());
 		title = file + " - " + TEXSTUDIO;
 		updateStatusBarEncoding();
-		updateOpenDocumentMenu(true);
+		updateOpenDocumentMenu(!displayNamesChanged);
 		newDocumentLineEnding();
 	}
 	setWindowTitle(title);
@@ -8310,7 +8311,7 @@ void Texstudio::updateOpenDocumentMenu(bool localChange)
 		if (!menu) return;
 		foreach (QAction *act, menu->actions()) {
 			if (edView == act->data().value<LatexEditorView *>()) {
-				act->setText(edView->displayNameForUI());
+				act->setText(editors->displayNameForUI(edView));
 				//qDebug() << "local SUCCESS" << act->text() << edView->displayName();
 				return;
 			}
@@ -8321,7 +8322,7 @@ void Texstudio::updateOpenDocumentMenu(bool localChange)
 	QStringList names;
 	QList<QVariant> data;
 	foreach (LatexEditorView *edView, editors->editors()) {
-		names << edView->displayNameForUI();
+		names << editors->displayNameForUI(edView);
 		data << QVariant::fromValue<LatexEditorView *>(edView);
 	}
 	//qDebug() << "complete" << names;

@@ -138,6 +138,7 @@ void Editors::insertEditor(LatexEditorView *edView, TxsTabWidget *tabWidget, int
 		splitter->setSizes(sizes);
 	}
 	tabWidget->insertEditor(edView, pos, asCurrent);
+	updateDisplayNames();
 	connect(edView, SIGNAL(focusReceived()), this, SLOT(setCurrentEditorFromSender()));
 	if (asCurrent) {
 		setCurrentEditor(edView);
@@ -199,6 +200,70 @@ void Editors::removeEditor(LatexEditorView *edView, TxsTabWidget *tabWidget)
 		tabWidget->hide();
 	}
 	if (b) changes->release();
+}
+
+// Refresh from open editors without shortening previously assigned distinguishing prefixes.
+void Editors::updateUniqueDocumentNames()
+{
+    QHash<QString, QString> names;
+    foreach (LatexEditorView *view, editors()) {
+        const QString fileName = view->editor->fileName();
+        if (fileName.isEmpty()) continue;
+        const QString path = QDir::cleanPath(QFileInfo(fileName).absoluteFilePath());
+        names.insert(path, m_uniqueDocumentNames.value(path)); // Count each distinct file only once.
+    }
+    if (names == m_uniqueDocumentNames) return;
+    QHash<QString, int> suffixCounts;
+    for (auto it = names.constBegin(); it != names.constEnd(); ++it) {
+        const QStringList parts = it.key().split('/');
+        for (int i = parts.size() - 1; i >= 0; --i)
+            ++suffixCounts[parts.mid(i).join('/')];
+    }
+    for (auto it = names.begin(); it != names.end(); ++it) {
+        const QStringList parts = it.key().split('/');
+        const QString previous = QDir::fromNativeSeparators(it.value());
+        for (int i = parts.size() - 1; i >= 0; --i) {
+            const QString suffix = parts.mid(i).join('/');
+            if (suffix.size() >= previous.size() && suffixCounts.value(suffix) == 1) {
+                it.value() = QDir::toNativeSeparators(suffix);
+                break;
+            }
+        }
+    }
+    m_uniqueDocumentNames = names;
+}
+
+/*!
+ * Returns a UI label with escaped ampersands and a distinguishing path suffix
+ * for files whose names have collided with another open document.
+ */
+QString Editors::displayNameForUI(const LatexEditorView *view) const
+{
+	QString name;
+	if (!view->editor->fileName().isEmpty()) {
+		const QString path = QDir::cleanPath(QFileInfo(view->editor->fileName()).absoluteFilePath());
+		name = m_uniqueDocumentNames.value(path);
+	}
+	if (name.isEmpty()) name = view->displayName();
+	return name.replace('&', "&&");
+}
+
+bool Editors::updateDisplayNames()
+{
+	updateUniqueDocumentNames();
+	bool changed = false;
+	foreach (TxsTabWidget *group, tabGroups) {
+		for (int i = 0; i < group->count(); ++i) {
+			LatexEditorView *view = qobject_cast<LatexEditorView *>(group->widget(i));
+			Q_ASSERT(view);
+			const QString name = displayNameForUI(view);
+			if (group->tabText(i) != name) {
+				group->setTabText(i, name);
+				changed = true;
+			}
+		}
+	}
+	return changed;
 }
 
 bool Editors::containsEditor(LatexEditorView *edView) const
@@ -392,7 +457,7 @@ void Editors::tabBarContextMenu(const QPoint &point)
 	QMenu menu;
 	QAction *act;
 	foreach (LatexEditorView *edView, editors()) {
-		act = menu.addAction(edView->displayNameForUI());
+		act = menu.addAction(displayNameForUI(edView));
 		act->setData(QVariant::fromValue<LatexEditorView *>(edView));
 		connect(act, SIGNAL(triggered()), SLOT(setCurrentEditorFromAction()));
 	}

@@ -39,6 +39,8 @@ public:
     void moveAllToGroupZeroifEmpty();
     bool getSplitVertical();
     void updatePalette();
+	QString displayNameForUI(const LatexEditorView *view) const;
+	bool updateDisplayNames();
 
 signals:
 	void currentEditorChanged();
@@ -74,6 +76,8 @@ protected:
 	TxsTabWidget *tabWidgetFromEditor(LatexEditorView *edView) const;
 
 private:
+	void updateUniqueDocumentNames();
+	QHash<QString, QString> m_uniqueDocumentNames;
 	MiniSplitter *splitter;
 	QList<TxsTabWidget *> tabGroups;
 	int currentGroupIndex;
