@@ -1241,31 +1241,34 @@ can be used to execute the script when the corresponding event occurs:</p>
 <tr class="row-even"><td><p>?txs-start</p></td>
 <td><p>TeXstudio is started.</p></td>
 </tr>
-<tr class="row-odd"><td><p>?new-file</p></td>
+<tr class="row-odd"><td><p>?txs-quit</p></td>
+<td><p>TeXstudio is closed.</p></td>
+</tr>
+<tr class="row-even"><td><p>?new-file</p></td>
 <td><p>A new file is created</p></td>
 </tr>
-<tr class="row-even"><td><p>?new-from-template</p></td>
+<tr class="row-odd"><td><p>?new-from-template</p></td>
 <td><p>A new file is created from a template</p></td>
 </tr>
-<tr class="row-odd"><td><p>?load-file</p></td>
+<tr class="row-even"><td><p>?load-file</p></td>
 <td><p>A file is loaded</p></td>
 </tr>
-<tr class="row-even"><td><p>?load-this-file</p></td>
+<tr class="row-odd"><td><p>?load-this-file</p></td>
 <td><p>The file containing the macro is loaded (only makes sense, if the script is defined as <a class="reference internal" href="#advanced-header-usage">magic comment</a>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>?save-file</p></td>
+<tr class="row-even"><td><p>?save-file</p></td>
 <td><p>A file is saved</p></td>
 </tr>
-<tr class="row-even"><td><p>?close-file</p></td>
+<tr class="row-odd"><td><p>?close-file</p></td>
 <td><p>A file is closed</p></td>
 </tr>
-<tr class="row-odd"><td><p>?master-changed</p></td>
+<tr class="row-even"><td><p>?master-changed</p></td>
 <td><p>A document is un/defined as master document</p></td>
 </tr>
-<tr class="row-even"><td><p>?after-typeset</p></td>
+<tr class="row-odd"><td><p>?after-typeset</p></td>
 <td><p>A latex-like command has ended</p></td>
 </tr>
-<tr class="row-odd"><td><p>?after-command-run</p></td>
+<tr class="row-even"><td><p>?after-command-run</p></td>
 <td><p>A command run has ended (e.g. a compile command that calls latex twice and opens the viewer, will trigger this event once, but after-typeset twice)</p></td>
 </tr>
 </tbody>

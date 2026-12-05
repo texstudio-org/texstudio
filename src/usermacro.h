@@ -15,7 +15,7 @@ public:
 	                      ST_REGEX = 1, ST_TXS_START = 2,
 	                      ST_NEW_FILE = 4, ST_NEW_FROM_TEMPLATE = 8, ST_LOAD_FILE = 0x10, ST_LOAD_THIS_FILE = 0x20,
 	                      ST_FILE_SAVED = 0x40, ST_FILE_CLOSED = 0x80, ST_MASTER_CHANGED = 0x100,
-	                      ST_AFTER_TYPESET = 0x200, ST_AFTER_COMMAND_RUN = 0x400
+                          ST_AFTER_TYPESET = 0x200, ST_AFTER_COMMAND_RUN = 0x400,ST_TXS_QUIT = 0x800
 	                    };
     enum Type { Snippet, Environment, Script, AIQuery };
 

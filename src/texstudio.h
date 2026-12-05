@@ -804,6 +804,7 @@ signals:
 	void infoFileSaved(const QString &filename,const int checkin = 0); ///< signal that a file has been saved. Used for scripts as trigger.
 	void infoFileClosed(); ///< signal that a file has been closed. Used for scripts as trigger.
 	void infoAfterTypeset(); ///< signal that a file has been compiled. Used for scripts as trigger.
+    void infoTxsQuit(); ///< signal that txs is about to quit. Used for scripts as trigger.
 	void imgPreview(const QString &fn);
 };
 

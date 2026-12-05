@@ -706,6 +706,7 @@ can be used to execute the script when the corresponding event occurs:
 | Special Trigger | Executed on Event |
 |  --- | --- |
 |  ?txs-start  | TeXstudio is started. |
+|  ?txs-quit  | TeXstudio is closed. |
 |  ?new-file   | A new file is created |
 |  ?new-from-template | A new file is created from a template |
 |  ?load-file  | A file is loaded |

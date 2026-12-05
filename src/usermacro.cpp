@@ -55,6 +55,7 @@ void Macro::init(const QString &nname, Macro::Type ntype, const QString &ntag, c
 		foreach (const QString &x, sl) {
 			QString t = x.trimmed();
 			if (t == "?txs-start") triggers |= ST_TXS_START;
+            else if (t == "?txs-quit") triggers |= ST_TXS_QUIT;
 			else if (t == "?new-file") triggers |= ST_NEW_FILE;
 			else if (t == "?new-from-template") triggers |= ST_NEW_FROM_TEMPLATE;
 			else if (t == "?load-file") triggers |= ST_LOAD_FILE;

@@ -493,6 +493,7 @@ Texstudio::Texstudio(QWidget *parent, Qt::WindowFlags flags, QSplashScreen *spla
 	connectWithAdditionalArguments(this, SIGNAL(infoLoadFile(QString)), this, "runScripts", QList<QVariant>() << Macro::ST_LOAD_FILE);
 	connectWithAdditionalArguments(this, SIGNAL(infoFileSaved(QString)), this, "runScripts", QList<QVariant>() << Macro::ST_FILE_SAVED);
 	connectWithAdditionalArguments(this, SIGNAL(infoFileClosed()), this, "runScripts", QList<QVariant>() << Macro::ST_FILE_CLOSED);
+    connectWithAdditionalArguments(this, SIGNAL(infoTxsQuit()), this, "runScripts", QList<QVariant>() << Macro::ST_TXS_QUIT);
 	connectWithAdditionalArguments(&documents, SIGNAL(masterDocumentChanged(LatexDocument *)), this, "runScripts", QList<QVariant>() << Macro::ST_MASTER_CHANGED);
 	connectWithAdditionalArguments(this, SIGNAL(infoAfterTypeset()), this, "runScripts", QList<QVariant>() << Macro::ST_AFTER_TYPESET);
 	connectWithAdditionalArguments(&buildManager, SIGNAL(endRunningCommands(QString, bool, bool, bool)), this, "runScripts", QList<QVariant>() << Macro::ST_AFTER_COMMAND_RUN);
@@ -3368,6 +3369,8 @@ void Texstudio::fileExit()
         foreach (PDFDocument *viewer, PDFDocument::documentList())
             viewer->close();
 #endif
+        // trigger user macro
+        emit infoTxsQuit();
         // save cache
         qApp->quit();
     }
@@ -3482,6 +3485,9 @@ void Texstudio::closeEvent(QCloseEvent *e)
         foreach (PDFDocument *viewer, PDFDocument::documentList())
             viewer->close();
 #endif
+        // trigger user event
+        emit infoTxsQuit();
+
         documents.updateCachedDocuments();
     } else {
         e->ignore();
