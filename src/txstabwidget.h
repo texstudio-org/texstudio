@@ -77,6 +77,11 @@ signals:
 
 protected:
 	virtual void mousePressEvent(QMouseEvent *event);
+	void resizeEvent(QResizeEvent *event) override;
+
+private:
+	int m_savedActiveTabLeft = -1;
+	int m_savedIndex = -1;
 };
 
 #endif // TXSTABWIDGET_H
