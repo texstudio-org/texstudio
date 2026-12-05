@@ -3700,6 +3700,7 @@ void QDocumentLineHandle::draw(int lineNr,	QPainter *p,
 
         QPointF off(QDocumentPrivate::m_leftPadding, 0);
 
+		p->setPen(pal.text().color());
 		m_layout->draw(p, off, selections);
 
 		//m_layout->clearAdditionalFormats();
