@@ -137,7 +137,6 @@ void Editors::insertEditor(LatexEditorView *edView, TxsTabWidget *tabWidget, int
 		}
 		splitter->setSizes(sizes);
 	}
-	edView->m_editors = this;
 	tabWidget->insertEditor(edView, pos, asCurrent);
 	updateDisplayNames();
 	connect(edView, SIGNAL(focusReceived()), this, SLOT(setCurrentEditorFromSender()));
@@ -197,7 +196,6 @@ void Editors::removeEditor(LatexEditorView *edView, TxsTabWidget *tabWidget)
 		}
 	}
 	tabWidget->removeEditor(edView);
-	edView->m_editors.clear();
 	if (tabWidget->isEmpty() && tabWidget != tabGroups[0]) {
 		tabWidget->hide();
 	}
@@ -235,9 +233,19 @@ void Editors::updateUniqueDocumentNames()
     m_uniqueDocumentNames = names;
 }
 
-QString Editors::uniqueDocumentName(const QString &fileName) const
+/*!
+ * Returns a UI label with escaped ampersands and a distinguishing path suffix
+ * for files whose names have collided with another open document.
+ */
+QString Editors::displayNameForUI(const LatexEditorView *view) const
 {
-    return m_uniqueDocumentNames.value(QDir::cleanPath(QFileInfo(fileName).absoluteFilePath()));
+	QString name;
+	if (!view->editor->fileName().isEmpty()) {
+		const QString path = QDir::cleanPath(QFileInfo(view->editor->fileName()).absoluteFilePath());
+		name = m_uniqueDocumentNames.value(path);
+	}
+	if (name.isEmpty()) name = view->displayName();
+	return name.replace('&', "&&");
 }
 
 bool Editors::updateDisplayNames()
@@ -247,8 +255,8 @@ bool Editors::updateDisplayNames()
 	foreach (TxsTabWidget *group, tabGroups) {
 		for (int i = 0; i < group->count(); ++i) {
 			LatexEditorView *view = qobject_cast<LatexEditorView *>(group->widget(i));
-			if (!view) continue;
-			const QString name = view->displayNameForUI();
+			Q_ASSERT(view);
+			const QString name = displayNameForUI(view);
 			if (group->tabText(i) != name) {
 				group->setTabText(i, name);
 				changed = true;
@@ -449,7 +457,7 @@ void Editors::tabBarContextMenu(const QPoint &point)
 	QMenu menu;
 	QAction *act;
 	foreach (LatexEditorView *edView, editors()) {
-		act = menu.addAction(edView->displayNameForUI());
+		act = menu.addAction(displayNameForUI(edView));
 		act->setData(QVariant::fromValue<LatexEditorView *>(edView));
 		connect(act, SIGNAL(triggered()), SLOT(setCurrentEditorFromAction()));
 	}

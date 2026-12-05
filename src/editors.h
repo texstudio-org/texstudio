@@ -39,7 +39,7 @@ public:
     void moveAllToGroupZeroifEmpty();
     bool getSplitVertical();
     void updatePalette();
-	QString uniqueDocumentName(const QString &fileName) const;
+	QString displayNameForUI(const LatexEditorView *view) const;
 	bool updateDisplayNames();
 
 signals:

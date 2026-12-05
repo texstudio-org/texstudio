@@ -13,7 +13,6 @@
 #define Header_Latex_Editor_View
 
 #include "mostQtHeaders.h"
-#include <QPointer>
 #include "qdocument.h"
 #include "syntaxcheck.h"
 #include "grammarcheck.h"
@@ -26,7 +25,6 @@
 
 //class LatexDocument;
 class QCodeEdit;
-class Editors;
 class QEditor;
 class QLineMarkPanel;
 class QLineNumberPanel;
@@ -99,7 +97,6 @@ public:
 	LatexEditorViewConfig *getConfig() { return config; }
 
 	Q_INVOKABLE	QString displayName() const;
-	QString displayNameForUI() const;
 
 	//  FindWidget *findwidget;
 	//Functions affecting the editor
@@ -185,8 +182,6 @@ public:
     }
 
 private:
-	friend class Editors;
-	QPointer<Editors> m_editors;
 	QAction *lineNumberPanelAction, *lineMarkPanelAction, *lineFoldPanelAction, *lineChangePanelAction,
 	        *statusPanelAction, *searchReplacePanelAction, *gotoLinePanelAction;
 	QLineMarkPanel *lineMarkPanel;

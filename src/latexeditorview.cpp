@@ -11,7 +11,6 @@
 
 #include "latexeditorview.h"
 #include "latexeditorview_config.h"
-#include "editors.h"
 
 #include "filedialog.h"
 #include "latexcompleter.h"
@@ -1356,20 +1355,6 @@ void LatexEditorView::viewActivated()
 QString LatexEditorView::displayName() const
 {
 	return (!editor || editor->fileName().isEmpty() ? tr("untitled") : editor->name());
-}
-
-/*!
- * Returns a UI label with escaped ampersands and a distinguishing path suffix
- * for files whose names have collided with another open document.
- */
-QString LatexEditorView::displayNameForUI() const
-{
-	QString name;
-	if (m_editors && editor && !editor->fileName().isEmpty()) {
-		name = m_editors->uniqueDocumentName(editor->fileName());
-	}
-	if (name.isEmpty()) name = displayName();
-	return name.replace('&', "&&");
 }
 
 void LatexEditorView::complete(int flags)

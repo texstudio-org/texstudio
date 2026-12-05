@@ -254,7 +254,7 @@ LatexEditorView *TxsTabWidget::editorAt(int index)
 
 /*!
  * Connect to signals of the editor so that the TabWidget will update the modified
- * status and the tab text when these properties of the editor change.
+ * status and tooltip when these properties of the editor change.
  *
  */
 void TxsTabWidget::connectEditor(LatexEditorView *edView)
@@ -273,7 +273,7 @@ void TxsTabWidget::disconnectEditor(LatexEditorView *edView)
 }
 
 /*!
- * Updates modified icon, tab text and tooltip.
+ * Updates modified icon and tooltip.
  * TODO: tooltip should be dynamically generated when required because
  * this is not called always when root information changes.
  */
@@ -295,8 +295,6 @@ void TxsTabWidget::updateTab(int index)
 	} else {
 		setTabIcon(index, empty);
 	}
-	// update tab text
-	setTabText(index, edView->displayNameForUI());
 	// update tooltip text
 	LatexDocument *doc = edView->document;
 	LatexDocument *rootDoc = doc->getRootDocument();
