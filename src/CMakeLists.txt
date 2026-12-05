@@ -100,6 +100,7 @@ set(HEADER_FILES ${HEADER_FILES}
     ${CMAKE_CURRENT_SOURCE_DIR}/titledpanel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/toolwidgets.h
     ${CMAKE_CURRENT_SOURCE_DIR}/txstabwidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/editortabbar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/unicodeinsertion.h
     ${CMAKE_CURRENT_SOURCE_DIR}/universalinputdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/unixutils.h
@@ -208,6 +209,7 @@ set(SOURCE_FILES ${SOURCE_FILES}
     ${CMAKE_CURRENT_SOURCE_DIR}/titledpanel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/toolwidgets.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/txstabwidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/editortabbar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unicodeinsertion.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/universalinputdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unixutils.cpp

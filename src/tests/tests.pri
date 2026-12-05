@@ -6,6 +6,7 @@
 	QT += testlib
 	SOURCES += \
 		src/tests/codesnippet_t.cpp \
+		src/tests/editortabbar_t.cpp \
 		src/tests/encoding_t.cpp \
 		src/tests/execprogram_t.cpp \
 		src/tests/latexcompleter_t.cpp \
@@ -39,6 +40,7 @@
 		src/tests/qdocumentline_t.h \
 		src/tests/qdocumentsearch_t.h \
 		src/tests/codesnippet_t.h \
+		src/tests/editortabbar_t.h \
 		src/tests/latexcompleter_t.h \
 		src/tests/latexeditorview_bm.h \
 		src/tests/latexeditorview_t.h \

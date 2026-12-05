@@ -39,6 +39,7 @@ public:
     void moveAllToGroupZeroifEmpty();
     bool getSplitVertical();
     void updatePalette();
+	void setMultiRowTabs(bool enabled);
 
 signals:
 	void currentEditorChanged();

@@ -12,6 +12,7 @@ class LatexEditorViewTest: public QObject{
 	private:
 		LatexEditorView *edView;
 	private slots:
+		void wrappedTabIcons();
 		void insertHardLineBreaks_data();
 		void insertHardLineBreaks();
 		void inMathEnvironment_data();
