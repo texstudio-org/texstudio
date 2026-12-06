@@ -4689,7 +4689,7 @@ void Texstudio::editTextToTitlecase(bool smart)
 	    "*/ \n" \
 	    "toTitleCase = function(text){\n" \
 	    "var smallWords = /^(a|an|and|as|at|but|by|en|for|if|in|nor|of|on|or|per|the|to|vs?\\.?|via)$/i;\n" \
-	    "return text.replace(/[A-Za-z0-9\\u00C0-\\u00FF]+[^\\s-]*/g, function(match, index, title){\n" \
+	    "return text.replace(/[A-Za-z0-9\\u00C0-\\u00FF\\u0400-\\u04FF]+[^\\s-]*/g, function(match, index, title){\n" \
 	    "if (index > 0 && index + match.length !== title.length &&\n" \
 	    "  match.search(smallWords) > -1 && title.charAt(index - 2) !== \":\" &&\n" \
 	    "  (title.charAt(index + match.length) !== '-' || title.charAt(index - 1) === '-') &&\n" \
@@ -4698,7 +4698,7 @@ void Texstudio::editTextToTitlecase(bool smart)
 	    "}\n";
 	if (smart) {
 		script +=
-		    "if (match.substr(1).search(/[A-Z]|\\../) > -1) {\n" \
+		    "if (match.substr(1).search(/[A-Z\\u0410-\\u042F\\u0401]|\\../) > -1) {\n" \
 		    "return match;\n" \
 		    "}\n" \
 		    "return match.charAt(0).toUpperCase() + match.substr(1);\n";
