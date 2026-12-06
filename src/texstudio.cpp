@@ -781,6 +781,21 @@ void Texstudio::setupDockWidgets()
         connect(gitWidget, &GitWidget::fileActivated, this, &Texstudio::openFromGit);
         gitDockWidget=addDock("git", "git_R90", tr("Git"), gitWidget);
     }
+    if (!aiChatDockWidget) {
+        if(!aiChatWdg){
+            aiChatWdg = new AIChatAssistant();
+            connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+            connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        }
+        aiChatDockWidget = new QDockWidget(tr("AI Chat"), this);
+        aiChatDockWidget->setObjectName("aiChat");
+        aiChatDockWidget->setFeatures(QDockWidget::DockWidgetMovable);
+        aiChatDockWidget->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
+        aiChatDockWidget->setWidget(aiChatWdg);
+        connect(aiChatDockWidget, &QDockWidget::visibilityChanged, this, &Texstudio::updateAIChatVisibility);
+        addDockWidget(Qt::RightDockWidgetArea, aiChatDockWidget);
+        //aiChatDockWidget->hide();
+    }
 
     addTagList("brackets", getRealIconFile("leftright_R90"), tr("Left/Right Brackets"), "brackets_tags.xml");
     addTagList("pstricks", getRealIconFile("pstricks_R90"), tr("PSTricks Commands"), "pstricks_tags.xml");
@@ -1330,6 +1345,8 @@ void Texstudio::setupMenus()
 
     menu->addSeparator();
     newManagedAction(menu, "aichat", tr("AI &Chat..."), SLOT(aiChat()));
+    QAction *aiChatAction = newManagedAction(menu, "aichatdock", tr("AI &Chat in Dock"), SLOT(toggleAIChat(bool)), QKeySequence(), "dialog-messages");
+    aiChatAction->setChecked(aiChatDockWidget && aiChatDockWidget->isVisible());
 
 	menu->addSeparator();
 	newManagedAction(menu, "tabular", tr("Quick &Tabular..."), SLOT(quickTabular()));
@@ -5962,13 +5979,15 @@ void Texstudio::aiChat(const QString queryText)
     }
     if(aiChatDlg==nullptr){
         aiChatDlg = new QDialog(this);
-        aiChatWdg = new AIChatAssistant();
+        if(!aiChatWdg){
+            aiChatWdg = new AIChatAssistant();
+            connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+            connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        }
         QVBoxLayout *layout = new QVBoxLayout(aiChatDlg);
         aiChatDlg->setLayout(layout);
         aiChatDlg->setModal(false);
         aiChatDlg->resize(1000,400);
-        connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
-        connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
     }
 
     aiChatWdg->clearConversation();
@@ -5980,6 +5999,16 @@ void Texstudio::aiChat(const QString queryText)
         // in case of preset query, execute query
         aiChatWdg->executeQuery();
     }
+}
+
+void Texstudio::toggleAIChat(bool visible)
+{
+    if (!visible) {
+        if (aiChatDockWidget) aiChatDockWidget->hide();
+        return;
+    }
+    aiChat();
+    updateAIChatVisibility(aiChatDockWidget && aiChatDockWidget->isVisible());
 }
 
 void Texstudio::quickTabbing()
@@ -12957,6 +12986,18 @@ void Texstudio::updateDockVisibility(bool visible)
         }
     }
 }
+
+/*!
+ * \brief set visibility of AI chat dock
+ * \param visible
+ */
+void Texstudio::updateAIChatVisibility(bool visible)
+{
+    QAction *action = getManagedAction("main/wizards/aichat");
+    if (!action) return;
+    const QSignalBlocker blocker(action);
+    action->setChecked(visible);
+}
 /*!
  * \brief at start with old window set-up, all dock may be involuntarily be spread out (not tabified)
  * This is checked here.
@@ -12967,6 +13008,7 @@ bool Texstudio::checkDockSpread()
     QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
     QList<QDockWidget*>tabifiedWidgets;
     foreach(QDockWidget* dw,lst){
+        if (dw == aiChatDockWidget) continue;
         tabifiedWidgets.append(tabifiedDockWidgets(dw));
     }
     return tabifiedWidgets.isEmpty();
