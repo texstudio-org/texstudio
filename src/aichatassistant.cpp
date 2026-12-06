@@ -733,6 +733,7 @@ void AIChatAssistant::updateConversationForChatview()
         if(role=="user"){
             addMessage(cnt,Sender::Me);
         }else if(role=="assistant"){
+            if(obj["content"].toString().isEmpty()) continue;
             if(!obj.contains("tool_calls") || obj["tool_calls"].toArray().isEmpty()){
                 // only normal answers
                 addMessage(cnt,Sender::Them);
