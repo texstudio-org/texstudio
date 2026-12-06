@@ -28,6 +28,7 @@ signals:
 private slots:
     void slotSend(bool fromToolCall=false);
     void slotInsert();
+    void slotAddFavourite();
     void slotCopyText();
     void slotOptions();
     void slotSearch();
@@ -53,6 +54,7 @@ protected:
     QListView *chatView;
     QStandardItemModel *chatmodel;
     QSplitter *hlBrowser;
+    QAction *m_actShow;
     QMenu *m_newChatMenu;
 
     QString m_response;
@@ -107,6 +109,18 @@ protected:
      * \brief register functions as tools for AI provider
      */
     void registerToolFunctions();
+
+    // handle favourite queries
+    struct FavouriteQuery
+    {
+        QString title;
+        QString query;
+    };
+    QList<FavouriteQuery> m_favouriteQueries;
+
+    void loadFavourites();
+    void storeFavourites();
+    void updateFavouriteMenu();
 };
 
 #endif // AICHATASSISTANT_H

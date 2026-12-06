@@ -87,6 +87,12 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     connect(m_actInsert,&QAction::triggered,this,&AIChatAssistant::slotInsert);
     m_btInsert=new QToolButton();
     m_btInsert->setDefaultAction(m_actInsert);
+    auto *actFavorite=new QAction(this);
+    actFavorite->setIcon(getRealIcon("bookmark-new"));
+    actFavorite->setToolTip(tr("Add favourite query"));
+    connect(actFavorite,&QAction::triggered,this,&AIChatAssistant::slotAddFavourite);
+    auto *btFavorite=new QToolButton();
+    btFavorite->setDefaultAction(actFavorite);
     m_actOptions=new QAction();
     m_actOptions->setIcon(getRealIcon("configure"));
     m_actOptions->setToolTip(tr("Options"));
@@ -99,6 +105,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     auto *vl=new QVBoxLayout();
     vl->addWidget(m_btSend,0,Qt::AlignTop);
     vl->addWidget(m_btInsert,0,Qt::AlignTop);
+    vl->addWidget(btFavorite,0,Qt::AlignTop);
     auto *vspacer=new QSpacerItem(20,40,QSizePolicy::Minimum,QSizePolicy::Expanding);
     vl->addSpacerItem(vspacer);
     vl->addWidget(m_btOptions,0,Qt::AlignBottom);
@@ -107,11 +114,11 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     wdgt->setLayout(hlayout);
 
     m_newChatMenu=new QMenu();
-    QAction *actShow=new QAction(tr("&Show/Hide previous conversations"));
-    connect(actShow,&QAction::triggered,[=](){
+    m_actShow=new QAction(tr("&Show/Hide previous conversations"));
+    connect(m_actShow,&QAction::triggered,[=](){
         wdgtTree->setVisible(!wdgtTree->isVisible());
     });
-    m_newChatMenu->addAction(actShow);
+    m_newChatMenu->addAction(m_actShow);
     m_newChatMenu->addSeparator();
 
     auto *actNewChat=new QAction(this);
@@ -148,10 +155,16 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
 
     // register AI tool functions
     registerToolFunctions();
+
+    // load favourites
+    loadFavourites();
 }
 
 AIChatAssistant::~AIChatAssistant()
 {
+    // store favourites
+    storeFavourites();
+
     config->ai_width=width();
     config->ai_height=height();
     QList<int> sizes=hlBrowser->sizes();
@@ -359,6 +372,28 @@ void AIChatAssistant::slotInsert()
 {
     if(m_response.isEmpty()) return;
     insertTextAtCursor(m_response);
+}
+/*!
+ * \brief add current query as "favourite" for easy reuse
+ */
+void AIChatAssistant::slotAddFavourite()
+{
+    QString question=leEntry->toPlainText();
+    if(question.isEmpty()){
+        return;
+    }
+    // ask for a name for the favourite
+    bool ok;
+    QString name = QInputDialog::getText(this, tr("Add favourite query"),
+                                         tr("Name for favourite query:"), QLineEdit::Normal,
+                                         question.left(20), &ok);
+    if (ok && !name.isEmpty()) {
+        FavouriteQuery fq;
+        fq.title=name;
+        fq.query=question;
+        m_favouriteQueries.append(fq);
+        updateFavouriteMenu();
+    }
 }
 
 void AIChatAssistant::slotCopyText()
@@ -1245,6 +1280,72 @@ void AIChatAssistant::registerToolFunctions()
     m_toolFunctions<<ToolFunction{"find_text","Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor.","*text:search text,withinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input); }};
     m_toolFunctions<<ToolFunction{"find_regexp","Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned","*text:search text that contains a regular expression\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input,true); }};
     m_toolFunctions<<ToolFunction{"replace_selected_text","Replace selected text with given text. If no text is selected, insert given text at current cursor position","*text:text to replace with",[this](QString input) { return this->tfReplaceSelectedText(input); }};
+}
+/*!
+ * \brief load query favourites from file
+ */
+void AIChatAssistant::loadFavourites()
+{
+    QString fn=config->configBaseDir+"/ai_conversation/favourites.json";
+    QFile file(fn);
+    if(file.open(QIODevice::ReadOnly)){
+        QByteArray data=file.readAll();
+        QJsonDocument doc=QJsonDocument::fromJson(data);
+        QJsonObject obj=doc.object();
+        QJsonArray ja_favourites=obj["favourites"].toArray();
+        foreach(const QJsonValue &val,ja_favourites){
+            QJsonObject jo=val.toObject();
+            FavouriteQuery fq;
+            fq.title=jo["title"].toString();
+            fq.query=jo["query"].toString();
+            m_favouriteQueries.append(fq);
+        }
+    }
+    updateFavouriteMenu();
+}
+
+/*!
+ * \brief save all favourites to a file for later reuse
+ * Use simple json format
+ */
+void AIChatAssistant::storeFavourites()
+{
+    QString fn=config->configBaseDir+"/ai_conversation/favourites.json";
+    QJsonObject dd;
+    QJsonArray ja_favourites;
+    foreach(FavouriteQuery fq,m_favouriteQueries){
+        QJsonObject jo_favourite;
+        jo_favourite["title"]=fq.title;
+        jo_favourite["query"]=fq.query;
+        ja_favourites.append(jo_favourite);
+    }
+    dd["favourites"]=ja_favourites;
+
+    QJsonDocument jsonDoc(dd);
+    QString data=jsonDoc.toJson();
+    writeToFile(fn,data);
+}
+
+/*!
+ * \brief update Favourite Menu in new chat button
+ */
+void AIChatAssistant::updateFavouriteMenu()
+{
+    m_newChatMenu->clear();
+    m_newChatMenu->addAction(m_actShow);
+    m_newChatMenu->addSeparator();
+    // fill with favourites
+    foreach(FavouriteQuery fq,m_favouriteQueries){
+        QAction *act=new QAction(fq.title,m_newChatMenu);
+        act->setData(fq.query);
+        connect(act,&QAction::triggered,[this,act](){
+            QString query=act->data().toString();
+            clearConversation();
+            leEntry->setText(query);
+            slotSend();
+        });
+        m_newChatMenu->addAction(act);
+    }
 }
 
 /*! TODO
