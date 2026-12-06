@@ -61,6 +61,8 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     hlBrowser->addWidget(wdgtTree);
     hlBrowser->addWidget(chatView);
 
+    wdgtTree->hide();
+
     // Set the stretch factors (30:70 ratio)
     int ratio=qRound(config->ai_splitter*100);
     hlBrowser->setStretchFactor(0, ratio);  // 30% for wdgtTree
@@ -104,12 +106,27 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     auto *wdgt=new QWidget();
     wdgt->setLayout(hlayout);
 
+    auto *actNewChat=new QAction(this);
+    actNewChat->setIcon(getRealIcon("document-new"));
+    actNewChat->setToolTip(tr("Start a new conversation"));
+    connect(actNewChat,&QAction::triggered,this,&AIChatAssistant::clearConversation);
+    auto *btNewChat=new QToolButton();
+    btNewChat->setDefaultAction(actNewChat);
+    auto *topLayout=new QHBoxLayout();
+    topLayout->setContentsMargins(0,0,0,3);
+    topLayout->addWidget(btNewChat,0,Qt::AlignLeft);
+    topLayout->addStretch();
+    auto *topWidget=new QWidget();
+    topWidget->setLayout(topLayout);
+
     auto *splt=new QSplitter();
     splt->setOrientation(Qt::Vertical);
     splt->addWidget(hlBrowser);
     splt->addWidget(wdgt);
 
     auto *ly=new QVBoxLayout();
+    ly->setSpacing(0);
+    ly->addWidget(topWidget);
     ly->addWidget(splt);
     setLayout(ly);
     setWindowTitle(tr("AI chat assistant"));
