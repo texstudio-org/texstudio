@@ -780,7 +780,7 @@ public:
 
 	static void recoverFromCrash();
 
-    QDockWidget* addDock(const QString &name, const QString &iconName, const QString &title, QWidget *wgt);
+    QDockWidget* addDock(const QString &name, const QString &iconName, const QString &title, QWidget *wgt,bool addLeft=true);
 
 public slots:
 	void threadCrashed();

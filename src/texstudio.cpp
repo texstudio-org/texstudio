@@ -787,14 +787,7 @@ void Texstudio::setupDockWidgets()
             connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
             connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
         }
-        aiChatDockWidget = new QDockWidget(tr("AI Chat"), this);
-        aiChatDockWidget->setObjectName("aiChat");
-        aiChatDockWidget->setFeatures(QDockWidget::DockWidgetMovable);
-        aiChatDockWidget->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
-        aiChatDockWidget->setWidget(aiChatWdg);
-        connect(aiChatDockWidget, &QDockWidget::visibilityChanged, this, &Texstudio::updateAIChatVisibility);
-        addDockWidget(Qt::RightDockWidgetArea, aiChatDockWidget);
-        //aiChatDockWidget->hide();
+        aiChatDockWidget = addDock("aiChat","dialog-messages",tr("AI Chat"), aiChatWdg,false); // place right dock area
     }
 
     addTagList("brackets", getRealIconFile("leftright_R90"), tr("Left/Right Brackets"), "brackets_tags.xml");
@@ -12848,7 +12841,7 @@ void Texstudio::maniplateDockingTabBars() {
  * \brief add widget as a dock on the left side
  * register icon and name.
  */
-QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,const QString &title,QWidget *wgt)
+QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,const QString &title,QWidget *wgt,bool addLeft)
 {
     QDockWidget *dock = new QDockWidget("", this);
     dock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
@@ -12859,12 +12852,16 @@ QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,cons
     QLabel *lbl=new QLabel(title);
     dock->setTitleBarWidget(lbl);
     m_dockIcons.insert(name,iconName);
-    addDockWidget(Qt::LeftDockWidgetArea, dock);
-    if(m_firstDockWidget){
-        tabifyDockWidget(m_firstDockWidget,dock);
-        m_docksOrder.append(dock);
-    } else {
-        m_firstDockWidget=dock;
+    if(addLeft){
+        addDockWidget(Qt::LeftDockWidgetArea, dock);
+        if(m_firstDockWidget){
+            tabifyDockWidget(m_firstDockWidget,dock);
+            m_docksOrder.append(dock);
+        } else {
+            m_firstDockWidget=dock;
+        }
+    }else{
+        addDockWidget(Qt::RightDockWidgetArea, dock);
     }
     connect(dock,SIGNAL(visibilityChanged(bool)),this,SLOT(maniplateDockingTabBars()));
     return dock;
