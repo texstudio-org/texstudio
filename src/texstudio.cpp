@@ -1338,8 +1338,6 @@ void Texstudio::setupMenus()
 
     menu->addSeparator();
     newManagedAction(menu, "aichat", tr("AI &Chat..."), SLOT(aiChat()));
-    QAction *aiChatAction = newManagedAction(menu, "aichatdock", tr("AI &Chat in Dock"), SLOT(toggleAIChat(bool)), QKeySequence(), "dialog-messages");
-    aiChatAction->setChecked(aiChatDockWidget && aiChatDockWidget->isVisible());
 
 	menu->addSeparator();
 	newManagedAction(menu, "tabular", tr("Quick &Tabular..."), SLOT(quickTabular()));
@@ -5494,6 +5492,9 @@ void Texstudio::insertTextCompletion()
 
 void Texstudio::insertText(const QString &text)
 {
+    if (!currentEditorView()){
+        fileNew();
+    }
 	currentEditor()->write(text);
 	currentEditorView()->setFocus();
 }
@@ -5970,38 +5971,34 @@ void Texstudio::aiChat(const QString queryText)
         QMessageBox::warning(this, tr("AI Chat"), tr("Please set the API key in the settings."));
         return;
     }
+    AIChatAssistant *l_aiChatWdg=nullptr;
     if(aiChatDlg==nullptr){
         aiChatDlg = new QDialog(this);
-        if(!aiChatWdg){
-            aiChatWdg = new AIChatAssistant();
-            connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
-            connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        l_aiChatWdg = new AIChatAssistant();
+        if(!l_aiChatWdg || !aiChatDlg){
+            // initialization failed
+            delete l_aiChatWdg;
+            delete aiChatDlg;
+            aiChatDlg=nullptr;
+            return;
         }
+        connect(l_aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+        connect(l_aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
         QVBoxLayout *layout = new QVBoxLayout(aiChatDlg);
         aiChatDlg->setLayout(layout);
         aiChatDlg->setModal(false);
         aiChatDlg->resize(1000,400);
     }
 
-    aiChatWdg->clearConversation();
+    l_aiChatWdg->clearConversation();
     if(!queryText.isEmpty()){
-        aiChatWdg->setQueryText(queryText);
+        l_aiChatWdg->setQueryText(queryText);
     }
-    aiChatWdg->show();
+    l_aiChatWdg->show();
     if(!queryText.isEmpty()){
         // in case of preset query, execute query
-        aiChatWdg->executeQuery();
+        l_aiChatWdg->executeQuery();
     }
-}
-
-void Texstudio::toggleAIChat(bool visible)
-{
-    if (!visible) {
-        if (aiChatDockWidget) aiChatDockWidget->hide();
-        return;
-    }
-    aiChat();
-    updateAIChatVisibility(aiChatDockWidget && aiChatDockWidget->isVisible());
 }
 
 void Texstudio::quickTabbing()
@@ -12984,17 +12981,6 @@ void Texstudio::updateDockVisibility(bool visible)
     }
 }
 
-/*!
- * \brief set visibility of AI chat dock
- * \param visible
- */
-void Texstudio::updateAIChatVisibility(bool visible)
-{
-    QAction *action = getManagedAction("main/wizards/aichat");
-    if (!action) return;
-    const QSignalBlocker blocker(action);
-    action->setChecked(visible);
-}
 /*!
  * \brief at start with old window set-up, all dock may be involuntarily be spread out (not tabified)
  * This is checked here.

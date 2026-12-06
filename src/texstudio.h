@@ -501,7 +501,6 @@ protected slots:
 	void quickGraphics(const QString &graphicsFile = QString()); ///< start quick graphics wizard
 	void quickMath(); ///< start quick math wizard
     void aiChat(const QString queryText=""); ///< start ai chat assistant
-    void toggleAIChat(bool visible); ///< toggle ai chat assistant
 
 	bool checkProgramPermission(const QString &program, const QString &cmdId, LatexDocument *master);
 	void runInternalPdfViewer(const QFileInfo &master, const QString &options);
@@ -798,7 +797,6 @@ public slots:
     void resetDocks();
     void toggleDockVisibility();
     void updateDockVisibility(bool visible);
-    void updateAIChatVisibility(bool visible);
     bool checkDockSpread();
 
 signals:
