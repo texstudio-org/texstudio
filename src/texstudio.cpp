@@ -708,7 +708,7 @@ void Texstudio::setupDockWidgets()
         m_toggleAIDocksAction->setCheckable(true);
         m_toggleAIDocksAction->setIcon(getRealIcon("aisidebar"));
         m_toggleAIDocksAction->setText(tr("Right Side Panel"));
-        m_toggleAIDocksAction->setChecked(configManager.getOption("GUI/aiSidePanel/visible", true).toBool());
+        m_toggleAIDocksAction->setChecked(configManager.getOption("GUI/aiSidePanel/visible", false).toBool());
         connect(m_toggleAIDocksAction, &QAction::toggled,this, &Texstudio::toggleAIDocks);
     }else{
         m_toggleAIDocksAction->setIcon(getRealIcon("aisidebar"));
