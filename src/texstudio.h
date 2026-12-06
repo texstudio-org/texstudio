@@ -165,6 +165,7 @@ private:
 	QToolBar *centralToolBar;
     QDockWidget *m_firstDockWidget = nullptr;
     QAction *m_toggleDocksAction;
+    QAction *m_toggleAIDocksAction;
 	SymbolListModel *symbolListModel;
 	SymbolWidget *symbolWidget;
     QTreeView *fileView; ///< file explorer in docks
@@ -794,6 +795,7 @@ public slots:
 	void openBugsAndFeatures();
     void maniplateDockingTabBars();
     void toggleDocks(bool visible);
+    void toggleAIDocks(bool visible);
     void resetDocks();
     void toggleDockVisibility();
     void updateDockVisibility(bool visible);

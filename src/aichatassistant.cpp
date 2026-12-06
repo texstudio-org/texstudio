@@ -1354,4 +1354,5 @@ void AIChatAssistant::updateFavouriteMenu()
  *  - add to macros
  *  - modeltree for conversations
  *   + show summary of conversation in titles ?
+ *  - fix function call when streaming
  */
