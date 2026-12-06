@@ -106,12 +106,22 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     auto *wdgt=new QWidget();
     wdgt->setLayout(hlayout);
 
+    m_newChatMenu=new QMenu();
+    QAction *actShow=new QAction(tr("&Show/Hide previous conversations"));
+    connect(actShow,&QAction::triggered,[=](){
+        wdgtTree->setVisible(!wdgtTree->isVisible());
+    });
+    m_newChatMenu->addAction(actShow);
+    m_newChatMenu->addSeparator();
+
     auto *actNewChat=new QAction(this);
     actNewChat->setIcon(getRealIcon("document-new"));
     actNewChat->setToolTip(tr("Start a new conversation"));
     connect(actNewChat,&QAction::triggered,this,&AIChatAssistant::clearConversation);
     auto *btNewChat=new QToolButton();
     btNewChat->setDefaultAction(actNewChat);
+    btNewChat->setPopupMode(QToolButton::MenuButtonPopup);
+    btNewChat->setMenu(m_newChatMenu);
     auto *topLayout=new QHBoxLayout();
     topLayout->setContentsMargins(0,0,0,3);
     topLayout->addWidget(btNewChat,0,Qt::AlignLeft);
@@ -150,6 +160,7 @@ AIChatAssistant::~AIChatAssistant()
         networkManager->deleteLater();
         networkManager=nullptr;
     }
+    delete m_newChatMenu;
 }
 /*!
  * \brief preset query text

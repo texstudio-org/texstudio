@@ -53,6 +53,7 @@ protected:
     QListView *chatView;
     QStandardItemModel *chatmodel;
     QSplitter *hlBrowser;
+    QMenu *m_newChatMenu;
 
     QString m_response;
     QString m_conversationFileName;
