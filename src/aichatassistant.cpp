@@ -241,6 +241,7 @@ void AIChatAssistant::slotSend(bool fromToolCall)
     }
     // clear previous response
     m_response.clear();
+    m_streamToolCalls.clear();
     chatmodel->clear(); // for now, show contain history
     // add question to treeWidget
     // TODO !
@@ -544,9 +545,24 @@ void AIChatAssistant::onRequestCompleted(QNetworkReply *nreply)
     }
     if (!nreply || nreply->error() != QNetworkReply::NoError) return;
     QByteArray data=nreply->readAll();
-    if(data.isEmpty()) return; // work-around, seems to happen with mistral during multiple tool calls
-    if(nreply->header(QNetworkRequest::ContentTypeHeader).toString().startsWith("text/event-stream")){
+    const bool isStream=nreply->header(QNetworkRequest::ContentTypeHeader).toString().startsWith("text/event-stream");
+    if(data.isEmpty() && !isStream) return; // work-around, seems to happen with mistral during multiple tool calls
+    if(isStream){
+        // data may be empty as slotUpdateResults has already read everything, still the stream needs to be finished
         updateStreamedConversation(data,true);
+        if(!m_streamToolCalls.isEmpty() && config->ai_useFunctions){
+            QJsonArray ja_toolCalls;
+            for(const QJsonObject &tc:std::as_const(m_streamToolCalls)){
+                ja_toolCalls.append(tc);
+            }
+            m_streamToolCalls.clear();
+            nreply->deleteLater();
+            m_reply=nullptr;
+            QJsonObject jo_message;
+            jo_message["tool_calls"]=ja_toolCalls;
+            handleToolCall(jo_message);
+            return;
+        }
     }else{
         QJsonDocument doc=QJsonDocument::fromJson(data);
         QJsonObject obj=doc.object();
@@ -734,10 +750,14 @@ void AIChatAssistant::updateStreamedConversation(const QByteArray &data, bool en
     // reads end anywhere, m_sse keeps a partial event until the next read completes it
     const llm::SseCallback onEvent=[this](const llm::SseEvent &ev){
         m_response+=streamDeltaText(ev.data);
+        collectStreamToolCalls(ev.data);
     };
     m_sse.feed(std::string_view(data.constData(),static_cast<size_t>(data.size())),onEvent);
     if(endOfStream){
         m_sse.finish(onEvent);
+    }
+    if(!m_streamToolCalls.isEmpty() && m_response.isEmpty()){
+        return; // pure tool call, handled when the stream has finished
     }
     // check if last message is a question
     // add a new message to conversation
@@ -751,6 +771,49 @@ void AIChatAssistant::updateStreamedConversation(const QByteArray &data, bool en
     ja_message["content"]=m_response;
     ja_messages.append(ja_message);
     updateConversationForChatview();
+}
+/*!
+ * \brief accumulate tool call fragments of one streamed event (openai or anthropic format)
+ */
+void AIChatAssistant::collectStreamToolCalls(const std::string &eventData)
+{
+    QJsonObject obj=QJsonDocument::fromJson(QByteArray::fromStdString(eventData)).object();
+    QJsonArray arr=obj["choices"].toArray();
+    if(arr.size()>0){
+        const QJsonArray ja_calls=arr[0].toObject()["delta"].toObject()["tool_calls"].toArray();
+        for(const QJsonValue &v:ja_calls){
+            QJsonObject call=v.toObject();
+            const int index=call["index"].toInt(0);
+            QJsonObject &tc=m_streamToolCalls[index];
+            QJsonObject fn=tc["function"].toObject();
+            const QJsonObject dfn=call["function"].toObject();
+            if(call.contains("id")&&!call["id"].toString().isEmpty()) tc["id"]=call["id"];
+            tc["type"]="function";
+            if(!dfn["name"].toString().isEmpty()) fn["name"]=fn["name"].toString()+dfn["name"].toString();
+            fn["arguments"]=fn["arguments"].toString()+dfn["arguments"].toString();
+            tc["function"]=fn;
+        }
+        return;
+    }
+    const QString type=obj["type"].toString();
+    const int index=obj["index"].toInt(0);
+    if(type=="content_block_start"){
+        const QJsonObject block=obj["content_block"].toObject();
+        if(block["type"].toString()=="tool_use"){
+            QJsonObject &tc=m_streamToolCalls[index];
+            tc["id"]=block["id"];
+            tc["type"]="function";
+            tc["function"]=QJsonObject{{"name",block["name"]},{"arguments",QString()}};
+        }
+    }else if(type=="content_block_delta"){
+        const QJsonObject delta=obj["delta"].toObject();
+        if(delta["type"].toString()=="input_json_delta"&&m_streamToolCalls.contains(index)){
+            QJsonObject &tc=m_streamToolCalls[index];
+            QJsonObject fn=tc["function"].toObject();
+            fn["arguments"]=fn["arguments"].toString()+delta["partial_json"].toString();
+            tc["function"]=fn;
+        }
+    }
 }
 /*!
  * \brief text delta of one streamed event (openai or anthropic format)
@@ -1354,5 +1417,4 @@ void AIChatAssistant::updateFavouriteMenu()
  *  - add to macros
  *  - modeltree for conversations
  *   + show summary of conversation in titles ?
- *  - fix function call when streaming
  */

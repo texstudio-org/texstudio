@@ -6,6 +6,8 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QJsonArray>
+#include <QJsonObject>
+#include <QMap>
 #include "chatdelegate.h"
 #include "llm/llm_stream.hpp"
 
@@ -58,6 +60,7 @@ protected:
     QMenu *m_newChatMenu;
 
     QString m_response;
+    QMap<int,QJsonObject> m_streamToolCalls; // tool calls assembled from streamed deltas
     QString m_conversationFileName;
 
     QJsonArray ja_messages;
@@ -75,6 +78,7 @@ protected:
     void updateStreamedConversation(const QByteArray &data, bool endOfStream);
     QJsonArray makeFunctionsJsonArray(bool opanAIFormat=true) const;
     void handleToolCall(QJsonObject jo);
+    void collectStreamToolCalls(const std::string &eventData);
 
     void addMessage (const QString &text, Sender sender);
     void insertTextAtCursor(const QString &text);
