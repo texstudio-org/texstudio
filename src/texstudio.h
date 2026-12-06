@@ -165,6 +165,7 @@ private:
 	QToolBar *centralToolBar;
     QDockWidget *m_firstDockWidget = nullptr;
     QAction *m_toggleDocksAction;
+    QAction *m_toggleAIDocksAction;
 	SymbolListModel *symbolListModel;
 	SymbolWidget *symbolWidget;
     QTreeView *fileView; ///< file explorer in docks
@@ -720,7 +721,9 @@ protected:
 	UserMenuDialog *userMacroDialog;
 	QComboBox *cmbLog;
 
-    AIChatAssistant *aiChatDlg = nullptr;
+    AIChatAssistant *aiChatWdg = nullptr;
+    QDockWidget *aiChatDockWidget = nullptr;
+    QDialog *aiChatDlg = nullptr;
 
 	QStringList m_columnCutBuffer;
 
@@ -777,7 +780,7 @@ public:
 
 	static void recoverFromCrash();
 
-    QDockWidget* addDock(const QString &name, const QString &iconName, const QString &title, QWidget *wgt);
+    QDockWidget* addDock(const QString &name, const QString &iconName, const QString &title, QWidget *wgt,bool addLeft=true);
 
 public slots:
 	void threadCrashed();
@@ -792,6 +795,7 @@ public slots:
 	void openBugsAndFeatures();
     void maniplateDockingTabBars();
     void toggleDocks(bool visible);
+    void toggleAIDocks(bool visible);
     void resetDocks();
     void toggleDockVisibility();
     void updateDockVisibility(bool visible);

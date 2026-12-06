@@ -208,6 +208,7 @@ Texstudio::Texstudio(QWidget *parent, Qt::WindowFlags flags, QSplashScreen *spla
 	setIconSize(QSize(iconSize, iconSize));
 
     m_toggleDocksAction = nullptr;
+    m_toggleAIDocksAction = nullptr;
     structureTreeWidget = nullptr;
     topTOCTreeWidget = nullptr;
 	outputView = nullptr;
@@ -703,6 +704,16 @@ void Texstudio::setupDockWidgets()
     }else{
         m_toggleDocksAction->setIcon(getRealIcon("sidebar"));
     }
+    if (!m_toggleAIDocksAction) {
+        m_toggleAIDocksAction=new QAction(this);
+        m_toggleAIDocksAction->setCheckable(true);
+        m_toggleAIDocksAction->setIcon(getRealIcon("aisidebar"));
+        m_toggleAIDocksAction->setText(tr("Right Side Panel"));
+        m_toggleAIDocksAction->setChecked(configManager.getOption("GUI/aiSidePanel/visible", false).toBool());
+        connect(m_toggleAIDocksAction, &QAction::toggled,this, &Texstudio::toggleAIDocks);
+    }else{
+        m_toggleAIDocksAction->setIcon(getRealIcon("aisidebar"));
+    }
 
     // load icons for structure view
     setStructureSectionIcons();
@@ -781,6 +792,14 @@ void Texstudio::setupDockWidgets()
         gitWidget = new GitWidget(&git, this);
         connect(gitWidget, &GitWidget::fileActivated, this, &Texstudio::openFromGit);
         gitDockWidget=addDock("git", "git_R90", tr("Git"), gitWidget);
+    }
+    if (!aiChatDockWidget) {
+        if(!aiChatWdg){
+            aiChatWdg = new AIChatAssistant();
+            connect(aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+            connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        }
+        aiChatDockWidget = addDock("aiChat","dialog-messages",tr("AI Chat"), aiChatWdg,false); // place right dock area
     }
 
     addTagList("brackets", getRealIconFile("leftright_R90"), tr("Left/Right Brackets"), "brackets_tags.xml");
@@ -1408,6 +1427,7 @@ void Texstudio::setupMenus()
 	submenu = newManagedMenu(menu, "show", tr("Show"));
     newManagedAction(submenu, "structureview", m_toggleDocksAction);
 	newManagedAction(submenu, "outputview", outputView->toggleViewAction());
+    newManagedAction(submenu, "aiview", m_toggleAIDocksAction);
 	act = newManagedAction(submenu, "statusbar", tr("Statusbar"), SLOT(showStatusbar()));
 	act->setCheckable(true);
 	act->setChecked(configManager.getOption("View/ShowStatusbar").toBool());
@@ -1812,6 +1832,20 @@ void Texstudio::createStatusBar()
 		connect(act, SIGNAL(toggled(bool)), tb, SLOT(setChecked(bool)));
 		status->addPermanentWidget(tb, 0);
 	}
+    act = getManagedAction("main/view/show/aiview");
+    if (act) {
+        tb = new QToolButton(status);
+        tb->setCheckable(true);
+        tb->setChecked(act->isChecked());
+        tb->setAutoRaise(true);
+        tb->setIcon(act->icon());
+        tb->setIconSize(iconSize);
+        tb->setToolTip(act->toolTip());
+        tb->setObjectName("aiViewToggle");
+        connect(tb, SIGNAL(clicked()), act, SLOT(trigger()));
+        connect(act, SIGNAL(toggled(bool)), tb, SLOT(setChecked(bool)));
+        status->addPermanentWidget(tb, 0);
+    }
 
 	// spacer eating up all the space between "left" and "right" permanent widgets.
 	QLabel *messageArea = new QLabel(status);
@@ -4957,6 +4991,7 @@ void Texstudio::saveSettings(const QString &configName)
 		config->setValue("centralVSplitterState", centralVSplitter->saveState());
 		config->setValue("GUI/outputView/visible", outputView->isVisible());
         config->setValue("GUI/sidePanel/visible", m_toggleDocksAction->isChecked());
+        config->setValue("GUI/aiSidePanel/visible", m_toggleAIDocksAction->isChecked());
 
 		if (!ConfigManager::dontRestoreSession) { // don't save session when using --no-restore as this is used for single doc handling
 			Session s = getCurrentSession();
@@ -5492,6 +5527,9 @@ void Texstudio::insertTextCompletion()
 
 void Texstudio::insertText(const QString &text)
 {
+    if (!currentEditorView()){
+        fileNew();
+    }
 	currentEditor()->write(text);
 	currentEditorView()->setFocus();
 }
@@ -5968,22 +6006,33 @@ void Texstudio::aiChat(const QString queryText)
         QMessageBox::warning(this, tr("AI Chat"), tr("Please set the API key in the settings."));
         return;
     }
+    AIChatAssistant *l_aiChatWdg=nullptr;
     if(aiChatDlg==nullptr){
-        aiChatDlg = new AIChatAssistant(this);
+        aiChatDlg = new QDialog(this);
+        l_aiChatWdg = new AIChatAssistant();
+        if(!l_aiChatWdg || !aiChatDlg){
+            // initialization failed
+            delete l_aiChatWdg;
+            delete aiChatDlg;
+            aiChatDlg=nullptr;
+            return;
+        }
+        connect(l_aiChatWdg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
+        connect(l_aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
+        QVBoxLayout *layout = new QVBoxLayout(aiChatDlg);
+        aiChatDlg->setLayout(layout);
         aiChatDlg->setModal(false);
         aiChatDlg->resize(1000,400);
-        connect(aiChatDlg,&AIChatAssistant::insertText,this,&Texstudio::insertText);
-        connect(aiChatDlg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
     }
 
-    aiChatDlg->clearConversation();
+    l_aiChatWdg->clearConversation();
     if(!queryText.isEmpty()){
-        aiChatDlg->setQueryText(queryText);
+        l_aiChatWdg->setQueryText(queryText);
     }
-    aiChatDlg->show();
+    l_aiChatWdg->show();
     if(!queryText.isEmpty()){
         // in case of preset query, execute query
-        aiChatDlg->executeQuery();
+        l_aiChatWdg->executeQuery();
     }
 }
 
@@ -12824,7 +12873,7 @@ void Texstudio::maniplateDockingTabBars() {
  * \brief add widget as a dock on the left side
  * register icon and name.
  */
-QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,const QString &title,QWidget *wgt)
+QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,const QString &title,QWidget *wgt,bool addLeft)
 {
     QDockWidget *dock = new QDockWidget("", this);
     dock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
@@ -12835,12 +12884,16 @@ QDockWidget *Texstudio::addDock(const QString &name,const QString &iconName,cons
     QLabel *lbl=new QLabel(title);
     dock->setTitleBarWidget(lbl);
     m_dockIcons.insert(name,iconName);
-    addDockWidget(Qt::LeftDockWidgetArea, dock);
-    if(m_firstDockWidget){
-        tabifyDockWidget(m_firstDockWidget,dock);
-        m_docksOrder.append(dock);
-    } else {
-        m_firstDockWidget=dock;
+    if(addLeft){
+        addDockWidget(Qt::LeftDockWidgetArea, dock);
+        if(m_firstDockWidget){
+            tabifyDockWidget(m_firstDockWidget,dock);
+            m_docksOrder.append(dock);
+        } else {
+            m_firstDockWidget=dock;
+        }
+    }else{
+        addDockWidget(Qt::RightDockWidgetArea, dock);
     }
     connect(dock,SIGNAL(visibilityChanged(bool)),this,SLOT(maniplateDockingTabBars()));
     return dock;
@@ -12857,6 +12910,54 @@ void Texstudio::toggleDocks(bool visible)
     QList<QDockWidget*>tobeRaised;
     QStringList collectDocksToBeRaised;
     foreach(QDockWidget* dw,lst){
+#if QT_VERSION >= 0x060900
+        if(dw->dockLocation()!=Qt::LeftDockWidgetArea) continue;
+#else
+        if(dw->objectName()!="aiChatDockWidget") continue;
+#endif
+        if(hiddenDocks.contains(dw->objectName())){
+            dw->setVisible(false);
+        }else{
+            if(!visible){
+                dw->setProperty("toBeRaised",dw->property("isVisible").toBool());
+                if(dw->property("isVisible").toBool()){
+                    collectDocksToBeRaised<<dw->objectName();
+                }
+            }
+            dw->setVisible(visible);
+            if(visible && dw->property("toBeRaised").toBool()){
+                tobeRaised<<dw;
+            }
+        }
+    }
+    foreach(QDockWidget* dw,tobeRaised){
+        dw->raise();
+    }
+    if(visible){
+        // force update of TOC
+        updateTOCs();
+    }else{
+        // store docks to be raised in config
+        // to handle restart correctly
+        docksToBeRaised=collectDocksToBeRaised.join("|");
+    }
+}
+/*!
+ * \brief toggle visibility right dock which the ai panel
+ * \param visible
+ */
+void Texstudio::toggleAIDocks(bool visible)
+{
+    QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
+    const QStringList hiddenDocks=hiddenLeftPanelWidgets.split("|");
+    QList<QDockWidget*>tobeRaised;
+    QStringList collectDocksToBeRaised;
+    foreach(QDockWidget* dw,lst){
+#if QT_VERSION >= 0x060900
+        if(dw->dockLocation()!=Qt::RightDockWidgetArea) continue;
+#else
+        if(dw->objectName()!="aiChatDockWidget") continue;
+#endif
         if(hiddenDocks.contains(dw->objectName())){
             dw->setVisible(false);
         }else{
@@ -12962,6 +13063,7 @@ void Texstudio::updateDockVisibility(bool visible)
         }
     }
 }
+
 /*!
  * \brief at start with old window set-up, all dock may be involuntarily be spread out (not tabified)
  * This is checked here.
@@ -12972,6 +13074,7 @@ bool Texstudio::checkDockSpread()
     QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
     QList<QDockWidget*>tabifiedWidgets;
     foreach(QDockWidget* dw,lst){
+        if (dw == aiChatDockWidget) continue;
         tabifiedWidgets.append(tabifiedDockWidgets(dw));
     }
     return tabifiedWidgets.isEmpty();

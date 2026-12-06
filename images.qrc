@@ -3,6 +3,7 @@
 <file>images-ng/acroread.svg</file>
 <file>images-ng/addCol.svg</file>
 <file>images-ng/addRow.svg</file>
+<file>images-ng/aisidebar.svg</file>
 <file>images-ng/alignCols.svgz</file>
 <file>images-ng/all.svg</file>
 <file>images-ng/all_dm.svg</file>
@@ -305,6 +306,8 @@
 <file>images-ng/colibre/addCol_dm.svg</file>
 <file>images-ng/colibre/addRow.svg</file>
 <file>images-ng/colibre/addRow_dm.svg</file>
+<file>images-ng/colibre/aisidebar.svg</file>
+<file>images-ng/colibre/aisidebar_dm.svg</file>
 <file>images-ng/colibre/alignCols.svg</file>
 <file>images-ng/colibre/alignCols_dm.svg</file>
 <file>images-ng/colibre/all.svg</file>

@@ -9,11 +9,10 @@
 #include "chatdelegate.h"
 #include "llm/llm_stream.hpp"
 
-class AIChatAssistant : public QDialog
+class AIChatAssistant : public QWidget
 {
     Q_OBJECT
 public:
-    static QString streamDeltaText(const std::string &eventData);
     explicit AIChatAssistant(QWidget *parent = nullptr);
     ~AIChatAssistant() override;
 
@@ -21,6 +20,7 @@ public:
     void clearConversation();
     void executeQuery();
 
+    static QString streamDeltaText(const std::string &eventData);
 signals:
     void insertText(QString text);
     void executeMacro(QString script);
@@ -28,6 +28,7 @@ signals:
 private slots:
     void slotSend(bool fromToolCall=false);
     void slotInsert();
+    void slotAddFavourite();
     void slotCopyText();
     void slotOptions();
     void slotSearch();
@@ -53,6 +54,8 @@ protected:
     QListView *chatView;
     QStandardItemModel *chatmodel;
     QSplitter *hlBrowser;
+    QAction *m_actShow;
+    QMenu *m_newChatMenu;
 
     QString m_response;
     QString m_conversationFileName;
@@ -106,6 +109,18 @@ protected:
      * \brief register functions as tools for AI provider
      */
     void registerToolFunctions();
+
+    // handle favourite queries
+    struct FavouriteQuery
+    {
+        QString title;
+        QString query;
+    };
+    QList<FavouriteQuery> m_favouriteQueries;
+
+    void loadFavourites();
+    void storeFavourites();
+    void updateFavouriteMenu();
 };
 
 #endif // AICHATASSISTANT_H

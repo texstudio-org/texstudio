@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 24 24"
+   id="svg5"
+   sodipodi:docname="aisidebar_dm.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="48.541667"
+     inkscape:cx="13.256652"
+     inkscape:cy="13.709871"
+     inkscape:window-width="2493"
+     inkscape:window-height="1374"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5" />
+  <rect
+     x="-15.5"
+     y="2.5"
+     width="13"
+     height="13"
+     fill="#3a3a38"
+     id="rect1"
+     transform="scale(-1,1)" />
+  <rect
+     x="-15.5"
+     y="15.5"
+     width="13"
+     height="6"
+     fill="#c8c6c4"
+     id="rect2"
+     transform="scale(-1,1)" />
+  <rect
+     x="-21.5"
+     y="2.5"
+     width="6"
+     height="19"
+     fill="#0063b1"
+     id="rect3"
+     transform="scale(-1,1)" />
+  <g
+     stroke="#fafafa"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="g5"
+     transform="matrix(-1,0,0,1,24,0)">
+    <path
+       d="m 2.5,2.5 v 19 h 19 v -19 z"
+       fill="none"
+       id="path3" />
+    <path
+       d="m 8.5,2.5 v 19"
+       fill="#3a3a38"
+       id="path4" />
+    <path
+       d="M 21.5,15.5 H 8.5"
+       fill="#3a3a38"
+       id="path5" />
+  </g>
+</svg>

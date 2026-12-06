@@ -10,7 +10,7 @@
 extern Texstudio *txsInstance;
 
 AIChatAssistant::AIChatAssistant(QWidget *parent)
-    : QDialog{parent}
+    : QWidget{parent}
 {
     config=dynamic_cast<ConfigManager *>(ConfigManagerInterface::getInstance());
 
@@ -61,6 +61,8 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     hlBrowser->addWidget(wdgtTree);
     hlBrowser->addWidget(chatView);
 
+    wdgtTree->hide();
+
     // Set the stretch factors (30:70 ratio)
     int ratio=qRound(config->ai_splitter*100);
     hlBrowser->setStretchFactor(0, ratio);  // 30% for wdgtTree
@@ -85,6 +87,12 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     connect(m_actInsert,&QAction::triggered,this,&AIChatAssistant::slotInsert);
     m_btInsert=new QToolButton();
     m_btInsert->setDefaultAction(m_actInsert);
+    auto *actFavorite=new QAction(this);
+    actFavorite->setIcon(getRealIcon("bookmark-new"));
+    actFavorite->setToolTip(tr("Add favourite query"));
+    connect(actFavorite,&QAction::triggered,this,&AIChatAssistant::slotAddFavourite);
+    auto *btFavorite=new QToolButton();
+    btFavorite->setDefaultAction(actFavorite);
     m_actOptions=new QAction();
     m_actOptions->setIcon(getRealIcon("configure"));
     m_actOptions->setToolTip(tr("Options"));
@@ -97,6 +105,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     auto *vl=new QVBoxLayout();
     vl->addWidget(m_btSend,0,Qt::AlignTop);
     vl->addWidget(m_btInsert,0,Qt::AlignTop);
+    vl->addWidget(btFavorite,0,Qt::AlignTop);
     auto *vspacer=new QSpacerItem(20,40,QSizePolicy::Minimum,QSizePolicy::Expanding);
     vl->addSpacerItem(vspacer);
     vl->addWidget(m_btOptions,0,Qt::AlignBottom);
@@ -104,12 +113,37 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     auto *wdgt=new QWidget();
     wdgt->setLayout(hlayout);
 
+    m_newChatMenu=new QMenu();
+    m_actShow=new QAction(tr("&Show/Hide previous conversations"));
+    connect(m_actShow,&QAction::triggered,[=](){
+        wdgtTree->setVisible(!wdgtTree->isVisible());
+    });
+    m_newChatMenu->addAction(m_actShow);
+    m_newChatMenu->addSeparator();
+
+    auto *actNewChat=new QAction(this);
+    actNewChat->setIcon(getRealIcon("document-new"));
+    actNewChat->setToolTip(tr("Start a new conversation"));
+    connect(actNewChat,&QAction::triggered,this,&AIChatAssistant::clearConversation);
+    auto *btNewChat=new QToolButton();
+    btNewChat->setDefaultAction(actNewChat);
+    btNewChat->setPopupMode(QToolButton::MenuButtonPopup);
+    btNewChat->setMenu(m_newChatMenu);
+    auto *topLayout=new QHBoxLayout();
+    topLayout->setContentsMargins(0,0,0,3);
+    topLayout->addWidget(btNewChat,0,Qt::AlignLeft);
+    topLayout->addStretch();
+    auto *topWidget=new QWidget();
+    topWidget->setLayout(topLayout);
+
     auto *splt=new QSplitter();
     splt->setOrientation(Qt::Vertical);
     splt->addWidget(hlBrowser);
     splt->addWidget(wdgt);
 
     auto *ly=new QVBoxLayout();
+    ly->setSpacing(0);
+    ly->addWidget(topWidget);
     ly->addWidget(splt);
     setLayout(ly);
     setWindowTitle(tr("AI chat assistant"));
@@ -121,10 +155,16 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
 
     // register AI tool functions
     registerToolFunctions();
+
+    // load favourites
+    loadFavourites();
 }
 
 AIChatAssistant::~AIChatAssistant()
 {
+    // store favourites
+    storeFavourites();
+
     config->ai_width=width();
     config->ai_height=height();
     QList<int> sizes=hlBrowser->sizes();
@@ -133,6 +173,7 @@ AIChatAssistant::~AIChatAssistant()
         networkManager->deleteLater();
         networkManager=nullptr;
     }
+    delete m_newChatMenu;
 }
 /*!
  * \brief preset query text
@@ -331,6 +372,28 @@ void AIChatAssistant::slotInsert()
 {
     if(m_response.isEmpty()) return;
     insertTextAtCursor(m_response);
+}
+/*!
+ * \brief add current query as "favourite" for easy reuse
+ */
+void AIChatAssistant::slotAddFavourite()
+{
+    QString question=leEntry->toPlainText();
+    if(question.isEmpty()){
+        return;
+    }
+    // ask for a name for the favourite
+    bool ok;
+    QString name = QInputDialog::getText(this, tr("Add favourite query"),
+                                         tr("Name for favourite query:"), QLineEdit::Normal,
+                                         question.left(20), &ok);
+    if (ok && !name.isEmpty()) {
+        FavouriteQuery fq;
+        fq.title=name;
+        fq.query=question;
+        m_favouriteQueries.append(fq);
+        updateFavouriteMenu();
+    }
 }
 
 void AIChatAssistant::slotCopyText()
@@ -1155,10 +1218,10 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
         QDocumentCursor cursor=ed->cursor();
         if(cursor.hasSelection()){
             cursor.replaceSelectedText(text);
-            return "operation:success";
+            return "operation:success. Replaced selected text:"+text;
         }else{
             cursor.insertText(text);
-            return "operation:success";
+            return "operation:success. Inserted text:"+text;
         }
     }
     return "operation:failed, no editor";
@@ -1172,22 +1235,11 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
  */
 QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &parameter) const
 {
-    QString argument=parameter.mid(1,parameter.length()-2); // remove braces
-    QStringList parts=argument.split(",");
+    QJsonDocument doc=QJsonDocument::fromJson(parameter.toUtf8());
+    QJsonObject obj=doc.object();
     QMap<QString, int> args;
-    for(const QString &part:parts){
-        QStringList kv=part.split(":");
-        if(kv.size()==2){
-            QString key=kv[0].trimmed();
-            key=key.mid(1,key.length()-2); // remove quotes
-            bool ok;
-            QString val=kv[1].trimmed();
-            val=val.mid(1,val.length()-2); // remove quotes
-            int value=val.toInt(&ok);
-            if(ok){
-                args[key]=value;
-            }
-        }
+    for(auto it=obj.begin();it!=obj.end();++it){
+        args[it.key()]=it.value().toInt(-1);
     }
     return args;
 }
@@ -1229,6 +1281,72 @@ void AIChatAssistant::registerToolFunctions()
     m_toolFunctions<<ToolFunction{"find_regexp","Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned","*text:search text that contains a regular expression\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input,true); }};
     m_toolFunctions<<ToolFunction{"replace_selected_text","Replace selected text with given text. If no text is selected, insert given text at current cursor position","*text:text to replace with",[this](QString input) { return this->tfReplaceSelectedText(input); }};
 }
+/*!
+ * \brief load query favourites from file
+ */
+void AIChatAssistant::loadFavourites()
+{
+    QString fn=config->configBaseDir+"/ai_conversation/favourites.json";
+    QFile file(fn);
+    if(file.open(QIODevice::ReadOnly)){
+        QByteArray data=file.readAll();
+        QJsonDocument doc=QJsonDocument::fromJson(data);
+        QJsonObject obj=doc.object();
+        QJsonArray ja_favourites=obj["favourites"].toArray();
+        foreach(const QJsonValue &val,ja_favourites){
+            QJsonObject jo=val.toObject();
+            FavouriteQuery fq;
+            fq.title=jo["title"].toString();
+            fq.query=jo["query"].toString();
+            m_favouriteQueries.append(fq);
+        }
+    }
+    updateFavouriteMenu();
+}
+
+/*!
+ * \brief save all favourites to a file for later reuse
+ * Use simple json format
+ */
+void AIChatAssistant::storeFavourites()
+{
+    QString fn=config->configBaseDir+"/ai_conversation/favourites.json";
+    QJsonObject dd;
+    QJsonArray ja_favourites;
+    foreach(FavouriteQuery fq,m_favouriteQueries){
+        QJsonObject jo_favourite;
+        jo_favourite["title"]=fq.title;
+        jo_favourite["query"]=fq.query;
+        ja_favourites.append(jo_favourite);
+    }
+    dd["favourites"]=ja_favourites;
+
+    QJsonDocument jsonDoc(dd);
+    QString data=jsonDoc.toJson();
+    writeToFile(fn,data);
+}
+
+/*!
+ * \brief update Favourite Menu in new chat button
+ */
+void AIChatAssistant::updateFavouriteMenu()
+{
+    m_newChatMenu->clear();
+    m_newChatMenu->addAction(m_actShow);
+    m_newChatMenu->addSeparator();
+    // fill with favourites
+    foreach(FavouriteQuery fq,m_favouriteQueries){
+        QAction *act=new QAction(fq.title,m_newChatMenu);
+        act->setData(fq.query);
+        connect(act,&QAction::triggered,[this,act](){
+            QString query=act->data().toString();
+            clearConversation();
+            leEntry->setText(query);
+            slotSend();
+        });
+        m_newChatMenu->addAction(act);
+    }
+}
 
 /*! TODO
  *  - insert packages
@@ -1236,4 +1354,5 @@ void AIChatAssistant::registerToolFunctions()
  *  - add to macros
  *  - modeltree for conversations
  *   + show summary of conversation in titles ?
+ *  - fix function call when streaming
  */
