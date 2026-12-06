@@ -96,6 +96,10 @@ void AIQueryStorageModel::setStoragePath(const QString &path)
     if(m_files.isEmpty()) {
         return;
     }
+    // filter out "favourites.json" files
+    m_files.erase(std::remove_if(m_files.begin(), m_files.end(), [](const QString &fileName) {
+        return fileName == "favourites.json";
+    }), m_files.end());
     m_shownFiles=m_files;
     generateSegments();
 }
