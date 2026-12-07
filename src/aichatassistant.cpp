@@ -119,6 +119,9 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
         wdgtTree->setVisible(!wdgtTree->isVisible());
     });
     m_newChatMenu->addAction(m_actShow);
+    m_actManageFavourites=new QAction(tr("Manage favourites"),this);
+    connect(m_actManageFavourites,&QAction::triggered,this,&AIChatAssistant::slotManageFavourites);
+    m_newChatMenu->addAction(m_actManageFavourites);
     m_newChatMenu->addSeparator();
 
     auto *actNewChat=new QAction(this);
@@ -395,6 +398,84 @@ void AIChatAssistant::slotAddFavourite()
         m_favouriteQueries.append(fq);
         updateFavouriteMenu();
     }
+}
+
+void AIChatAssistant::slotManageFavourites()
+{
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Manage favourites"));
+
+    auto *table=new QTableWidget(&dlg);
+    table->setColumnCount(2);
+    table->setHorizontalHeaderLabels({tr("Title"),tr("Query")});
+    table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table->setSelectionMode(QAbstractItemView::SingleSelection);
+    table->setAlternatingRowColors(true);
+    table->horizontalHeader()->setStretchLastSection(true);
+    table->setDragDropMode(QAbstractItemView::InternalMove);
+
+    table->setRowCount(m_favouriteQueries.size());
+    for(int row=0;row<m_favouriteQueries.size();++row){
+        table->setItem(row,0,new QTableWidgetItem(m_favouriteQueries.at(row).title));
+        table->setItem(row,1,new QTableWidgetItem(m_favouriteQueries.at(row).query));
+    }
+
+    auto *moveUp=new QPushButton(tr("Move up"),&dlg);
+    auto *moveDown=new QPushButton(tr("Move down"),&dlg);
+    auto *remove=new QPushButton(tr("Remove"),&dlg);
+    auto *controls=new QHBoxLayout();
+    controls->addWidget(moveUp);
+    controls->addWidget(moveDown);
+    controls->addWidget(remove);
+    controls->addStretch();
+
+    auto moveRow=[table](int offset){
+        const int row=table->currentRow();
+        const int target=row+offset;
+        if(row<0 || target<0 || target>=table->rowCount()){
+            return;
+        }
+        for(int column=0;column<table->columnCount();++column){
+            QTableWidgetItem *item=table->takeItem(row,column);
+            table->setItem(row,column,table->takeItem(target,column));
+            table->setItem(target,column,item);
+        }
+        table->selectRow(target);
+    };
+    connect(moveUp,&QPushButton::clicked,[moveRow](){ moveRow(-1); });
+    connect(moveDown,&QPushButton::clicked,[moveRow](){ moveRow(1); });
+    connect(remove,&QPushButton::clicked,[table](){
+        const int row=table->currentRow();
+        if(row>=0){
+            table->removeRow(row);
+        }
+    });
+
+    auto *buttonBox=new QDialogButtonBox(QDialogButtonBox::Ok|QDialogButtonBox::Cancel,&dlg);
+    connect(buttonBox,&QDialogButtonBox::accepted,[this,&dlg,table](){
+        QList<FavouriteQuery> favourites;
+        for(int row=0;row<table->rowCount();++row){
+            const QString title=table->item(row,0)->text().trimmed();
+            const QString query=table->item(row,1)->text();
+            if(title.isEmpty() || query.isEmpty()){
+                QMessageBox::warning(&dlg,tr("Invalid favourite"),
+                                     tr("Favourite titles and queries must not be empty."));
+                return;
+            }
+            favourites.append({title,query});
+        }
+        m_favouriteQueries=favourites;
+        updateFavouriteMenu();
+        dlg.accept();
+    });
+    connect(buttonBox,&QDialogButtonBox::rejected,&dlg,&QDialog::reject);
+
+    auto *layout=new QVBoxLayout(&dlg);
+    layout->addWidget(table);
+    layout->addLayout(controls);
+    layout->addWidget(buttonBox);
+    dlg.resize(600,350);
+    dlg.exec();
 }
 
 void AIChatAssistant::slotCopyText()
@@ -1397,6 +1478,7 @@ void AIChatAssistant::updateFavouriteMenu()
 {
     m_newChatMenu->clear();
     m_newChatMenu->addAction(m_actShow);
+    m_newChatMenu->addAction(m_actManageFavourites);
     m_newChatMenu->addSeparator();
     // fill with favourites
     foreach(FavouriteQuery fq,m_favouriteQueries){

@@ -31,6 +31,7 @@ private slots:
     void slotSend(bool fromToolCall=false);
     void slotInsert();
     void slotAddFavourite();
+    void slotManageFavourites();
     void slotCopyText();
     void slotOptions();
     void slotSearch();
@@ -57,6 +58,7 @@ protected:
     QStandardItemModel *chatmodel;
     QSplitter *hlBrowser;
     QAction *m_actShow;
+    QAction *m_actManageFavourites;
     QMenu *m_newChatMenu;
 
     QString m_response;
