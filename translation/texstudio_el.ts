@@ -18,8 +18,8 @@
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="228"/>
-        <location filename="../src/aichatassistant.cpp" line="524"/>
-        <location filename="../src/aichatassistant.cpp" line="598"/>
+        <location filename="../src/aichatassistant.cpp" line="525"/>
+        <location filename="../src/aichatassistant.cpp" line="614"/>
         <source>Send Query to AI provider</source>
         <translation>Αποστολή ερωτήματος στον πάροχο AI</translation>
     </message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="92"/>
-        <location filename="../src/aichatassistant.cpp" line="387"/>
+        <location filename="../src/aichatassistant.cpp" line="388"/>
         <source>Add favourite query</source>
         <translation type="unfinished"/>
     </message>
@@ -60,71 +60,71 @@
         <translation>Βοηθός AI</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="361"/>
+        <location filename="../src/aichatassistant.cpp" line="362"/>
         <source>Stop current query !</source>
         <translation>Διακοπή</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="388"/>
+        <location filename="../src/aichatassistant.cpp" line="389"/>
         <source>Name for favourite query:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="438"/>
+        <location filename="../src/aichatassistant.cpp" line="439"/>
         <source>System prompt can&apos;t be altered mid-conversation</source>
         <translation>Δεν είναι δυνατή η επεξεργασία του system prompt κατά τη διάρκεια της συζήτησης</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="442"/>
+        <location filename="../src/aichatassistant.cpp" line="443"/>
         <source>System prompt</source>
         <translation>System prompt</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="457"/>
+        <location filename="../src/aichatassistant.cpp" line="458"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="458"/>
+        <location filename="../src/aichatassistant.cpp" line="459"/>
         <source>Temperature not supported for local models</source>
         <translation>Η παράμετρος temperature δεν υποστηρίζεται από τα τοπικά μοντέλα</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="462"/>
+        <location filename="../src/aichatassistant.cpp" line="463"/>
         <source>Values between 0 and %1</source>
         <translation>Τιμές από 0 μέχρι %1</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="470"/>
+        <location filename="../src/aichatassistant.cpp" line="471"/>
         <source>Stream results</source>
         <translation>Μετάδοση αποτελεσμάτων</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="570"/>
-        <location filename="../src/aichatassistant.cpp" line="589"/>
-        <location filename="../src/aichatassistant.cpp" line="626"/>
+        <location filename="../src/aichatassistant.cpp" line="586"/>
+        <location filename="../src/aichatassistant.cpp" line="605"/>
+        <location filename="../src/aichatassistant.cpp" line="642"/>
         <source>Execute as macro</source>
         <translation>Εκτέλεση ως μακροεντολή</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="572"/>
-        <location filename="../src/aichatassistant.cpp" line="591"/>
-        <location filename="../src/aichatassistant.cpp" line="631"/>
+        <location filename="../src/aichatassistant.cpp" line="588"/>
+        <location filename="../src/aichatassistant.cpp" line="607"/>
+        <location filename="../src/aichatassistant.cpp" line="647"/>
         <source>Insert into text</source>
         <translation>Εισαγωγή ως κείμενο</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="629"/>
+        <location filename="../src/aichatassistant.cpp" line="645"/>
         <source>Insert code into text</source>
         <translation>Εισαγωγή κώδικα στο κείμενο</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="658"/>
+        <location filename="../src/aichatassistant.cpp" line="674"/>
         <source>&amp;Copy</source>
         <translation>&amp;Αντιγραφή</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="465"/>
+        <location filename="../src/aichatassistant.cpp" line="466"/>
         <source>Temperature</source>
         <translation>Θερμοκρασία</translation>
     </message>
@@ -4145,11 +4145,6 @@ text: το κείμενο του αντικειμένου</translation>
         <translation>\deleted{κείμενο} (πακέτο changes)</translation>
     </message>
     <message>
-        <location filename="../src/additionaltranslations.cpp" line="141"/>
-        <source>\replaced{text}{replacement} (changes)</source>
-        <translation>\replaced{κείμενο προς εύρεση}{κείμενο προς αντικατάσταση} (πακέτο changes)</translation>
-    </message>
-    <message>
         <location filename="../src/additionaltranslations.cpp" line="151"/>
         <source>Inline math - $...$</source>
         <translation>Μαθηματικά στη γραμμή - $...$</translation>
@@ -4368,6 +4363,11 @@ text: το κείμενο του αντικειμένου</translation>
         <location filename="../src/additionaltranslations.cpp" line="72"/>
         <source>The description environment produces a labelled list.%nEach item of the list begins with an \item[label] command.</source>
         <translation>Το περιβάλλον description δημιουργεί μία προσαρμοσμένη λίστα. Κάθε αντικείμενο αυτής της λίστας πρέπει να ξεκινάει με την εντολή \item[ετικέτα].</translation>
+    </message>
+    <message>
+        <location filename="../src/additionaltranslations.cpp" line="141"/>
+        <source>\replaced{replacement}{text} (changes)</source>
+        <translation>\replaced{κείμενο προς εύρεση}{κείμενο προς αντικατάσταση} (πακέτο changes)</translation>
     </message>
     <message>
         <location filename="../src/additionaltranslations.cpp" line="143"/>
@@ -5800,11 +5800,6 @@ The wizard does not support command </source>
         <location filename="../src/latexdocument.cpp" line="2908"/>
         <source>Unknown magic comment</source>
         <translation>Άγνωστο μαγικό σχόλιο</translation>
-    </message>
-    <message>
-        <location filename="../src/tests/structureview_t.cpp" line="15"/>
-        <source>LABELS</source>
-        <translation>LABELS</translation>
     </message>
 </context>
 <context>
@@ -8793,18 +8788,12 @@ Do you want them to be saved?</source>
     <message>
         <location filename="../src/codesnippet.cpp" line="255"/>
         <location filename="../src/codesnippet.cpp" line="257"/>
-        <location filename="../src/tests/codesnippet_t.cpp" line="56"/>
-        <location filename="../src/tests/codesnippet_t.cpp" line="358"/>
-        <location filename="../src/tests/latexcompleter_t.cpp" line="321"/>
         <source>*environment-name*</source>
         <translation>*environment-name*</translation>
     </message>
     <message>
         <location filename="../src/codesnippet.cpp" line="256"/>
         <location filename="../src/codesnippet.cpp" line="282"/>
-        <location filename="../src/tests/codesnippet_t.cpp" line="140"/>
-        <location filename="../src/tests/codesnippet_t.cpp" line="437"/>
-        <location filename="../src/tests/latexcompleter_t.cpp" line="322"/>
         <source>content...</source>
         <translation>περιεχόμενο...</translation>
     </message>
