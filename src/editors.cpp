@@ -116,6 +116,17 @@ void Editors::moveEditor(LatexEditorView *edView, Editors::Position pos)
 	}
 	}
 }
+/*!
+ * \brief work-around when pdf is enlarged and shrinks again
+ * alternative workaround like #4767
+ */
+void Editors::fixTabPositioning()
+{
+    for (int group = 0; group < tabGroups.length(); group++) {
+        tabGroups[group]->setUsesScrollButtons(false);
+        tabGroups[group]->setUsesScrollButtons(true);
+    }
+}
 
 /*!
  * Insert the editor in the given tabWidget at pos.

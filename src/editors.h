@@ -18,6 +18,7 @@ public:
 	void insertEditor(LatexEditorView *edView, int index, bool asCurrent = true);
 	enum Position {AbsoluteFront, AbsoluteEnd, GroupFront, GroupEnd};
 	void moveEditor(LatexEditorView *edView, Position pos);
+    void fixTabPositioning();
 public slots:
 	void requestCloseEditor(LatexEditorView *edView);
 	void removeEditor(LatexEditorView *edView);
