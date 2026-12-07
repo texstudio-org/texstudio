@@ -37,7 +37,7 @@
         <location filename="../src/aichatassistant.cpp" line="92"/>
         <location filename="../src/aichatassistant.cpp" line="387"/>
         <source>Add favourite query</source>
-        <translation type="unfinished"/>
+        <translation>Kedvenc lekérdezés hozzáadása</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="98"/>
@@ -47,12 +47,12 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="117"/>
         <source>&amp;Show/Hide previous conversations</source>
-        <translation type="unfinished"/>
+        <translation>&amp;Korábbi beszélgetések megjelenítése/elrejtése</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="126"/>
         <source>Start a new conversation</source>
-        <translation type="unfinished"/>
+        <translation>Új beszélgetés indítása</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="149"/>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="388"/>
         <source>Name for favourite query:</source>
-        <translation type="unfinished"/>
+        <translation>Kedvenc lekérdezés neve:</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="438"/>
@@ -3351,13 +3351,14 @@ Biztosan ezt szeretné beállítani?</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Error retrieving models</source>
-        <translation type="unfinished"/>
+        <translation>Hiba a modellek lekérésekor</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Failed to retrieve models from the AI provider:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Nem sikerült lekérni a modelleket az MI szolgáltatótól:
+%1</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="906"/>
@@ -10872,7 +10873,7 @@ sablon helyét, és csomagolja ki a sablont.</translation>
     <message>
         <location filename="../src/texstudio.cpp" line="711"/>
         <source>Right Side Panel</source>
-        <translation type="unfinished"/>
+        <translation>Jobb oldali panel</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="782"/>

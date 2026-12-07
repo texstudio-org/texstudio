@@ -37,7 +37,7 @@
         <location filename="../src/aichatassistant.cpp" line="92"/>
         <location filename="../src/aichatassistant.cpp" line="387"/>
         <source>Add favourite query</source>
-        <translation type="unfinished"/>
+        <translation>Adicionar consulta favorita</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="98"/>
@@ -47,12 +47,12 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="117"/>
         <source>&amp;Show/Hide previous conversations</source>
-        <translation type="unfinished"/>
+        <translation>Mo&amp;strar/Ocultar conversas prévias</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="126"/>
         <source>Start a new conversation</source>
-        <translation type="unfinished"/>
+        <translation>Iniciar nova conversa</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="149"/>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="388"/>
         <source>Name for favourite query:</source>
-        <translation type="unfinished"/>
+        <translation>Nome da consulta favorita:</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="438"/>
@@ -3360,13 +3360,14 @@ tecla mesmo assim?</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Error retrieving models</source>
-        <translation type="unfinished"/>
+        <translation>Erro ao obter modelos</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Failed to retrieve models from the AI provider:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Falha ao obter modelos do fornecedor de IA:
+%1</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="906"/>
@@ -10891,7 +10892,7 @@ o modelo para editar ficheiros individuais.</translation>
     <message>
         <location filename="../src/texstudio.cpp" line="711"/>
         <source>Right Side Panel</source>
-        <translation type="unfinished"/>
+        <translation>Painel direito</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="782"/>
