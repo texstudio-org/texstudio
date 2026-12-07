@@ -221,7 +221,7 @@
     <insert id="comment" text="\comment{}" insert="\comment{%&lt;comment%>}" info="\comment{comment} (changes)" icon="annotation_text"/>
     <insert id="added" text="\added{}" insert="\added{%&lt;text%>}" info="\added{text} (changes)" icon="annotation_add"/>
     <insert id="deleted" text="\deleted{}" insert="\deleted{%&lt;text%>}" info="\deleted{text} (changes)" icon="annotation_del"/>
-    <insert id="replaced" text="\replaced{}{}" insert="\replaced{%&lt;text%>}{%&lt;replacement%>}" info="\replaced{text}{replacement} (changes)" icon="annotation_replace"/>
+    <insert id="replaced" text="\replaced{}{}" insert="\replaced{%&lt;replacement%>}{%&lt;text%>}" info="\replaced{replacement}{text} (changes)" icon="annotation_replace"/>
   </menu>
 
   <menu id="references" text="Cross References">
