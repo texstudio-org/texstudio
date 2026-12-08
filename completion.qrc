@@ -2291,6 +2291,7 @@
 <file>completion/linsys.cwl</file>
 <file>completion/lips.cwl</file>
 <file>completion/lipsum.cwl</file>
+<file>completion/lisnoti.cwl</file>
 <file>completion/lisp-mod-fpnum.cwl</file>
 <file>completion/lisp-mod-l3regex.cwl</file>
 <file>completion/lisp-on-tex.cwl</file>
@@ -4248,6 +4249,7 @@
 <file>completion/trajan.cwl</file>
 <file>completion/tram.cwl</file>
 <file>completion/tramlines.cwl</file>
+<file>completion/transcript.cwl</file>
 <file>completion/translations.cwl</file>
 <file>completion/translator.cwl</file>
 <file>completion/transparent.cwl</file>

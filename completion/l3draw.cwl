@@ -1,5 +1,5 @@
 # l3draw package
-# Matthew Bertucci 2026-06-02
+# Matthew Bertucci 2026-12-02
 
 \draw_set_baseline:n {%<⟨length⟩%>}#/%expl3
 \draw_begin:#/%expl3
@@ -44,6 +44,10 @@
 \draw_path_scope_begin:#/%expl3
 \draw_path_scope_end:#/%expl3
 \draw_path_use:n {%<⟨action(s)⟩%>}#/%expl3
+\draw_path_xmax:#/%expl3
+\draw_path_xmin:#/%expl3
+\draw_path_ymax:#/%expl3
+\draw_path_ymin:#/%expl3
 \draw_point:n {%<⟨point⟩%>}#/%expl3
 \draw_point_interpolate_arc_axes:nnnnnn {%<⟨part⟩%>} {%<⟨center⟩%>} {%<⟨axis1⟩%>} {%<⟨axis2⟩%>} {%<⟨start⟩%>} {%<⟨end⟩%>}#/%expl3
 \draw_point_interpolate_curve:nnnn {%<⟨part⟩%>} {%<⟨start⟩%>} {%<⟨control⟩%>} {%<⟨end⟩%>}#/%expl3
