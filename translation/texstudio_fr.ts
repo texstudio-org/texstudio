@@ -17,9 +17,9 @@
         <translation>Saisissez votre requête ici</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="228"/>
-        <location filename="../src/aichatassistant.cpp" line="525"/>
-        <location filename="../src/aichatassistant.cpp" line="614"/>
+        <location filename="../src/aichatassistant.cpp" line="231"/>
+        <location filename="../src/aichatassistant.cpp" line="643"/>
+        <location filename="../src/aichatassistant.cpp" line="732"/>
         <source>Send Query to AI provider</source>
         <translation>Envoyer une requête au fournisseur d&apos;IA</translation>
     </message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="92"/>
-        <location filename="../src/aichatassistant.cpp" line="388"/>
+        <location filename="../src/aichatassistant.cpp" line="391"/>
         <source>Add favourite query</source>
         <translation>Ajouter la requête favorite</translation>
     </message>
@@ -50,81 +50,122 @@
         <translation>&amp;Afficher/Masquer les conversations précédentes</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="126"/>
+        <location filename="../src/aichatassistant.cpp" line="122"/>
+        <location filename="../src/aichatassistant.cpp" line="406"/>
+        <source>Manage favourites</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="129"/>
         <source>Start a new conversation</source>
         <translation>Commencer une nouvelle conversation</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="149"/>
+        <location filename="../src/aichatassistant.cpp" line="152"/>
         <source>AI chat assistant</source>
         <translation>Assistant de conversation IA</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="362"/>
+        <location filename="../src/aichatassistant.cpp" line="365"/>
         <source>Stop current query !</source>
         <translation>Arrêter la requête en cours !</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="389"/>
+        <location filename="../src/aichatassistant.cpp" line="392"/>
         <source>Name for favourite query:</source>
         <translation>Nom de la requête préférée :</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="439"/>
+        <location filename="../src/aichatassistant.cpp" line="410"/>
+        <source>Title</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="417"/>
+        <source>Query</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="429"/>
+        <source>Move up</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="430"/>
+        <source>Move down</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="431"/>
+        <source>Remove</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="489"/>
+        <source>Invalid favourite</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="490"/>
+        <source>Favourite titles and queries must not be empty.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="557"/>
         <source>System prompt can&apos;t be altered mid-conversation</source>
         <translation>L&apos;invite du système ne peut pas être modifiée en cours de conversation</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="443"/>
+        <location filename="../src/aichatassistant.cpp" line="561"/>
         <source>System prompt</source>
         <translation>Invite système</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="458"/>
+        <location filename="../src/aichatassistant.cpp" line="576"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="459"/>
+        <location filename="../src/aichatassistant.cpp" line="577"/>
         <source>Temperature not supported for local models</source>
         <translation>La température n&apos;est pas prise en charge par les modèles locaux.</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="463"/>
+        <location filename="../src/aichatassistant.cpp" line="581"/>
         <source>Values between 0 and %1</source>
         <translation>Valeurs comprises entre 0 et %1</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="471"/>
+        <location filename="../src/aichatassistant.cpp" line="589"/>
         <source>Stream results</source>
         <translation>Résultats du flux</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="586"/>
-        <location filename="../src/aichatassistant.cpp" line="605"/>
-        <location filename="../src/aichatassistant.cpp" line="642"/>
+        <location filename="../src/aichatassistant.cpp" line="704"/>
+        <location filename="../src/aichatassistant.cpp" line="723"/>
+        <location filename="../src/aichatassistant.cpp" line="760"/>
         <source>Execute as macro</source>
         <translation>Exécuter en tant que macro</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="588"/>
-        <location filename="../src/aichatassistant.cpp" line="607"/>
-        <location filename="../src/aichatassistant.cpp" line="647"/>
+        <location filename="../src/aichatassistant.cpp" line="706"/>
+        <location filename="../src/aichatassistant.cpp" line="725"/>
+        <location filename="../src/aichatassistant.cpp" line="765"/>
         <source>Insert into text</source>
         <translation>Insérer dans le texte</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="645"/>
+        <location filename="../src/aichatassistant.cpp" line="763"/>
         <source>Insert code into text</source>
         <translation>Insérer le code dans le texte</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="674"/>
+        <location filename="../src/aichatassistant.cpp" line="792"/>
         <source>&amp;Copy</source>
         <translation>&amp;Copier</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="466"/>
+        <location filename="../src/aichatassistant.cpp" line="584"/>
         <source>Temperature</source>
         <translation>Température</translation>
     </message>
@@ -4864,52 +4905,52 @@ Voulez-vous supprimer ces macros ?</translation>
 <context>
     <name>Editors</name>
     <message>
-        <location filename="../src/editors.cpp" line="469"/>
+        <location filename="../src/editors.cpp" line="480"/>
         <source>Move to other view</source>
         <translation>Aller à l&apos;autre vue</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="474"/>
+        <location filename="../src/editors.cpp" line="485"/>
         <source>Move all others to other view</source>
         <translation>Déplacer tous les autres vers une autre vue</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="479"/>
+        <location filename="../src/editors.cpp" line="490"/>
         <source>Move all to other view</source>
         <translation>Déplacer tout vers l&apos;autre vue</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="485"/>
+        <location filename="../src/editors.cpp" line="496"/>
         <source>Split Vertically</source>
         <translation>Séparer verticalement</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="485"/>
+        <location filename="../src/editors.cpp" line="496"/>
         <source>Split Horizontally</source>
         <translation>Séparer horizontalement</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="490"/>
+        <location filename="../src/editors.cpp" line="501"/>
         <source>Copy file path</source>
         <translation>Copier le chemin du fichier</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="498"/>
+        <location filename="../src/editors.cpp" line="509"/>
         <source>Set Read-Only</source>
         <translation>Mettre en lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="500"/>
+        <location filename="../src/editors.cpp" line="511"/>
         <source>Unset Read-Only</source>
         <translation>Retirer la lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="505"/>
+        <location filename="../src/editors.cpp" line="516"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="508"/>
+        <location filename="../src/editors.cpp" line="519"/>
         <source>Close All Other Documents</source>
         <translation>Fermer tous les autres documents</translation>
     </message>
@@ -12291,7 +12332,7 @@ ou fermer cet autre fichier avant de pouvoir l&apos;écraser.</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="3250"/>
-        <location filename="../src/texstudio.cpp" line="13478"/>
+        <location filename="../src/texstudio.cpp" line="13479"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
@@ -13026,135 +13067,135 @@ Voulez-vous le laisser ouvert ? Cela peut causer une perte de données.</transla
 </translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="12755"/>
+        <location filename="../src/texstudio.cpp" line="12756"/>
         <source>Error when communicating with LT: %1</source>
         <translation>Erreur lors de la communication avec LT : %1</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13146"/>
-        <location filename="../src/texstudio.cpp" line="13989"/>
+        <location filename="../src/texstudio.cpp" line="13147"/>
+        <location filename="../src/texstudio.cpp" line="13990"/>
         <source>untitled</source>
         <translation>sans nom</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13165"/>
-        <location filename="../src/texstudio.cpp" line="14032"/>
+        <location filename="../src/texstudio.cpp" line="13166"/>
+        <location filename="../src/texstudio.cpp" line="14033"/>
         <source>TODO</source>
         <translation>À FAIRE</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13299"/>
-        <location filename="../src/texstudio.cpp" line="13306"/>
-        <location filename="../src/texstudio.cpp" line="13314"/>
-        <location filename="../src/texstudio.cpp" line="13355"/>
+        <location filename="../src/texstudio.cpp" line="13300"/>
+        <location filename="../src/texstudio.cpp" line="13307"/>
+        <location filename="../src/texstudio.cpp" line="13315"/>
+        <location filename="../src/texstudio.cpp" line="13356"/>
         <source>Document: </source>
         <translation>Document : </translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13417"/>
+        <location filename="../src/texstudio.cpp" line="13418"/>
         <source>Close document</source>
         <translation>Fermer le document</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13418"/>
+        <location filename="../src/texstudio.cpp" line="13419"/>
         <source>Set as explicit root document</source>
         <translation>Déclarer comme document maître explicite</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13419"/>
+        <location filename="../src/texstudio.cpp" line="13420"/>
         <source>Open all related documents</source>
         <translation>Ouvrir tous les documents liés</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13420"/>
+        <location filename="../src/texstudio.cpp" line="13421"/>
         <source>Close all related documents</source>
         <translation>Fermer tous les documents liés</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13422"/>
+        <location filename="../src/texstudio.cpp" line="13423"/>
         <source>Remove explicit root document role</source>
         <translation>Supprimer le rôle de document maître explicite</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13424"/>
+        <location filename="../src/texstudio.cpp" line="13425"/>
         <source>Show all open documents in this tree</source>
         <translation>Afficher tous les documents ouverts dans cette arborescence</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13426"/>
+        <location filename="../src/texstudio.cpp" line="13427"/>
         <source>Show only current document in this tree</source>
         <translation>Afficher seulement le document en cours dans cette arborescence</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13439"/>
+        <location filename="../src/texstudio.cpp" line="13440"/>
         <source>Copy filename</source>
         <translation>Copier le nom du fichier</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13440"/>
+        <location filename="../src/texstudio.cpp" line="13441"/>
         <source>Copy file path</source>
         <translation>Copier le chemin du fichier</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13449"/>
+        <location filename="../src/texstudio.cpp" line="13450"/>
         <source>Insert</source>
         <translation>Insérer</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13450"/>
         <location filename="../src/texstudio.cpp" line="13451"/>
+        <location filename="../src/texstudio.cpp" line="13452"/>
         <source>Insert as %1</source>
         <translation>Insérer comme %1</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13453"/>
+        <location filename="../src/texstudio.cpp" line="13454"/>
         <source>Find Usages</source>
         <translation>Chercher les usages</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13464"/>
+        <location filename="../src/texstudio.cpp" line="13465"/>
         <source>Insert Label</source>
         <translation>Insérer le label</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13468"/>
+        <location filename="../src/texstudio.cpp" line="13469"/>
         <source>Insert %1 to Label</source>
         <comment>autoreplaced, e.g.: Insert <byte value="xd"/>ef to Label</comment>
         <translation>Insérer %1 du label</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13472"/>
+        <location filename="../src/texstudio.cpp" line="13473"/>
         <source>Create Label</source>
         <translation>Créer un label</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13476"/>
+        <location filename="../src/texstudio.cpp" line="13477"/>
         <source>Cut</source>
         <translation>Couper</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13480"/>
+        <location filename="../src/texstudio.cpp" line="13481"/>
         <source>Paste Before</source>
         <translation>Coller avant</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13482"/>
+        <location filename="../src/texstudio.cpp" line="13483"/>
         <source>Paste After</source>
         <translation>Coller après</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13485"/>
+        <location filename="../src/texstudio.cpp" line="13486"/>
         <source>Indent Section</source>
         <translation>Indenter Section</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13487"/>
+        <location filename="../src/texstudio.cpp" line="13488"/>
         <source>Unindent Section</source>
         <translation>Désindenter Section</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13433"/>
-        <location filename="../src/texstudio.cpp" line="13491"/>
+        <location filename="../src/texstudio.cpp" line="13434"/>
+        <location filename="../src/texstudio.cpp" line="13492"/>
         <source>Expand Subitems</source>
         <translation>Développer les sous-items</translation>
     </message>
@@ -13176,40 +13217,40 @@ to join: teamtype join %2</source>
 Pour rejoindre : rejoindre le type d&apos;équipe %2</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13434"/>
-        <location filename="../src/texstudio.cpp" line="13493"/>
+        <location filename="../src/texstudio.cpp" line="13435"/>
+        <location filename="../src/texstudio.cpp" line="13494"/>
         <source>Collapse Subitems</source>
         <translation>Réduire les sous-items</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13506"/>
+        <location filename="../src/texstudio.cpp" line="13507"/>
         <source>Open Document</source>
         <translation>Ouvrir le document</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13507"/>
-        <location filename="../src/texstudio.cpp" line="13514"/>
+        <location filename="../src/texstudio.cpp" line="13508"/>
+        <location filename="../src/texstudio.cpp" line="13515"/>
         <source>Go to Definition</source>
         <translation>Aller à la définition</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13157"/>
-        <location filename="../src/texstudio.cpp" line="14016"/>
+        <location filename="../src/texstudio.cpp" line="13158"/>
+        <location filename="../src/texstudio.cpp" line="14017"/>
         <source>BIBLIOGRAPHY</source>
         <translation>BIBLIOGRAPHIE</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14024"/>
+        <location filename="../src/texstudio.cpp" line="14025"/>
         <source>MAGIC_COMMENTS</source>
         <translation>MAGIC_COMMENTS</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14040"/>
+        <location filename="../src/texstudio.cpp" line="14041"/>
         <source>BLOCK</source>
         <translation>BLOC</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14048"/>
+        <location filename="../src/texstudio.cpp" line="14049"/>
         <source>LABELS</source>
         <translation>ÉTIQUETTES</translation>
     </message>

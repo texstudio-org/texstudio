@@ -17,9 +17,9 @@
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="228"/>
-        <location filename="../src/aichatassistant.cpp" line="525"/>
-        <location filename="../src/aichatassistant.cpp" line="614"/>
+        <location filename="../src/aichatassistant.cpp" line="231"/>
+        <location filename="../src/aichatassistant.cpp" line="643"/>
+        <location filename="../src/aichatassistant.cpp" line="732"/>
         <source>Send Query to AI provider</source>
         <translation type="unfinished"/>
     </message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="92"/>
-        <location filename="../src/aichatassistant.cpp" line="388"/>
+        <location filename="../src/aichatassistant.cpp" line="391"/>
         <source>Add favourite query</source>
         <translation type="unfinished"/>
     </message>
@@ -50,81 +50,122 @@
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="126"/>
+        <location filename="../src/aichatassistant.cpp" line="122"/>
+        <location filename="../src/aichatassistant.cpp" line="406"/>
+        <source>Manage favourites</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="129"/>
         <source>Start a new conversation</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="149"/>
+        <location filename="../src/aichatassistant.cpp" line="152"/>
         <source>AI chat assistant</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="362"/>
+        <location filename="../src/aichatassistant.cpp" line="365"/>
         <source>Stop current query !</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="389"/>
+        <location filename="../src/aichatassistant.cpp" line="392"/>
         <source>Name for favourite query:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="439"/>
+        <location filename="../src/aichatassistant.cpp" line="410"/>
+        <source>Title</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="417"/>
+        <source>Query</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="429"/>
+        <source>Move up</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="430"/>
+        <source>Move down</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="431"/>
+        <source>Remove</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="489"/>
+        <source>Invalid favourite</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="490"/>
+        <source>Favourite titles and queries must not be empty.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/aichatassistant.cpp" line="557"/>
         <source>System prompt can&apos;t be altered mid-conversation</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="443"/>
+        <location filename="../src/aichatassistant.cpp" line="561"/>
         <source>System prompt</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="458"/>
+        <location filename="../src/aichatassistant.cpp" line="576"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="459"/>
+        <location filename="../src/aichatassistant.cpp" line="577"/>
         <source>Temperature not supported for local models</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="463"/>
+        <location filename="../src/aichatassistant.cpp" line="581"/>
         <source>Values between 0 and %1</source>
         <translation>Valors entre 0 i %1</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="471"/>
+        <location filename="../src/aichatassistant.cpp" line="589"/>
         <source>Stream results</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="586"/>
-        <location filename="../src/aichatassistant.cpp" line="605"/>
-        <location filename="../src/aichatassistant.cpp" line="642"/>
+        <location filename="../src/aichatassistant.cpp" line="704"/>
+        <location filename="../src/aichatassistant.cpp" line="723"/>
+        <location filename="../src/aichatassistant.cpp" line="760"/>
         <source>Execute as macro</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="588"/>
-        <location filename="../src/aichatassistant.cpp" line="607"/>
-        <location filename="../src/aichatassistant.cpp" line="647"/>
+        <location filename="../src/aichatassistant.cpp" line="706"/>
+        <location filename="../src/aichatassistant.cpp" line="725"/>
+        <location filename="../src/aichatassistant.cpp" line="765"/>
         <source>Insert into text</source>
         <translation>Inserir al text</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="645"/>
+        <location filename="../src/aichatassistant.cpp" line="763"/>
         <source>Insert code into text</source>
         <translation>Inserir codi al text</translation>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="674"/>
+        <location filename="../src/aichatassistant.cpp" line="792"/>
         <source>&amp;Copy</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/aichatassistant.cpp" line="466"/>
+        <location filename="../src/aichatassistant.cpp" line="584"/>
         <source>Temperature</source>
         <translation>Temperatura</translation>
     </message>
@@ -4822,52 +4863,52 @@ Do you want to remove them?</source>
 <context>
     <name>Editors</name>
     <message>
-        <location filename="../src/editors.cpp" line="469"/>
+        <location filename="../src/editors.cpp" line="480"/>
         <source>Move to other view</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="474"/>
+        <location filename="../src/editors.cpp" line="485"/>
         <source>Move all others to other view</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="479"/>
+        <location filename="../src/editors.cpp" line="490"/>
         <source>Move all to other view</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="485"/>
+        <location filename="../src/editors.cpp" line="496"/>
         <source>Split Vertically</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="485"/>
+        <location filename="../src/editors.cpp" line="496"/>
         <source>Split Horizontally</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="490"/>
+        <location filename="../src/editors.cpp" line="501"/>
         <source>Copy file path</source>
         <translation>Copia el camí del fitxer</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="498"/>
+        <location filename="../src/editors.cpp" line="509"/>
         <source>Set Read-Only</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="500"/>
+        <location filename="../src/editors.cpp" line="511"/>
         <source>Unset Read-Only</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="505"/>
+        <location filename="../src/editors.cpp" line="516"/>
         <source>Close</source>
         <translation>Tanca</translation>
     </message>
     <message>
-        <location filename="../src/editors.cpp" line="508"/>
+        <location filename="../src/editors.cpp" line="519"/>
         <source>Close All Other Documents</source>
         <translation>Tanca tots els altres documents</translation>
     </message>
@@ -12168,7 +12209,7 @@ this other file before you can overwrite it.</source>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="3250"/>
-        <location filename="../src/texstudio.cpp" line="13478"/>
+        <location filename="../src/texstudio.cpp" line="13479"/>
         <source>Copy</source>
         <translation>Copia</translation>
     </message>
@@ -12870,135 +12911,135 @@ Do you want to keep TeXstudio running? This may cause data corruption.</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="12755"/>
+        <location filename="../src/texstudio.cpp" line="12756"/>
         <source>Error when communicating with LT: %1</source>
         <translation>S&apos;ha produït un error durant la comunicació amb el LT: %1</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13146"/>
-        <location filename="../src/texstudio.cpp" line="13989"/>
+        <location filename="../src/texstudio.cpp" line="13147"/>
+        <location filename="../src/texstudio.cpp" line="13990"/>
         <source>untitled</source>
         <translation>sense títol</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13165"/>
-        <location filename="../src/texstudio.cpp" line="14032"/>
+        <location filename="../src/texstudio.cpp" line="13166"/>
+        <location filename="../src/texstudio.cpp" line="14033"/>
         <source>TODO</source>
         <translation>PER_FER</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13299"/>
-        <location filename="../src/texstudio.cpp" line="13306"/>
-        <location filename="../src/texstudio.cpp" line="13314"/>
-        <location filename="../src/texstudio.cpp" line="13355"/>
+        <location filename="../src/texstudio.cpp" line="13300"/>
+        <location filename="../src/texstudio.cpp" line="13307"/>
+        <location filename="../src/texstudio.cpp" line="13315"/>
+        <location filename="../src/texstudio.cpp" line="13356"/>
         <source>Document: </source>
         <translation>Document:</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13417"/>
+        <location filename="../src/texstudio.cpp" line="13418"/>
         <source>Close document</source>
         <translation>Tanca el document</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13418"/>
+        <location filename="../src/texstudio.cpp" line="13419"/>
         <source>Set as explicit root document</source>
         <translation>Estableix com a document arrel explícit</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13419"/>
+        <location filename="../src/texstudio.cpp" line="13420"/>
         <source>Open all related documents</source>
         <translation>Obre tots els documents relacionats</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13420"/>
+        <location filename="../src/texstudio.cpp" line="13421"/>
         <source>Close all related documents</source>
         <translation>Tanca tots els documents relacionats</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13422"/>
+        <location filename="../src/texstudio.cpp" line="13423"/>
         <source>Remove explicit root document role</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13424"/>
+        <location filename="../src/texstudio.cpp" line="13425"/>
         <source>Show all open documents in this tree</source>
         <translation>Mostra tots els documents oberts en aquest arbre</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13426"/>
+        <location filename="../src/texstudio.cpp" line="13427"/>
         <source>Show only current document in this tree</source>
         <translation>Mostra només el document actual en aquest arbre</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13439"/>
+        <location filename="../src/texstudio.cpp" line="13440"/>
         <source>Copy filename</source>
         <translation>Copia el nom de fitxer</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13440"/>
+        <location filename="../src/texstudio.cpp" line="13441"/>
         <source>Copy file path</source>
         <translation>Copia el camí del fitxer</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13449"/>
+        <location filename="../src/texstudio.cpp" line="13450"/>
         <source>Insert</source>
         <translation>Insereix</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13450"/>
         <location filename="../src/texstudio.cpp" line="13451"/>
+        <location filename="../src/texstudio.cpp" line="13452"/>
         <source>Insert as %1</source>
         <translation>Insereix com a %1</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13453"/>
+        <location filename="../src/texstudio.cpp" line="13454"/>
         <source>Find Usages</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13464"/>
+        <location filename="../src/texstudio.cpp" line="13465"/>
         <source>Insert Label</source>
         <translation>Insereix una etiqueta</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13468"/>
+        <location filename="../src/texstudio.cpp" line="13469"/>
         <source>Insert %1 to Label</source>
         <comment>autoreplaced, e.g.: Insert <byte value="xd"/>ef to Label</comment>
         <translation>Insereix %1 a l&apos;etiqueta</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13472"/>
+        <location filename="../src/texstudio.cpp" line="13473"/>
         <source>Create Label</source>
         <translation>Crea una etiqueta</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13476"/>
+        <location filename="../src/texstudio.cpp" line="13477"/>
         <source>Cut</source>
         <translation>Retalla</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13480"/>
+        <location filename="../src/texstudio.cpp" line="13481"/>
         <source>Paste Before</source>
         <translation>Enganxa abans</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13482"/>
+        <location filename="../src/texstudio.cpp" line="13483"/>
         <source>Paste After</source>
         <translation>Enganxa després</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13485"/>
+        <location filename="../src/texstudio.cpp" line="13486"/>
         <source>Indent Section</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13487"/>
+        <location filename="../src/texstudio.cpp" line="13488"/>
         <source>Unindent Section</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13433"/>
-        <location filename="../src/texstudio.cpp" line="13491"/>
+        <location filename="../src/texstudio.cpp" line="13434"/>
+        <location filename="../src/texstudio.cpp" line="13492"/>
         <source>Expand Subitems</source>
         <translation>Expandeix els subítems</translation>
     </message>
@@ -13019,40 +13060,40 @@ to join: teamtype join %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13434"/>
-        <location filename="../src/texstudio.cpp" line="13493"/>
+        <location filename="../src/texstudio.cpp" line="13435"/>
+        <location filename="../src/texstudio.cpp" line="13494"/>
         <source>Collapse Subitems</source>
         <translation>Redueix els subítems</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13506"/>
+        <location filename="../src/texstudio.cpp" line="13507"/>
         <source>Open Document</source>
         <translation>Obre el document</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13507"/>
-        <location filename="../src/texstudio.cpp" line="13514"/>
+        <location filename="../src/texstudio.cpp" line="13508"/>
+        <location filename="../src/texstudio.cpp" line="13515"/>
         <source>Go to Definition</source>
         <translation>Vés a la definició</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="13157"/>
-        <location filename="../src/texstudio.cpp" line="14016"/>
+        <location filename="../src/texstudio.cpp" line="13158"/>
+        <location filename="../src/texstudio.cpp" line="14017"/>
         <source>BIBLIOGRAPHY</source>
         <translation>BIBLIOGRAFIA</translation>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14024"/>
+        <location filename="../src/texstudio.cpp" line="14025"/>
         <source>MAGIC_COMMENTS</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14040"/>
+        <location filename="../src/texstudio.cpp" line="14041"/>
         <source>BLOCK</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/texstudio.cpp" line="14048"/>
+        <location filename="../src/texstudio.cpp" line="14049"/>
         <source>LABELS</source>
         <translation>ETIQUETES</translation>
     </message>
