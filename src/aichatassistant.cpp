@@ -406,18 +406,24 @@ void AIChatAssistant::slotManageFavourites()
     dlg.setWindowTitle(tr("Manage favourites"));
 
     auto *table=new QTableWidget(&dlg);
-    table->setColumnCount(2);
-    table->setHorizontalHeaderLabels({tr("Title"),tr("Query")});
+    table->setColumnCount(1);
+    table->setHorizontalHeaderLabels({tr("Title")});
     table->setSelectionBehavior(QAbstractItemView::SelectRows);
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setAlternatingRowColors(true);
     table->horizontalHeader()->setStretchLastSection(true);
-    table->setDragDropMode(QAbstractItemView::InternalMove);
+
+    auto *queryEdit=new QTextEdit(&dlg);
+    queryEdit->setPlaceholderText(tr("Query"));
+    queryEdit->setEnabled(false);
+
+    QList<QString> queries;
+    queries.reserve(m_favouriteQueries.size());
 
     table->setRowCount(m_favouriteQueries.size());
     for(int row=0;row<m_favouriteQueries.size();++row){
         table->setItem(row,0,new QTableWidgetItem(m_favouriteQueries.at(row).title));
-        table->setItem(row,1,new QTableWidgetItem(m_favouriteQueries.at(row).query));
+        queries.append(m_favouriteQueries.at(row).query);
     }
 
     auto *moveUp=new QPushButton(tr("Move up"),&dlg);
@@ -429,34 +435,56 @@ void AIChatAssistant::slotManageFavourites()
     controls->addWidget(remove);
     controls->addStretch();
 
-    auto moveRow=[table](int offset){
+    auto moveRow=[table,&queries](int offset){
         const int row=table->currentRow();
         const int target=row+offset;
         if(row<0 || target<0 || target>=table->rowCount()){
             return;
         }
-        for(int column=0;column<table->columnCount();++column){
-            QTableWidgetItem *item=table->takeItem(row,column);
-            table->setItem(row,column,table->takeItem(target,column));
-            table->setItem(target,column,item);
-        }
+        queries.swapItemsAt(row,target);
+        QTableWidgetItem *item=table->takeItem(row,0);
+        table->setItem(row,0,table->takeItem(target,0));
+        table->setItem(target,0,item);
         table->selectRow(target);
     };
     connect(moveUp,&QPushButton::clicked,[moveRow](){ moveRow(-1); });
     connect(moveDown,&QPushButton::clicked,[moveRow](){ moveRow(1); });
-    connect(remove,&QPushButton::clicked,[table](){
+    connect(remove,&QPushButton::clicked,[table,&queries,queryEdit](){
         const int row=table->currentRow();
         if(row>=0){
+            queries.removeAt(row);
             table->removeRow(row);
+            if(table->rowCount()==0){
+                queryEdit->clear();
+                queryEdit->setEnabled(false);
+            }
+        }
+    });
+
+    connect(table,&QTableWidget::currentCellChanged,
+            [table,queryEdit,&queries](int currentRow,int, int, int){
+        if(currentRow<0 || currentRow>=queries.size()){
+            queryEdit->clear();
+            queryEdit->setEnabled(false);
+            return;
+        }
+        QSignalBlocker blocker(queryEdit);
+        queryEdit->setEnabled(true);
+        queryEdit->setPlainText(queries.at(currentRow));
+    });
+    connect(queryEdit,&QTextEdit::textChanged,[table,queryEdit,&queries](){
+        const int row=table->currentRow();
+        if(row>=0 && row<queries.size()){
+            queries[row]=queryEdit->toPlainText();
         }
     });
 
     auto *buttonBox=new QDialogButtonBox(QDialogButtonBox::Ok|QDialogButtonBox::Cancel,&dlg);
-    connect(buttonBox,&QDialogButtonBox::accepted,[this,&dlg,table](){
+    connect(buttonBox,&QDialogButtonBox::accepted,[this,&dlg,table,&queries](){
         QList<FavouriteQuery> favourites;
         for(int row=0;row<table->rowCount();++row){
             const QString title=table->item(row,0)->text().trimmed();
-            const QString query=table->item(row,1)->text();
+            const QString query=queries.at(row);
             if(title.isEmpty() || query.isEmpty()){
                 QMessageBox::warning(&dlg,tr("Invalid favourite"),
                                      tr("Favourite titles and queries must not be empty."));
@@ -470,11 +498,20 @@ void AIChatAssistant::slotManageFavourites()
     });
     connect(buttonBox,&QDialogButtonBox::rejected,&dlg,&QDialog::reject);
 
+    auto *splitter=new QSplitter(Qt::Horizontal,&dlg);
+    splitter->addWidget(table);
+    splitter->addWidget(queryEdit);
+    splitter->setStretchFactor(0,1);
+    splitter->setStretchFactor(1,2);
+
     auto *layout=new QVBoxLayout(&dlg);
-    layout->addWidget(table);
+    layout->addWidget(splitter);
     layout->addLayout(controls);
     layout->addWidget(buttonBox);
     dlg.resize(600,350);
+    if(table->rowCount()>0){
+        table->selectRow(0);
+    }
     dlg.exec();
 }
 
