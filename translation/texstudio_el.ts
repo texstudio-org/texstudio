@@ -37,7 +37,7 @@
         <location filename="../src/aichatassistant.cpp" line="92"/>
         <location filename="../src/aichatassistant.cpp" line="388"/>
         <source>Add favourite query</source>
-        <translation type="unfinished"/>
+        <translation>Προσθήκη αγαπημένου ερωτήματος</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="98"/>
@@ -47,12 +47,12 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="117"/>
         <source>&amp;Show/Hide previous conversations</source>
-        <translation type="unfinished"/>
+        <translation>&amp;Εμφάνιση/Απόκρυψη προηγούμενων συνομιλιών</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="126"/>
         <source>Start a new conversation</source>
-        <translation type="unfinished"/>
+        <translation>Έναρξη νέας συνομιλίας</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="149"/>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="389"/>
         <source>Name for favourite query:</source>
-        <translation type="unfinished"/>
+        <translation>Όνομα αγαπημένου ερωτήματος</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="439"/>
@@ -3364,13 +3364,13 @@ to set the key anyway?</source>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Error retrieving models</source>
-        <translation type="unfinished"/>
+        <translation>Σφάλμα κατά τη λήψη λίστας μοντέλων</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Failed to retrieve models from the AI provider:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Δεν ήταν δυνατή η λήψη λίστας μοντέλων από τον πάροχο AI:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="906"/>
@@ -10602,7 +10602,7 @@ template to edit individual files.</source>
     <message>
         <location filename="../src/texstudio.cpp" line="701"/>
         <source>Side Panel</source>
-        <translation>Πλαϊνός πίνακας</translation>
+        <translation>Αριστερός πίνακας</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="730"/>
@@ -10888,7 +10888,7 @@ template to edit individual files.</source>
     <message>
         <location filename="../src/texstudio.cpp" line="711"/>
         <source>Right Side Panel</source>
-        <translation type="unfinished"/>
+        <translation>Δεξιός πίνακας</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="782"/>

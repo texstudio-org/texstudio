@@ -4359,7 +4359,7 @@ novo para ver só as definições mais comuns.</translation>
     <message>
         <location filename="../src/additionaltranslations.cpp" line="141"/>
         <source>\replaced{replacement}{text} (changes)</source>
-        <translation>\replaced{texto}{substituição} (alterações)</translation>
+        <translation>\replaced{substituição} {texto}(alterações)</translation>
     </message>
     <message>
         <location filename="../src/additionaltranslations.cpp" line="143"/>

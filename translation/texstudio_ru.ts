@@ -37,7 +37,7 @@
         <location filename="../src/aichatassistant.cpp" line="92"/>
         <location filename="../src/aichatassistant.cpp" line="388"/>
         <source>Add favourite query</source>
-        <translation type="unfinished"/>
+        <translation>Добавить любимый запрос</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="98"/>
@@ -47,12 +47,12 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="117"/>
         <source>&amp;Show/Hide previous conversations</source>
-        <translation type="unfinished"/>
+        <translation>&amp;Показать/скрыть предыдущие переписки</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="126"/>
         <source>Start a new conversation</source>
-        <translation type="unfinished"/>
+        <translation>Начать новую переписку</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="149"/>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="389"/>
         <source>Name for favourite query:</source>
-        <translation type="unfinished"/>
+        <translation>Имя любимого запроса:</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="439"/>
@@ -3362,13 +3362,14 @@ to set the key anyway?</source>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Error retrieving models</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка при получении моделей</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Failed to retrieve models from the AI provider:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Не удалось получить модели от ИИ-провайдера:
+%1</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="906"/>
@@ -10882,7 +10883,7 @@ template to edit individual files.</source>
     <message>
         <location filename="../src/texstudio.cpp" line="711"/>
         <source>Right Side Panel</source>
-        <translation type="unfinished"/>
+        <translation>Правая панель</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="782"/>
