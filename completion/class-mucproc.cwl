@@ -142,10 +142,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from T1 option of fontenc option of biblatex
 \DH#n

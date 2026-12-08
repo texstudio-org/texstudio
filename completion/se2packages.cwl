@@ -63,10 +63,10 @@ all#true,false
 \margincites{bibid}{bibid}#C
 \margincites(post%text){bibid}{bibid}#*C
 \margincites(pre%text)(post%text){bibid}{bibid}#C
-\margincites(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
-\margincites[post]{bibid}[post]{bibid}#*C
-\margincites[pre][post]{bibid}[pre][post]{bibid}#*C
-\margincites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#C
+\margincites(pre%text)(post%text)[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\margincites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 \bibliofont#S
 #endif
 #ifOption:biblatex=true
@@ -83,10 +83,10 @@ all#true,false
 \margincites{bibid}{bibid}#C
 \margincites(post%text){bibid}{bibid}#*C
 \margincites(pre%text)(post%text){bibid}{bibid}#C
-\margincites(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
-\margincites[post]{bibid}[post]{bibid}#*C
-\margincites[pre][post]{bibid}[pre][post]{bibid}#*C
-\margincites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#C
+\margincites(pre%text)(post%text)[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\margincites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 \bibliofont#S
 #endif
 #ifOption:biblatex=numeric
@@ -103,10 +103,10 @@ all#true,false
 \margincites{bibid}{bibid}#C
 \margincites(post%text){bibid}{bibid}#*C
 \margincites(pre%text)(post%text){bibid}{bibid}#C
-\margincites(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
-\margincites[post]{bibid}[post]{bibid}#*C
-\margincites[pre][post]{bibid}[pre][post]{bibid}#*C
-\margincites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#C
+\margincites(pre%text)(post%text)[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[post%text]{bibid}[post%text]{bibid}#*C
+\margincites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\margincites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#C
 \bibliofont#S
 #endif
 

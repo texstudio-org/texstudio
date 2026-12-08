@@ -1,7 +1,7 @@
 # ctex package
 # Darcy Hu <hot123tea123@gmail.com> 2016
 #modified zepinglee 30 Jan 2021
-# updated 27 July 2026 for v2.6.4
+# updated 03 December 2026 for v2.6.6
 
 #include:zhnumber
 
@@ -17,6 +17,7 @@ sub4section
 scheme=#chinese,plain
 linespread=%<number%>
 experiment/font-size-system=#word,letterpress,%<自定义名称%>
+engine=%<engine%>
 #endkeyvals
 
 #ifOption:heading

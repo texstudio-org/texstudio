@@ -1,5 +1,5 @@
 # univie-ling-thesis class
-# Matthew Bertucci 2024/09/22 for v.2.8
+# Matthew Bertucci 2026/12/03 for v.2.10
 
 #include:class-scrreprt
 #include:array
@@ -27,19 +27,19 @@
 
 #keyvals:\documentclass/univie-ling-thesis#c
 all#true,false
-biblatex#true,false
 apa#true,false
+biblatex#true,false
 caption#true,false
-ref#true,false
 covington#true,false
-fdegree#true,false
 draftmark=#true,false,firstpage
-microtype#true,false
-polyglossia#true,false
-pdfa#true,false
-fonts=#ps,otf,none
+fdegree#true,false
 fontenc={%<enc1,enc2,...%>}
-titlepage#true,false
+fonts=#ps,otf,none
+microtype#true,false
+pdfa#true,false
+polyglossia#true,false
+ref#true,false
+titlepage=#true,false,external
 #endkeyvals
 
 #ifOption:apa
@@ -72,10 +72,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def
@@ -177,10 +177,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def
@@ -283,6 +283,10 @@ apamaxprtauth=%<number%>
 #include:fontspec
 #endif
 
+#ifOption:titlepage=external
+#include:pdfpages
+#endif
+
 \studienkennzahl{degree program code}
 \studienrichtung{field of study%text}
 \thesistype{type%keyvals}
@@ -307,12 +311,12 @@ master
 diss
 #endkeyvals
 
-\footnumwidth#*
+\footnumwidth#S
 \lecsemshort#S
 \lecsemverb#S
-\maxfn#*
+\maxfn#S
 \origtableofcontents#S
-\urlprefix#*
+\urlprefix#S
 
 # from T1 option of fontenc
 \DH#n
