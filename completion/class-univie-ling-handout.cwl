@@ -1,13 +1,12 @@
 # univie-ling-handout class
-# Matthew Bertucci 2024/06/28 for v.2.6
+# Matthew Bertucci 2026/12/03 for v.2.10
 
-#include:class-scrartcl
 #include:geometry
 #include:graphicx
 #include:fontenc
 # loads T1 option of fontenc
-#include:sourceserifpro
-#include:sourcesanspro
+#include:sourceserif
+#include:sourcesans
 #include:sourcecodepro
 #include:translator
 #include:caption
@@ -26,29 +25,31 @@
 
 #keyvals:\documentclass/univie-ling-handout#c
 all#true,false
-biblatex#true,false
 apa#true,false
+beamerarticle#true,false
+biblatex#true,false
+breakevent#true,false
+bwlogo#true,false
 caption#true,false
-ref#true,false
+cd=#german,english
 covington#true,false
 draftmark=#true,false,firstpage
-microtype#true,false
-polyglossia#true,false
-fonts=#ps,otf,none
+firstpagination#true,false
+foldmarks#true,false
 fontenc={%<enc1,enc2,...%>}
+fonts=#ps,otf,none
 fontsize=%<size%>
-papersize=%<size%>
 landscape#true,false
+microtype#true,false
+papersize=%<size%>
+polyglossia#true,false
 pplogo#true,false
-bwlogo#true,false
+punchmarks#true,false
+ref#true,false
+sepeventdate#true,false
 swaphead#true,false
 totalpages#true,false
-firstpagination#true,false
-breakevent#true,false
 widesubtitle#true,false
-cd=#german,english
-punchmarks#true,false
-foldmarks#true,false
 #endkeyvals
 
 #ifOption:apa
@@ -81,10 +82,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def
@@ -186,10 +187,10 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(pre%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre]{bibid}[pre]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text]{bibid}[pre%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 
 # from natbib=true option of biblatex
 # from blx-natbib.def
@@ -260,6 +261,13 @@ apamaxprtauth=%<number%>
 \defcitealias{bibid}{alias}
 \citetalias{bibid}
 \citepalias{bibid}
+#endif
+
+#ifOption:beamerarticle
+#include:beamerarticle
+#endif
+#ifOption:beamerarticle=true
+#include:beamerarticle
 #endif
 
 #ifOption:draftmark
@@ -335,21 +343,25 @@ apamaxprtauth=%<number%>
 \SetURLDate{date}
 \urldate{date}
 
-\aftertitle#*
-\beforedate#*
-\beforeevent#*
-\beforesubtitle#*
-\beforetitle#*
-\beforetitling#*
-\eventline#*
-\headeroffset#*
-\heventtitlesep#*
-\lsoffset#*
-\titleline#*
-\titleoffset#*
-\umbruch#*
-\umbruch[vspace%l]#*
-\urlprefix#*
+\aftertitle#S
+\beforedate#S
+\beforeevent#S
+\beforeeventdate#S
+\beforesubtitle#S
+\beforetitle#S
+\beforetitling#S
+\eventline#S
+\headeroffset#S
+\heventtitlesep#S
+\ifnoevent#S
+\logopos#S
+\lsoffset#S
+\noeventfalse#S
+\noeventtrue#S
+\SemTag{tag}{content}#S
+\titleline#S
+\titleoffset#S
+\urlprefix#S
 
 # from T1 option of fontenc
 \DH#n

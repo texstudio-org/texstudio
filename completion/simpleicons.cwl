@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/11/20 for v16.38.0
+# Matthew Bertucci 2026/12/06 for v16.39.0
 
 #include:iftex
 
@@ -70,6 +70,7 @@ agentskills
 agora
 aib
 aidungeon
+aisdk
 aiohttp
 aiqfome
 airasia
@@ -416,6 +417,7 @@ brex
 bricks
 britishairways
 broadcom
+browserslist
 bruno
 bsd
 bspwm
@@ -929,6 +931,7 @@ ethiopianairlines
 etihadairways
 etsy
 europeanunion
+eve
 eventstore
 evernote
 everydotorg
@@ -2149,6 +2152,7 @@ opentofu
 opentui
 openverse
 openvpn
+openvsx
 openwrt
 openzeppelin
 openzfs

@@ -1,5 +1,5 @@
 # unipersian package
-# Matthew Bertucci 2026/10/29 for v0.3.0
+# Matthew Bertucci 2026/12/04 for v1.0.0
 
 #include:iftex
 #include:xkeyval
@@ -11,15 +11,37 @@ main=%<language%>
 englishprovide=
 persianprovide=
 encodings={%<list of encodings%>}
+quickindex
+quickindex-variant1
+quickindex-variant2
+quickindex-variant=#one,two,three
+Kashida=#on,off
+localize=#on,off
+shahanshahi
 # options passed to babelbidi
+arabmaths
+autofootnoterule
 bidi=#basic,bidi-r,default
-layout=
-fontcache#true,false
 code=%<language%>
+extrafootnotefeatures
+fontcache#true,false
 latin=%<language%>
+layout=%<selectors%>
+logostyle=#auto,simple
 ltr=%<language%>
+mintedunicode#true,false
 rtl=%<language%>
+textwidthfootnoterule
 #endkeyvals
+
+#ifOption:Kashida
+\KashidaOn
+\KashidaOff
+#endif
+#ifOption:Kashida=on
+\KashidaOn
+\KashidaOff
+#endif
 
 \setpersiantextfont{font}
 \setpersiantextfont[font features%keyvals]{font}
@@ -29,8 +51,20 @@ rtl=%<language%>
 \setpersianmonofont[font features%keyvals]{font}
 \defpersianfont{command}{font}#d
 \defpersianfont{command}[font features%keyvals]{font}#d
+\setiranicfont{font}
+\setiranicfont[font features%keyvals]{font}
+\setnavarfont{font}
+\setnavarfont[font features%keyvals]{font}
+\setpookfont{font}
+\setpookfont[font features%keyvals]{font}
+\setsayehfont{font}
+\setsayehfont[font features%keyvals]{font}
+\setmathdigitfont{font}
+\setmathdigitfont[font features%keyvals]{font}
+\setmathsfdigitfont{font}
+\setmathsfdigitfont[font features%keyvals]{font}
 
-#keyvals:\setpersiantextfont,\setpersiansansfont,\setpersianmonofont,\defpersianfont
+#keyvals:\setpersiantextfont,\setpersiansansfont,\setpersianmonofont,\defpersianfont,\setiranicfont,\setnavarfont,\setpookfont,\setsayehfont,\setmathdigitfont,\setmathsfdigitfont
 Alternate=%<feature%>
 Annotation=
 AutoFakeBold=%<number%>
@@ -109,6 +143,12 @@ Renderer=#Node,Base,Harfbuzz,OpenType,AAT,Graphite
 
 \begin{persian}
 \end{persian}
+\begin{persian*}
+\end{persian*}
+\begin{persianitems}
+\end{persianitems}
+\begin{parsiitems}#*
+\end{parsiitems}#*
 
 \Abjadnumeral{number}
 \abjadnumeral{number}
@@ -120,7 +160,37 @@ Renderer=#Node,Base,Harfbuzz,OpenType,AAT,Graphite
 \harfi{counter}
 \LatinAlphs#*
 \PersianAlphs#*
+\persiansffamily
 \persianttdefault#*
 \persianttfamily
 \tartibinumeral{number}
 \tartibi{counter}
+\textpersiansf{text}
+\textpersiantt{text}
+\iranicdefault#*
+\navardefault#*
+\pookdefault#*
+\sayehdefault#*
+\iranicfamily
+\navarfamily
+\pookfamily
+\sayehfamily
+\textiranic{text}
+\textnavar{text}
+\textpook{text}
+\textsayeh{text}
+\DefaultMathDigits
+\PersianMathDigits
+\AutoMathDigits
+\XePersian#*
+\xepersianversion#*
+\xepersiandate#*
+\prq
+\plq
+\persianfont
+\persianyear
+\persianmonth
+\persianday
+\shahyear
+\persiantoday
+\shahtoday

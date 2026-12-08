@@ -53,8 +53,8 @@ apamaxprtauth=%<number%>
 \nptextcites{bibid}{bibid}#*C
 \nptextcites(post%text){bibid}{bibid}#*C
 \nptextcites(pre%text)(post%text){bibid}{bibid}#*C
-\nptextcites(pre%text)(post%text)[post]{bibid}[post]{bibid}#*C
-\nptextcites[post]{bibid}[post]{bibid}#*C
-\nptextcites[pre][post]{bibid}[pre][post]{bibid}#*C
-\nptextcites(pre%text)(post%text)[pre][post]{bibid}[pre][post]{bibid}#*C
+\nptextcites(pre%text)(post%text)[post%text]{bibid}[post%text]{bibid}#*C
+\nptextcites[post%text]{bibid}[post%text]{bibid}#*C
+\nptextcites[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
+\nptextcites(pre%text)(post%text)[pre%text][post%text]{bibid}[pre%text][post%text]{bibid}#*C
 #endif

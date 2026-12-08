@@ -1,5 +1,5 @@
 # zhlineskip package
-# Matthew Bertucci 2026/07/01 for v1.0g
+# Matthew Bertucci 2026/12/01 for v1.1a
 
 #include:kvoptions
 #include:xintexpr
@@ -15,7 +15,8 @@ MSWordSinglespaceRatio=%<number%>
 quiet
 #endkeyvals
 
-\SetMathEnvironmentSinglespace{factor}
+\DeclareRowwiseDisplayEnvironment{envname}
 \RestoreMathEnvironmentLeading{envname}
-\SetTextEnvironmentSinglespace{factor}
 \RestoreTextEnvironmentLeading{envname}
+\SetMathEnvironmentSinglespace{factor}
+\SetTextEnvironmentSinglespace{factor}

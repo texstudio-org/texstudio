@@ -2,6 +2,9 @@
 # URL: https://ctan.org/pkg/geometry
 # Created by Brian Schubert (2021/08/03)
 
+#include:keyval
+#include:ifvtex
+
 ## User Interface (section 4)
 \geometry{options%keyvals}
 \newgeometry{options%keyvals}

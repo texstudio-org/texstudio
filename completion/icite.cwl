@@ -10,8 +10,10 @@
 \TitlePageDelim{delim}
 
 \icite{bibid}#C
-\icite[pre]{bibid}#C
-\icite[pre][post]{bibid}#C
-\icite[pre][post]{bibid}[csname]#C
+\icite{bibid}[csname]#C
+\icite[post%text]{bibid}#C
+\icite[post%text]{bibid}[csname]#C
+\icite[pre%text][post%text]{bibid}#C
+\icite[pre%text][post%text]{bibid}[csname]#C
 
 \IndexSubtypeAs{subtype}{index name}
