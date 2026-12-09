@@ -312,7 +312,7 @@
 \mbox{text}
 \medspace
 \mdseries#*
-\multicolumn{cols}{pos}{text}
+\multicolumn{number cols}{align}{text}
 \multiput(xcoord,ycoord)(xdelta,ydelta){copies}{object}#*/picture
 \negmedspace
 \negthickspace
