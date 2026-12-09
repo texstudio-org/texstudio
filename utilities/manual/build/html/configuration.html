@@ -326,7 +326,7 @@ pressing Enter or letting TeXstudio do automatic indentation.</p></li>
 <dl class="simple myst">
 <dt>Automatically load all included files of a LaTeX document</dt><dd><p>This load all child document and scans them. This is necessary to provide a complete set of available references, bibID and possibly used packages if they are defined in a child document</p>
 </dd>
-<dt>Scan LaTeX distribution for installed packages</dt><dd><p>This scan allows txs to determine if the given packages are valid and also to provide proposal for package name completion</p>
+<dt>Scan LaTeX distribution for installed packages</dt><dd><p>This scan allows TeXstudio to determine if the given packages are valid and also to provide proposal for package name completion</p>
 </dd>
 </dl>
 <p><img alt="Configure Editor advanced" src="_images/configure_editor_adv.webp" /></p>
@@ -338,19 +338,19 @@ The overview here is incomplete and concentrates on commonly used changes.</p>
 <dl class="simple myst">
 <dt>Show image tooltip on images in files</dt><dd><p>when hovering over an image filename (e.g. in a \includegraphics command), a tooltip with the graphics content is shown</p>
 </dd>
-<dt>Show help as tooltip on text in editor</dt><dd><p>when hovering over a LaTeX command in the editor, txs can show a tooltip on that command if it is described in some latex command reference.</p>
+<dt>Show help as tooltip on text in editor</dt><dd><p>when hovering over a LaTeX command in the editor, TeXstudio can show a tooltip on that command if it is described in some latex command reference.</p>
 </dd>
-<dt>Line Wrapping</dt><dd><p>This allows to change the line wrapping mechanism. By default all lines are wrapped at the window edge.
+<dt>Line Wrapping</dt><dd><p>This allows changing the line wrapping mechanism. By default all lines are wrapped at the window edge.
 They can also be wrapped after a defined number of characters which is not always the same horizontal width if the characters are not monospaced.
 Or hard line wrapping after a number of characters can be selected. This inserts a new line when the number of characters exceeds a defined values. This insertion is done when saving a document and only for changed lines.</p>
 </dd>
 <dt>Show Indent Guides</dt><dd><p>Shows indentation by drawing a line on the start column of indented lines.
-These guides are common in programming editors and can be activated in txs as well. (default: on)</p>
+These guides are common in programming editors and can be activated in TeXstudio as well. (default: on)</p>
 </dd>
-<dt>Use Rainbow colored braces</dt><dd><p>Txs color each level of brace with a different color, so that is easier to discern which opening and closing brace match.
+<dt>Use Rainbow colored braces</dt><dd><p>TeXstudio color each level of brace with a different color, so that is easier to discern which opening and closing brace match.
 Only braces are colored. (default: off)</p>
 </dd>
-<dt>Auto save all files</dt><dd><p>txs allows to automatically save all files every few minutes</p>
+<dt>Auto save all files</dt><dd><p>TeXstudio allows automatically saving all files every few minutes</p>
 </dd>
 </dl>
 <p><img alt="Configure Editor advanced" src="_images/configure_advancedEditor.webp" /></p>
@@ -1059,19 +1059,19 @@ accepting the selected word. This may speed up typing.</p></li>
 to be filled out, placeholders are put at these positions and they
 can be jumped to by using <code class="docutils literal notranslate"><span class="pre">Ctrl+Right</span></code>/<code class="docutils literal notranslate"><span class="pre">Ctrl+Left</span></code>.</p></li>
 <li><p>Insert Arguments: Insert the typical argument names like <em>num</em> &amp; <em>den</em> in case of <code class="docutils literal notranslate"><span class="pre">\frac{num}{den}</span></code></p></li>
-<li><p>Make user constructs from symbols/math commands: automatically add constrcut like <code class="docutils literal notranslate"><span class="pre">\mu_a</span></code> or <code class="docutils literal notranslate"><span class="pre">\mathsf{test}</span></code> to completer as they are likely reused. Disabling may speed-up reloading files for very large projects.</p></li>
+<li><p>Make user constructs from symbols/math commands: automatically add constructs like <code class="docutils literal notranslate"><span class="pre">\mu_a</span></code> or <code class="docutils literal notranslate"><span class="pre">\mathsf{test}</span></code> to the completer as they are likely reused. Disabling may speed-up reloading files for very large projects.</p></li>
 </ul>
 <p>Usually the auto-detection mechanism works reliably. In rare cases, you may want to force the use of predetermined completion lists.</p>
-<p>TeXstudio allows to select the additional word
+<p>TeXstudio allows selecting the additional word
 lists under “Configure TeXstudio” -&gt; “Completion” in <em>advanced mode</em>. The names
-of the word lists corresponds to the package for which they are made.
-The list latex.cwl contains the standard latex commands. Classes are provided as class-<em>name</em>, though some classes put in the same file, thus the name is a composition of those class-names.</p>
+of the word lists correspond to the package for which they are made.
+The list latex.cwl contains the standard latex commands. Classes are provided as class-<em>name</em>, though some classes are put in the same file, thus the name is a composition of those class-names.</p>
 <p>As the number of provided files has become quite large, a filter box has been added to filter available files for easier selection.</p>
 <p><img alt="Configure Completion advanced" src="_images/configure_completion_adv.webp" /></p>
 </section>
 <section id="configuring-preview">
 <h2>Configuring Preview<a class="headerlink" href="#configuring-preview" title="Link to this heading">¶</a></h2>
-<p>The <a class="reference internal" href="viewing.html#preview"><span class="std std-ref">preview</span></a> allows to compile a small part of the text to compile and show the result.
+<p>The <a class="reference internal" href="viewing.html#preview"><span class="std std-ref">preview</span></a> allows compiling a small part of the text to compile and show the result.
 By default <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> is used and the result is shown <code class="docutils literal notranslate"><span class="pre">inline</span></code>.
 If an inline preview is performed, the preview is automatically updated if the original text is changed.
 Tooltips on formulas/math also show a preview of said formula.</p>
@@ -1091,7 +1091,7 @@ A higher number means higher priority.</p>
 </section>
 <section id="configuring-gui-scaling">
 <h2>Configuring GUI scaling<a class="headerlink" href="#configuring-gui-scaling" title="Link to this heading">¶</a></h2>
-<p>When using TeXstudio with high-resolution monitors, aspects of the GUI may be too small or large for personal taste. TeXstudio allows to scale the upper toolbar, the central (secondary) toolbar, the embedded pdf viewer toolbar and the symbol grid of the symbol panel independently. The change is performed immediately so that the result can be observed directly.</p>
+<p>When using TeXstudio with high-resolution monitors, aspects of the GUI may be too small or large for personal taste. TeXstudio allows you to scale the upper toolbar, the central (secondary) toolbar, the embedded pdf viewer toolbar and the symbol grid of the symbol panel independently. The change is performed immediately so that the result can be observed directly.</p>
 <p><img alt="GUI scaling" src="_images/configure_guiscaling.webp" /></p>
 </section>
 <section id="configuring-shortcuts">
@@ -1121,7 +1121,7 @@ or “&lt;none&gt;” at the top of the list can be selected respectively.</p>
 <p>The Tools/Math/Latex-Menu can be adapted to user likings by default. For this menu items
 can be renamed and a new Latex-Code, or in case of the tools menu, new tool commands can be placed. The appropriate item can be directly edited by double-clicking on them.</p>
 <p><img alt="Customize Menu" src="_images/configure_customizeMenu.webp" /></p>
-<p>The “show all” check box allows to see the complete menu structure of the main window of TeXstudio.</p>
+<p>The “show all” check box allows you to see the complete menu structure of the main window of TeXstudio.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Changes to the Slots are discouraged unless you really know what you are doing. No support for changes here is given.</p>
