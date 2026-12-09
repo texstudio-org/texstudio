@@ -5238,13 +5238,13 @@ void Texstudio::normalCompletion()
         currentEditorView()->complete(LatexCompleter::CF_FORCE_VISIBLE_LIST | LatexCompleter::CF_FORCE_SPECIALOPTION);
         return;
 	}
-    if( type == Token::commandUnknown || type == Token::command || type== Token::word){
+    if( type == Token::commandUnknown || type == Token::command || type== Token::word || type== Token::punctuation){
         // check if topEncv is %expl3 and actiavte expl3 completer
         StackEnvironment env;
         doc->getEnv(c.lineNumber(),env);
         if(!env.isEmpty() && env.top().name=="%expl3"){
             completer->setFilter("%expl3");
-            if(type==Token::word){
+            if(type==Token::word||type==Token::punctuation){
                 // check if word contains to an expl3 cmd
                 int col = tk.start;
                 const QString line = c.line().text();
