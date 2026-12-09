@@ -96,7 +96,7 @@ Automatically load all included files of a LaTeX document
 :   This load all child document and scans them. This is necessary to provide a complete set of available references, bibID and possibly used packages if they are defined in a child document
 
 Scan LaTeX distribution for installed packages
-:   This scan allows txs to determine if the given packages are valid and also to provide proposal for package name completion
+:   This scan allows TeXstudio to determine if the given packages are valid and also to provide proposal for package name completion
 
 
 ![Configure Editor advanced](images/configure_editor_adv.webp)
@@ -109,23 +109,23 @@ Show image tooltip on images in files
 :   when hovering over an image filename (e.g. in a \includegraphics command), a tooltip with the graphics content is shown
 
 Show help as tooltip on text in editor
-:   when hovering over a LaTeX command in the editor, txs can show a tooltip on that command if it is described in some latex command reference.
+:   when hovering over a LaTeX command in the editor, TeXstudio can show a tooltip on that command if it is described in some latex command reference.
 
 Line Wrapping
-:   This allows to change the line wrapping mechanism. By default all lines are wrapped at the window edge.
+:   This allows changing the line wrapping mechanism. By default all lines are wrapped at the window edge.
     They can also be wrapped after a defined number of characters which is not always the same horizontal width if the characters are not monospaced.
     Or hard line wrapping after a number of characters can be selected. This inserts a new line when the number of characters exceeds a defined values. This insertion is done when saving a document and only for changed lines.
 
 Show Indent Guides
 :   Shows indentation by drawing a line on the start column of indented lines.
-    These guides are common in programming editors and can be activated in txs as well. (default: on)
+    These guides are common in programming editors and can be activated in TeXstudio as well. (default: on)
 
 Use Rainbow colored braces
-:   Txs color each level of brace with a different color, so that is easier to discern which opening and closing brace match.
+:   TeXstudio color each level of brace with a different color, so that is easier to discern which opening and closing brace match.
     Only braces are colored. (default: off)
 
 Auto save all files
-:   txs allows to automatically save all files every few minutes
+:   TeXstudio allows automatically saving all files every few minutes
 
 ![Configure Editor advanced](images/configure_advancedEditor.webp)
 
@@ -766,14 +766,14 @@ The advanced mode offers some additional options:
     to be filled out, placeholders are put at these positions and they
     can be jumped to by using `Ctrl+Right`/`Ctrl+Left`.
 -   Insert Arguments: Insert the typical argument names like *num* & *den* in case of `\frac{num}{den}`
--   Make user constructs from symbols/math commands: automatically add constrcut like `\mu_a` or `\mathsf{test}` to completer as they are likely reused. Disabling may speed-up reloading files for very large projects.
+-   Make user constructs from symbols/math commands: automatically add constructs like `\mu_a` or `\mathsf{test}` to the completer as they are likely reused. Disabling may speed-up reloading files for very large projects.
 
 Usually the auto-detection mechanism works reliably. In rare cases, you may want to force the use of predetermined completion lists.
 
-TeXstudio allows to select the additional word
+TeXstudio allows selecting the additional word
 lists under \"Configure TeXstudio\" -\> \"Completion\" in *advanced mode*. The names
-of the word lists corresponds to the package for which they are made.
-The list latex.cwl contains the standard latex commands. Classes are provided as class-*name*, though some classes put in the same file, thus the name is a composition of those class-names.
+of the word lists correspond to the package for which they are made.
+The list latex.cwl contains the standard latex commands. Classes are provided as class-*name*, though some classes are put in the same file, thus the name is a composition of those class-names.
 
 As the number of provided files has become quite large, a filter box has been added to filter available files for easier selection.
 
@@ -781,7 +781,7 @@ As the number of provided files has become quite large, a filter box has been ad
 
 ## Configuring Preview
 
-The [preview](viewing.md#preview) allows to compile a small part of the text to compile and show the result.
+The [preview](viewing.md#preview) allows compiling a small part of the text to compile and show the result.
 By default `pdflatex` is used and the result is shown `inline`.
 If an inline preview is performed, the preview is automatically updated if the original text is changed.
 Tooltips on formulas/math also show a preview of said formula.
@@ -801,7 +801,7 @@ Changing font family or size may lead to distorted text output in the editor and
 ![Highlight Colors](images/configure_syntaxhighlighting.webp)
 
 ## Configuring GUI scaling
-When using TeXstudio with high-resolution monitors, aspects of the GUI may be too small or large for personal taste. TeXstudio allows to scale the upper toolbar, the central (secondary) toolbar, the embedded pdf viewer toolbar and the symbol grid of the symbol panel independently. The change is performed immediately so that the result can be observed directly.
+When using TeXstudio with high-resolution monitors, aspects of the GUI may be too small or large for personal taste. TeXstudio allows you to scale the upper toolbar, the central (secondary) toolbar, the embedded pdf viewer toolbar and the symbol grid of the symbol panel independently. The change is performed immediately so that the result can be observed directly.
 
 ![GUI scaling](images/configure_guiscaling.webp)
 
@@ -835,7 +835,7 @@ can be renamed and a new Latex-Code, or in case of the tools menu, new tool comm
 
 ![Customize Menu](images/configure_customizeMenu.webp)
 
-The "show all" check box allows to see the complete menu structure of the main window of TeXstudio.
+The "show all" check box allows you to see the complete menu structure of the main window of TeXstudio.
 ```{warning}
 Changes to the Slots are discouraged unless you really know what you are doing. No support for changes here is given.
 ```
