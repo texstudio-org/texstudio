@@ -53,7 +53,7 @@
         <location filename="../src/aichatassistant.cpp" line="122"/>
         <location filename="../src/aichatassistant.cpp" line="406"/>
         <source>Manage favourites</source>
-        <translation type="unfinished"/>
+        <translation>Διαχείριση αγαπημένων</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="129"/>
@@ -78,12 +78,12 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="410"/>
         <source>Title</source>
-        <translation type="unfinished"/>
+        <translation>Τίτλος</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="417"/>
         <source>Query</source>
-        <translation type="unfinished"/>
+        <translation>Ερώτημα</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="429"/>

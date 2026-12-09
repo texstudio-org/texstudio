@@ -53,7 +53,7 @@
         <location filename="../src/aichatassistant.cpp" line="122"/>
         <location filename="../src/aichatassistant.cpp" line="406"/>
         <source>Manage favourites</source>
-        <translation type="unfinished"/>
+        <translation>Gerir favoritos</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="129"/>
@@ -78,37 +78,37 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="410"/>
         <source>Title</source>
-        <translation type="unfinished"/>
+        <translation>Título</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="417"/>
         <source>Query</source>
-        <translation type="unfinished"/>
+        <translation>Consulta</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="429"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Acima</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="430"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Abaixo</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="431"/>
         <source>Remove</source>
-        <translation type="unfinished"/>
+        <translation>Remover</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="489"/>
         <source>Invalid favourite</source>
-        <translation type="unfinished"/>
+        <translation>Favorito inválido</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="490"/>
         <source>Favourite titles and queries must not be empty.</source>
-        <translation type="unfinished"/>
+        <translation>Títulos e consultas favoritos não podem estar vazios.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="557"/>

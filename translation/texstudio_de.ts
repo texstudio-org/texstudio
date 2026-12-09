@@ -1791,7 +1791,7 @@ Ein neuer Tastenkürzel kann mit einer der drei folgenden Methoden gewählt werd
     <message>
         <location filename="../src/configdialog.ui" line="3226"/>
         <source>Make user constructs from symbols/math commands</source>
-        <translation>Generiere Nutzerkonstrukte aus Symbole/Mathebefehlen</translation>
+        <translation>Generiere Nutzerkonstrukte aus Symbolen/Mathebefehlen</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="3662"/>
