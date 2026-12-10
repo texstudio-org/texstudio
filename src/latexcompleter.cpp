@@ -959,6 +959,11 @@ void CompletionListModel::setEnvironMode(bool mode)
 {
 	mEnvMode = mode;
 }
+
+void CompletionListModel::setCitationMode(bool mode)
+{
+    mCitationMode = mode;
+}
 /*!
  * \brief special less operator for comapring fuzzy based on scores
  * \param s1
@@ -968,6 +973,11 @@ void CompletionListModel::setEnvironMode(bool mode)
 bool cwLessThan(const CompletionWord &s1, const CompletionWord &s2)
 {
     return s1.score > s2.score;
+}
+
+static bool cwLessThanIgnoreCase(const CompletionWord &s1, const CompletionWord &s2)
+{
+    return s1.sortWord.compare(s2.sortWord, Qt::CaseInsensitive) < 0;
 }
 /*!
  * \brief replace key in completion word with replacement
@@ -1044,20 +1054,21 @@ void CompletionListModel::filterList(const QString &word, int mostUsed, bool fet
         }
         QString regExpression=chars.join(".*");
 
-        QRegularExpression rx(regExpression);
+        const Qt::CaseSensitivity fuzzyCs = mCitationMode ? Qt::CaseInsensitive : Qt::CaseSensitive;
+        QRegularExpression rx(regExpression, mCitationMode ? QRegularExpression::CaseInsensitiveOption : QRegularExpression::NoPatternOption);
 
         words=QtConcurrent::blockingFiltered(baselist,[rx,this](const CompletionWord &item){
             return item.sortWord.contains(rx) && (item.environmentRestriction.isEmpty() || item.environmentRestriction==m_filter);
         });
 
-        QtConcurrent::blockingMap(words,[word](CompletionWord &item){
+        QtConcurrent::blockingMap(words,[word,fuzzyCs](CompletionWord &item){
             int score=0;
             int l=0;
             int lastMatch=-2;
             for(int i=0;i<item.sortWord.length();i++){
                 if(l>=word.length())
                     break;
-                if(item.sortWord.at(i)==word.at(l)){
+                if(item.sortWord.mid(i,1).compare(word.mid(l,1),fuzzyCs)==0){
                     if(lastMatch+1==i)
                         score+=20;
                     score-=i; // later position are degraded
@@ -1087,6 +1098,13 @@ void CompletionListModel::filterList(const QString &word, int mostUsed, bool fet
 
         std::stable_sort(words.begin(),words.end(),cwLessThan);
         //qDebug()<<tm.elapsed();
+    }else if(mCitationMode){
+        // The list is sorted case-sensitively, so matches are not necessarily adjacent: check all keys.
+        words=QtConcurrent::blockingFiltered(baselist,[word](const CompletionWord &item){
+            return item.word.startsWith(word, Qt::CaseInsensitive);
+        });
+        // completing the common prefix relies on a sorted list
+        std::stable_sort(words.begin(),words.end(),cwLessThanIgnoreCase);
     }else{
         // normal sorting
         if (!fetchMore) {
@@ -1125,8 +1143,11 @@ void CompletionListModel::filterList(const QString &word, int mostUsed, bool fet
                                 words.append(cw);
                             }
                             cnt++;
+                            // citation keys are matched case-insensitively, labels are not
+                            const bool isCitation = key == "@";
+                            const int firstMatch = words.size();
                             foreach (const CompletionWord id, repl->lst) {
-                                if(!id.word.startsWith(citeStart))
+                                if(!id.word.startsWith(citeStart, isCitation ? Qt::CaseInsensitive : Qt::CaseSensitive))
                                     continue;
                                 CompletionWord cw = *lIt;
                                 int index = cw.lines[0].indexOf(key);
@@ -1144,6 +1165,8 @@ void CompletionListModel::filterList(const QString &word, int mostUsed, bool fet
                                 }
                                 words.append(cw);
                             }
+                            if (isCitation)
+                                std::stable_sort(words.begin() + firstMatch, words.end(), cwLessThanIgnoreCase);
                             cnt += repl->lst.length();
                         }
                     }
@@ -1748,6 +1771,7 @@ void LatexCompleter::complete(QEditor *newEditor, const CompletionFlags &flags)
 	startedFromTriggerKey = !(flags & CF_FORCE_VISIBLE_LIST);
     disable_mu_sorting = flags & CF_DISABLE_MU_SORTING;
     listModel->setDisableMostUsedSorting(disable_mu_sorting);
+    listModel->setCitationMode(forcedCite);
 	if (editor != newEditor) {
 		if (editor) disconnect(editor, SIGNAL(destroyed()), this, SLOT(editorDestroyed()));
 		if (newEditor) connect(newEditor, SIGNAL(destroyed()), this, SLOT(editorDestroyed()));
