@@ -53,7 +53,7 @@
         <location filename="../src/aichatassistant.cpp" line="122"/>
         <location filename="../src/aichatassistant.cpp" line="406"/>
         <source>Manage favourites</source>
-        <translation type="unfinished"/>
+        <translation>Управление избранным</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="129"/>
@@ -78,37 +78,37 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="410"/>
         <source>Title</source>
-        <translation type="unfinished"/>
+        <translation>Заголовок</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="417"/>
         <source>Query</source>
-        <translation type="unfinished"/>
+        <translation>Запрос</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="429"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Переместить вверх</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="430"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Переместить вниз</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="431"/>
         <source>Remove</source>
-        <translation type="unfinished"/>
+        <translation>Удалить</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="489"/>
         <source>Invalid favourite</source>
-        <translation type="unfinished"/>
+        <translation>Недопустимый элемент избранного</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="490"/>
         <source>Favourite titles and queries must not be empty.</source>
-        <translation type="unfinished"/>
+        <translation>Заголовок и запросы в «Избранном» не должны быть пустыми.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="557"/>

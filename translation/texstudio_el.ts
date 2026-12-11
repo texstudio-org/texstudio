@@ -88,27 +88,27 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="429"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Μετακίνηση πάνω</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="430"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Μετακίνηση κάτω</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="431"/>
         <source>Remove</source>
-        <translation type="unfinished"/>
+        <translation>Κατάργηση</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="489"/>
         <source>Invalid favourite</source>
-        <translation type="unfinished"/>
+        <translation>Μη έγκυρο αγαπημένο</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="490"/>
         <source>Favourite titles and queries must not be empty.</source>
-        <translation type="unfinished"/>
+        <translation>Ο τίτλος και το κείμενο ενός αγαπημένου ερωτήματος δεν πρέπει να είναι κενά.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="557"/>
