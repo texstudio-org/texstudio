@@ -303,6 +303,17 @@ public:
                         myResult = myResult.left(j);
                     }
                 }
+                // special approach if wordlist is smaller than 10 entries
+                if(words.count()<10){
+                    //recheck with entry 0 (most recently used)
+                    //shorten to common prefix with word[0]
+                    my_curWord = words.at(0).word;
+                    for (int j = curWordLength; (j < my_curWord.length() && j < myResult.length()); j++) {
+                        if (myResult[j] != my_curWord[j]) {
+                            myResult = myResult.left(j);
+                        }
+                    }
+                }
             }
 
 			if (myResult.length() == curWordLength) {
