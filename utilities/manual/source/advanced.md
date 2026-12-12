@@ -31,18 +31,19 @@ The system prompt can be tweaked to deliver better results, however the construc
 
 ### Usage
 
-The ai chat assistant is called via the menu "Wizards/AI chat...".
+The ai chat assistant is called via the menu "Wizards/AI chat..." as a window or by opening the right sidepanel .
 
-![AI assistant](images/ai_wizard.webp)
+![AI assistant as dock](images/aiChat_dock.png)
 
-The wizard is split in three parts.
-The lower half allows entering queries which will be sent to the ai provider by pressing "send".
+The lower half allows entering queries which will be sent to the ai provider by pressing "send" (ctrl+enter).
 The responses are shown in the upper right widget which presents the whole conversation which may consist of more than one question/answer.
-The upper left part gives access to old conversation in order to repeat or reuse questions or answers.
 
 The "insert" button only inserts the last answer into the current editor. If explicit latex-code is given in the answer, only the latex-code is inserted and thereof also only the part between `\begin{document}` and `\end{document}` as the tools tend to answer with complete documents which contain the relevant code like tables, etc.
 
 If a TeXstudio-macro is detected, TeXstudio offers to execute that code directly.
+
+Old conversation can be shown by pressing the arrow on the "new chat" button.
+Additionally "favourite" prompts can be stored. They also show when the arrow is pressed. When selected, the favouite prompts are directly executed, so that often used prompts can be reused easily.
 
 ### LLM Tool calls
 
