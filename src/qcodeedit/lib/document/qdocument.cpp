@@ -7110,7 +7110,7 @@ void QDocumentPrivate::drawCursors(QPainter *p, const QDocument::PaintContext &c
 		repForeground = cxt.palette.text().color(); // Fallback
 	p->setPen(repForeground);
 
-	foreach(QDocumentCursor cur, QList<QDocumentCursorHandle*>() << cxt.cursors << cxt.extra) {
+	foreach(QDocumentCursor cur, QList<QDocumentCursorHandle*>() << cxt.cursors) {
 		if (!cur.line().isHidden()) {
 			if (cxt.blinkingCursor) {
 				if (m_overwrite && !cur.hasSelection()) {
@@ -7152,6 +7152,17 @@ void QDocumentPrivate::drawCursors(QPainter *p, const QDocument::PaintContext &c
 				}
 			}
 		}
+	}
+	// drop position preview (dotted line, always visible while dragging)
+	foreach(QDocumentCursor cur, QList<QDocumentCursorHandle*>() << cxt.extra) {
+		if (cur.line().isHidden()) continue;
+		QPointF pt = cur.documentPosition()+QPointF(0,2.);
+		QPointF curHt(0, QDocumentPrivate::m_lineSpacing-4.);
+		QPen pen(repForeground);
+		pen.setWidthF(2.);
+		pen.setStyle(Qt::DotLine);
+		p->setPen(pen);
+		p->drawLine(pt, pt + curHt);
 	}
 	p->restore();
 }
