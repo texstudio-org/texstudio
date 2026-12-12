@@ -425,7 +425,7 @@ tags are shown. If you type additional
 letters, the list is filtered, so that only the tags starting with the
 already written text are shown. If the list contains words which all
 start with the same letter combination, you can press `Tab` to complete
-all common letters. If only one element is present in the list, `Tab`
+all common letters. If there are no more common letter to complete in the list, `Tab`
 selects this one to do the completion, like `Enter`. This behavior is
 similar to tab completion in bash shells. You can also press `Ctrl+Space`
 to open this completer whenever you want.
