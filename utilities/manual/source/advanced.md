@@ -591,6 +591,7 @@ The following table gives an overview on the provided commands.
 | fileChooser.setDir(dir) | set directory in the dialog to *dir* |
 | fileChooser.setFilter(filter) | set file filter to *filter*, using the QT-format, see above |
 | fileChooser.fileName() | return selected filename (after exec) |
+| buildManager.runCommand(cmd,fileInfo) | run synchronously (blocking) a build command, like `buildManager.runCommand("txs:///compile",editor.fileInfo())` | 
 
 
 Some examples:
