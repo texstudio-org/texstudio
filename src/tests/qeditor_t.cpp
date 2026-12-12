@@ -866,4 +866,32 @@ void QEditorTest::autoClosing(){
 	QEQUAL(doc->text(), result);
 }
 
+// The drag pixmap must be a thin I-beam (issue 4159), not the platform
+// "grabbing hand" cursor which covers the text and the insertion bar.
+void QEditorTest::textDragPixmap(){
+	QPoint hotSpot;
+	QPixmap pixmap = editor->createDragPixmap(&hotSpot);
+	QVERIFY(!pixmap.isNull());
+	QVERIFY(pixmap.width() > 0 && pixmap.height() > 0);
+	// hotspot (the drop position) must lie inside the pixmap, on the opaque bar
+	QVERIFY(hotSpot.x() >= 0 && hotSpot.x() < pixmap.width());
+	QVERIFY(hotSpot.y() >= 0 && hotSpot.y() < pixmap.height());
+	const QImage image = pixmap.toImage();
+	QVERIFY(image.pixelColor(hotSpot).alpha() > 0);
+	// only a narrow vertical bar crosses the hotspot row, and most of the
+	// pixmap must be transparent so the text underneath stays visible
+	int opaqueInHotSpotRow = 0;
+	int opaqueTotal = 0;
+	for (int y = 0; y < image.height(); y++) {
+		for (int x = 0; x < image.width(); x++) {
+			if (image.pixelColor(x, y).alpha() > 0) {
+				opaqueTotal++;
+				if (y == hotSpot.y()) opaqueInHotSpotRow++;
+			}
+		}
+	}
+	QVERIFY(opaqueInHotSpotRow > 0 && opaqueInHotSpotRow <= image.width() / 2);
+	QVERIFY(opaqueTotal < image.width() * image.height() / 2);
+}
+
 #endif

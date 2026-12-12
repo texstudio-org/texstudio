@@ -45,6 +45,7 @@
 #include "smallUsefulFunctions.h"
 #include "latexparser/latexparser.h"
 #include <QDrag>
+#include <QCursor>
 #include <QAccessible>
 
 #include "libqmarkedscrollbar/src/markedscrollbar.h"
@@ -4970,6 +4971,54 @@ QString QEditor::translateEditOperation(const EditOperation& op){
 }
 
 /*!
+	\brief Create the pixmap shown while dragging the current selection
+
+	Without an explicit pixmap, Qt delegates the drag cursor to the
+	platform. Some cursor themes (e.g. the "grabbing hand" of several
+	Linux themes) then cover the text and the insertion bar that marks
+	the drop position, which makes it hard to drop the text precisely.
+	Use the thin I-beam cursor instead: its hotspot sits in the middle
+	of the vertical bar, i.e. exactly at the drop position, so only a
+	narrow line of the text underneath is obscured.
+*/
+QPixmap QEditor::createDragPixmap(QPoint *hotSpot) const
+{
+	QCursor iBeamCursor(Qt::IBeamCursor);
+	QPixmap pixmap = iBeamCursor.pixmap();
+	QPoint hs = iBeamCursor.hotSpot();
+
+	if (pixmap.isNull()) {
+		// Not every platform/theme provides a pixmap for shape cursors
+		// (e.g. offscreen and Wayland), so draw a plain I-beam.
+		const int width = 16;
+		const int height = 24;
+		const qreal dpr = devicePixelRatio();
+		pixmap = QPixmap(qRound(width * dpr), qRound(height * dpr));
+		pixmap.setDevicePixelRatio(dpr);
+		pixmap.fill(Qt::transparent);
+		QPainter painter(&pixmap);
+		// no painter.scale(dpr): painting on a pixmap with a devicePixelRatio
+		// already uses logical (unscaled) coordinates
+		// white outline first, so the black bar stays visible on dark text/backgrounds
+		painter.fillRect(QRect(6, 2, 4, 20), Qt::white);
+		painter.fillRect(QRect(2, 2, 12, 4), Qt::white);
+		painter.fillRect(QRect(2, 18, 12, 4), Qt::white);
+		painter.fillRect(QRect(7, 3, 2, 18), Qt::black);
+		painter.fillRect(QRect(3, 3, 10, 2), Qt::black);
+		painter.fillRect(QRect(3, 19, 10, 2), Qt::black);
+		// hotspot in pixmap (device) coordinates, in the middle of the vertical bar
+		hs = QPoint(qRound(width / 2 * dpr), qRound(height / 2 * dpr));
+	}
+
+	if (hotSpot) {
+		// QCursor::hotSpot() is already in pixmap coordinates; clamp it into the pixmap
+		*hotSpot = QPoint(qBound(0, hs.x(), pixmap.width() - 1),
+						  qBound(0, hs.y(), pixmap.height() - 1));
+	}
+	return pixmap;
+}
+
+/*!
 	\brief Start a drag and drop operation using the current selection
 */
 void QEditor::startDrag()
@@ -4979,6 +5028,12 @@ void QEditor::startDrag()
 
 	QDrag *drag = new QDrag(this);
 	drag->setMimeData(data);
+	QPoint hotSpot;
+	QPixmap dragPixmap = createDragPixmap(&hotSpot);
+	if (!dragPixmap.isNull()) {
+		drag->setPixmap(dragPixmap);
+		drag->setHotSpot(hotSpot);
+	}
 
 	Qt::DropActions actions = Qt::CopyAction | Qt::MoveAction;
 	Qt::DropAction action = drag->exec(actions, Qt::MoveAction);

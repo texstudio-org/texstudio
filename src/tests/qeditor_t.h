@@ -35,6 +35,7 @@ private slots:
 	void indentation();
 	void autoClosing_data();
 	void autoClosing();
+	void textDragPixmap();
 };
 #endif
 #endif // QEDITORTEST_H

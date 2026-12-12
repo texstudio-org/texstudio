@@ -611,6 +611,7 @@ public slots:
 		void selectCursorMirrorBlock(const QDocumentCursor& cursor, bool horizontalSelect);
 
 		virtual void startDrag();
+		virtual QPixmap createDragPixmap(QPoint *hotSpot = nullptr) const;
 		virtual QMimeData* createMimeDataFromSelection() const;
 		
 		virtual void scrollContentsBy(int dx, int dy);
