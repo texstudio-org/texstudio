@@ -771,7 +771,7 @@ PDFWidget::PDFWidget(bool embedded)
 	dpi = globalConfig->dpi;
 	if (dpi <= 0) dpi = 72; //it crashes if dpi=0
 
-    setBackgroundRole(QPalette::Dark);
+    updateBackgroundColor();
 	setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 	setFocusPolicy(embedded ? Qt::NoFocus : Qt::StrongFocus);
 	setScaledContents(true);
@@ -3051,6 +3051,20 @@ PDFScrollArea *PDFWidget::getScrollArea() const
         return nullptr;
 }
 
+void PDFWidget::updateBackgroundColor()
+{
+	QPalette pal = QApplication::palette();
+	QColor winColor = pal.color(QPalette::Window);
+
+	QColor bgColor = (winColor.lightness() < 128)
+						? winColor.darker(115)
+						: pal.color(QPalette::Dark);
+
+	pal.setColor(QPalette::Dark, bgColor);
+	setPalette(pal);
+	setBackgroundRole(QPalette::Dark);
+	setAutoFillBackground(true);
+}
 
 //#pragma mark === PDFDocument ===
 
@@ -3346,6 +3360,7 @@ void PDFDocument::loadSyncIcons()
 void PDFDocument::reloadSettings()
 {
 	if (embeddedMode) setAutoHideToolbars(globalConfig->autoHideToolbars);
+	if (pdfWidget) pdfWidget->updateBackgroundColor();
 }
 /*!
  * \brief initialize PDF window/widget
@@ -3759,8 +3774,12 @@ void PDFDocument::changeEvent(QEvent *event)
 		setWindowTitle(title);
 		if (pdfWidget && pdfWidget->isVisible())
 			pdfWidget->updateStatusBar();
-	} else
+	} else {
+		if ((event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::StyleChange) && pdfWidget) {
+			pdfWidget->updateBackgroundColor();
+		}
 		QMainWindow::changeEvent(event);
+	}
 }
 
 void PDFDocument::sideBySide()
