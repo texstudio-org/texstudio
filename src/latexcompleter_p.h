@@ -15,7 +15,7 @@ class CompletionListModel : public QAbstractListModel
 	Q_OBJECT
 
 public:
-    CompletionListModel(QObject *parent = 0): QAbstractListModel(parent), mostUsedUpdated(false), mCanFetchMore(false), mLastMU(0), mLastType(CodeSnippet::none), mEnvMode(false),m_disable_mostUsed_sorting(false), mWordCount(0), mCitCount(-1) {}
+    CompletionListModel(QObject *parent = 0): QAbstractListModel(parent), mostUsedUpdated(false), mCanFetchMore(false), mLastMU(0), mLastType(CodeSnippet::none), mEnvMode(false),mCitationMode(false),m_disable_mostUsed_sorting(false), mWordCount(0), mCitCount(-1) {}
 
 	int rowCount(const QModelIndex &parent = QModelIndex()) const;
 	QVariant data(const QModelIndex &index, int role)const;
@@ -25,6 +25,7 @@ public:
 	bool isNextCharPossible(const QChar &c); //does this character lead to a new possible word
 	void filterList(const QString &word, int mostUsed = -1, bool fetchMore = false, CodeSnippet::Type type = CodeSnippet::none);
 	void setEnvironMode(bool mode);
+	void setCitationMode(bool mode);
 	void setBaseWords(const QSet<QString> &newwords, CompletionType completionType);
     void setBaseWords(const std::set<QString> &newwords, CompletionType completionType);
 	void setBaseWords(const QList<CompletionWord> &newwords, CompletionType completionType);
@@ -62,6 +63,7 @@ private:
 	CompletionWord mLastWordInList;
 
 	bool mEnvMode;
+    bool mCitationMode; ///< list consists of citation keys, which are matched case-insensitively
     bool m_disable_mostUsed_sorting;
 
 	int mWordCount, mCitCount;
