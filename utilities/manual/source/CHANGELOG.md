@@ -7,6 +7,7 @@
 - add new macro trigger: ?txs-quit [#4764](https://github.com/texstudio-org/texstudio/issues/4764)
 - fix RTL text color on OSX in darkmode [#4761](https://github.com/texstudio-org/texstudio/issues/4761)
 - fix completion of expl3 commands if they end in _ or : [#4777](https://github.com/texstudio-org/texstudio/issues/4777)
+- show preview text cursor when dragging text [#4159](https://github.com/texstudio-org/texstudio/issues/4159)
 
 ## TeXstudio 4.9.10
 
