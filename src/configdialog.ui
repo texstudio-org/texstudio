@@ -105,7 +105,7 @@
           </size>
          </property>
          <property name="currentIndex">
-          <number>11</number>
+          <number>13</number>
          </property>
          <widget class="QWidget" name="pageGeneral">
           <layout class="QVBoxLayout">
@@ -133,14 +133,6 @@
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaWidgetContents">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>574</width>
-                <height>556</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout">
                <property name="leftMargin">
                 <number>0</number>
@@ -734,14 +726,6 @@
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaBuildContents">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>606</width>
-                <height>553</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout_17">
                <property name="leftMargin">
                 <number>0</number>
@@ -792,7 +776,7 @@
                   <string>User Commands</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                 </widget>
                </item>
@@ -1580,14 +1564,6 @@ Then you can select a new shortcut by one of the following ways:
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaWidgetContents_1">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>668</width>
-                <height>435</height>
-               </rect>
-              </property>
               <layout class="QGridLayout">
                <property name="leftMargin">
                 <number>0</number>
@@ -2039,14 +2015,6 @@ Then you can select a new shortcut by one of the following ways:
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaWidgetContents_2">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>603</width>
-                <height>1414</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout_8">
                <property name="leftMargin">
                 <number>0</number>
@@ -2503,7 +2471,7 @@ to render the characters. Since Unicode is not natively supported by LaTeX, you 
                      <string>Auto Save All Files:</string>
                     </property>
                     <property name="alignment">
-                     <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                     <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                     </property>
                    </widget>
                   </item>
@@ -2547,7 +2515,7 @@ to render the characters. Since Unicode is not natively supported by LaTeX, you 
                      <string>Maximal Characters:</string>
                     </property>
                     <property name="alignment">
-                     <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                     <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                     </property>
                    </widget>
                   </item>
@@ -3340,14 +3308,6 @@ them here.</string>
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaWidgetContents_3">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>-69</y>
-                <width>1086</width>
-                <height>807</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout_9">
                <property name="leftMargin">
                 <number>0</number>
@@ -4056,14 +4016,6 @@ This may lead to unwanted data transfer to the AI provider.
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaPreviewLayout">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>305</width>
-                <height>212</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout_13">
                <property name="leftMargin">
                 <number>0</number>
@@ -4332,14 +4284,6 @@ This may lead to unwanted data transfer to the AI provider.
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaPDFviewerLayout">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>387</width>
-                <height>499</height>
-               </rect>
-              </property>
               <layout class="QVBoxLayout" name="verticalLayout_16">
                <property name="leftMargin">
                 <number>0</number>
@@ -4359,103 +4303,6 @@ This may lead to unwanted data transfer to the AI provider.
                   <string>Internal PDF Viewer</string>
                  </property>
                  <layout class="QGridLayout" name="gridLayout_4">
-                  <item row="3" column="1">
-                   <widget class="QSpinBox" name="spinBoxPreviewScale">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="specialValueText">
-                     <string notr="true"/>
-                    </property>
-                    <property name="suffix">
-                     <string>%</string>
-                    </property>
-                    <property name="minimum">
-                     <number>1</number>
-                    </property>
-                    <property name="maximum">
-                     <number>10000</number>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="3" column="0">
-                   <widget class="QLabel" name="label_29">
-                    <property name="text">
-                     <string>Scaling:</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="16" column="0">
-                   <widget class="QLabel" name="label_69">
-                    <property name="text">
-                     <string>Load Strategy:</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="19" column="0" colspan="2">
-                   <widget class="QCheckBox" name="autoRecompileFullDocument">
-                    <property name="text">
-                     <string>Auto-recompile document on changes</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="15" column="0">
-                   <widget class="QLabel" name="label_18">
-                    <property name="text">
-                     <string>Cache Size:</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="6" column="1">
-                   <widget class="QSpinBox" name="spinBoxPreviewMagnifierSize">
-                    <property name="suffix">
-                     <string> px</string>
-                    </property>
-                    <property name="prefix">
-                     <string/>
-                    </property>
-                    <property name="minimum">
-                     <number>50</number>
-                    </property>
-                    <property name="maximum">
-                     <number>10000</number>
-                    </property>
-                    <property name="singleStep">
-                     <number>50</number>
-                    </property>
-                    <property name="value">
-                     <number>300</number>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="12" column="1">
-                   <widget class="QSpinBox" name="spinBoxHighlightDuration">
-                    <property name="specialValueText">
-                     <string>Infinite</string>
-                    </property>
-                    <property name="suffix">
-                     <string notr="true"> ms</string>
-                    </property>
-                    <property name="maximum">
-                     <number>86400000</number>
-                    </property>
-                    <property name="value">
-                     <number>2000</number>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
                   <item row="4" column="1">
                    <widget class="QSpinBox" name="spinBoxPreviewDPI">
                     <property name="suffix">
@@ -4463,60 +4310,6 @@ This may lead to unwanted data transfer to the AI provider.
                     </property>
                     <property name="maximum">
                      <number>600</number>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="16" column="1">
-                   <widget class="QComboBox" name="comboBoxPDFLoadStrategy">
-                    <property name="toolTip">
-                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how a PDF is loaded:&lt;/p&gt;&lt;p&gt;&lt;b&gt;Buffered:&lt;/b&gt; Load the file into a buffer and check for completeness. Then pass the data on to poppler. This was primarily introduced as a speedup for old poppler versions (&amp;lt;0.24) which were not thread-safe. It has been reported that poppler may crash when loading large buffers. Therefore this option is deprecated.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Direct:&lt;/b&gt; Use native poppler file loading. This is fastest, but does not allow checking for incomplete files.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hybrid (recommended):&lt;/b&gt; First load file into buffer and check for completeness. Use that buffer for small documents (&amp;lt; 50MB). Large files are loaded using native poppler file loading. This combines file-checking while preventing problems with large PDF files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                    </property>
-                    <property name="currentIndex">
-                     <number>2</number>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                    <item>
-                     <property name="text">
-                      <string>Buffered</string>
-                     </property>
-                    </item>
-                    <item>
-                     <property name="text">
-                      <string>Direct</string>
-                     </property>
-                    </item>
-                    <item>
-                     <property name="text">
-                      <string>Hybrid</string>
-                     </property>
-                    </item>
-                   </widget>
-                  </item>
-                  <item row="12" column="0">
-                   <widget class="QLabel" name="label_66">
-                    <property name="text">
-                     <string>Highlight Duration</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="11" column="1">
-                   <widget class="QLineEdit" name="lineEditHighlightColor">
-                    <property name="toolTip">
-                     <string>Specify as hexadecimal RGBA value. Note: The transparency is required because the highlighting is drawn on top of the text due to technical limitations.</string>
-                    </property>
-                    <property name="inputMask">
-                     <string>\#HHHHHHHH;_</string>
-                    </property>
-                    <property name="text">
-                     <string notr="true">#</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
                     </property>
                    </widget>
                   </item>
@@ -4534,49 +4327,26 @@ This may lead to unwanted data transfer to the AI provider.
                     </item>
                    </widget>
                   </item>
-                  <item row="14" column="1">
-                   <widget class="QLineEdit" name="lineEditPreviewSyncFileMask">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
                   <item row="11" column="0">
-                   <widget class="QLabel" name="label_67">
+                   <widget class="QLabel" name="label_92">
                     <property name="text">
-                     <string>Highlight Color</string>
+                     <string>PDF Canvas Color:</string>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
                     </property>
                    </widget>
                   </item>
-                  <item row="10" column="1">
-                   <widget class="QLineEdit" name="lineEditPaperColor">
-                    <property name="toolTip">
-                     <string>Default background color. Specify as hexadecimal RGB value. Note: This will only affect PDFs loaded after the change of the option. The paper color of already open PDFs is not modified.</string>
-                    </property>
-                    <property name="inputMask">
-                     <string notr="true">\#HHHHHH;_</string>
-                    </property>
+                  <item row="9" column="1">
+                   <widget class="QLineEdit" name="lineEditLaserPointerColor"/>
+                  </item>
+                  <item row="16" column="0">
+                   <widget class="QLabel" name="label_18">
                     <property name="text">
-                     <string notr="true">#</string>
+                     <string>Cache Size:</string>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="4" column="0">
-                   <widget class="QLabel" name="labelScreenResolution">
-                    <property name="text">
-                     <string notr="true">&lt;ScreenResolution&gt;</string>
                     </property>
                    </widget>
                   </item>
@@ -4611,6 +4381,223 @@ This may lead to unwanted data transfer to the AI provider.
                     </item>
                    </layout>
                   </item>
+                  <item row="17" column="0">
+                   <widget class="QLabel" name="label_69">
+                    <property name="text">
+                     <string>Load Strategy:</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="6" column="0">
+                   <widget class="QLabel" name="label_25">
+                    <property name="text">
+                     <string>Magnifier Size:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="1">
+                   <widget class="QSpinBox" name="spinBoxPreviewScale">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="specialValueText">
+                     <string notr="true"/>
+                    </property>
+                    <property name="suffix">
+                     <string>%</string>
+                    </property>
+                    <property name="minimum">
+                     <number>1</number>
+                    </property>
+                    <property name="maximum">
+                     <number>10000</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="19" column="0" colspan="2">
+                   <widget class="QCheckBox" name="autoHideToolbars">
+                    <property name="text">
+                     <string>Auto-hide Toolbars in Embedded Mode</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="0">
+                   <widget class="QLabel" name="label_29">
+                    <property name="text">
+                     <string>Scaling:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="16" column="1">
+                   <widget class="QSpinBox" name="spinBoxCacheSizeMB">
+                    <property name="suffix">
+                     <string> MB</string>
+                    </property>
+                    <property name="minimum">
+                     <number>100</number>
+                    </property>
+                    <property name="maximum">
+                     <number>1024</number>
+                    </property>
+                    <property name="singleStep">
+                     <number>100</number>
+                    </property>
+                    <property name="value">
+                     <number>512</number>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="15" column="0">
+                   <widget class="QLabel" name="label_34">
+                    <property name="text">
+                     <string>Synchronized Files Types:</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="8" column="1">
+                   <widget class="QSpinBox" name="spinBoxPreviewLaserPointerSize">
+                    <property name="suffix">
+                     <string> px</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="0" colspan="2">
+                   <widget class="QLabel" name="label_77">
+                    <property name="text">
+                     <string>Note: Windowed/embedded mode is configured at Build -&gt; PDF Viewer</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="8" column="0">
+                   <widget class="QLabel" name="label_88">
+                    <property name="text">
+                     <string>Presentation Laser Pointer Size:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="12" column="0">
+                   <widget class="QLabel" name="label_67">
+                    <property name="text">
+                     <string>Highlight Color</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="0">
+                   <widget class="QLabel" name="label_26">
+                    <property name="text">
+                     <string>Magnifier Shape:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="12" column="1">
+                   <widget class="QLineEdit" name="lineEditHighlightColor">
+                    <property name="toolTip">
+                     <string>Specify as hexadecimal RGBA value. Note: The transparency is required because the highlighting is drawn on top of the text due to technical limitations.</string>
+                    </property>
+                    <property name="inputMask">
+                     <string>\#HHHHHHHH;_</string>
+                    </property>
+                    <property name="text">
+                     <string notr="true">#</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="18" column="1">
+                   <widget class="QComboBox" name="comboBoxPDFRenderBackend">
+                    <property name="toolTip">
+                     <string>The Render Backend used by the PDF library poppler.
+'Splash' is the default and suitable for most situations.
+If there are rendering issues, you may try the alternative 'Arthur' backend.
+Note: Changing this setting will only affect documents that are opened afterwards.</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <item>
+                     <property name="text">
+                      <string notr="true">Splash</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string notr="true">Arthur</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                  <item row="17" column="1">
+                   <widget class="QComboBox" name="comboBoxPDFLoadStrategy">
+                    <property name="toolTip">
+                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how a PDF is loaded:&lt;/p&gt;&lt;p&gt;&lt;b&gt;Buffered:&lt;/b&gt; Load the file into a buffer and check for completeness. Then pass the data on to poppler. This was primarily introduced as a speedup for old poppler versions (&amp;lt;0.24) which were not thread-safe. It has been reported that poppler may crash when loading large buffers. Therefore this option is deprecated.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Direct:&lt;/b&gt; Use native poppler file loading. This is fastest, but does not allow checking for incomplete files.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hybrid (recommended):&lt;/b&gt; First load file into buffer and check for completeness. Use that buffer for small documents (&amp;lt; 50MB). Large files are loaded using native poppler file loading. This combines file-checking while preventing problems with large PDF files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                    </property>
+                    <property name="currentIndex">
+                     <number>2</number>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <item>
+                     <property name="text">
+                      <string>Buffered</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Direct</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Hybrid</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QCheckBox" name="checkBoxDisableHorizontalScrollingForFitToTextWidth">
+                    <property name="text">
+                     <string>Disable horizontal scrolling for &quot;Fit to Text Width&quot;</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="10" column="0">
+                   <widget class="QLabel" name="label_84">
+                    <property name="text">
+                     <string>Paper Color</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="9" column="0">
+                   <widget class="QLabel" name="label_89">
+                    <property name="text">
+                     <string>Presentation Laser Pointer Color:</string>
+                    </property>
+                   </widget>
+                  </item>
                   <item row="1" column="1">
                    <widget class="QComboBox" name="comboBoxPreviewScale">
                     <item>
@@ -4641,48 +4628,100 @@ This may lead to unwanted data transfer to the AI provider.
                    </widget>
                   </item>
                   <item row="15" column="1">
-                   <widget class="QSpinBox" name="spinBoxCacheSizeMB">
-                    <property name="suffix">
-                     <string> MB</string>
+                   <widget class="QLineEdit" name="lineEditPreviewSyncFileMask">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
                     </property>
-                    <property name="minimum">
-                     <number>100</number>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="label_28">
+                    <property name="text">
+                     <string>Scale Option:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="13" column="1">
+                   <widget class="QSpinBox" name="spinBoxHighlightDuration">
+                    <property name="specialValueText">
+                     <string>Infinite</string>
+                    </property>
+                    <property name="suffix">
+                     <string notr="true"> ms</string>
                     </property>
                     <property name="maximum">
-                     <number>1024</number>
-                    </property>
-                    <property name="singleStep">
-                     <number>100</number>
+                     <number>86400000</number>
                     </property>
                     <property name="value">
-                     <number>512</number>
+                     <number>2000</number>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
                     </property>
                    </widget>
                   </item>
-                  <item row="14" column="0">
-                   <widget class="QLabel" name="label_34">
+                  <item row="4" column="0">
+                   <widget class="QLabel" name="labelScreenResolution">
                     <property name="text">
-                     <string>Synchronized Files Types:</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
+                     <string notr="true">&lt;ScreenResolution&gt;</string>
                     </property>
                    </widget>
                   </item>
-                  <item row="10" column="0">
-                   <widget class="QLabel" name="label_84">
+                  <item row="6" column="1">
+                   <widget class="QSpinBox" name="spinBoxPreviewMagnifierSize">
+                    <property name="suffix">
+                     <string> px</string>
+                    </property>
+                    <property name="prefix">
+                     <string/>
+                    </property>
+                    <property name="minimum">
+                     <number>50</number>
+                    </property>
+                    <property name="maximum">
+                     <number>10000</number>
+                    </property>
+                    <property name="singleStep">
+                     <number>50</number>
+                    </property>
+                    <property name="value">
+                     <number>300</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="10" column="1">
+                   <widget class="QLineEdit" name="lineEditPaperColor">
+                    <property name="toolTip">
+                     <string>Default background color. Specify as hexadecimal RGB value. Note: This will only affect PDFs loaded after the change of the option. The paper color of already open PDFs is not modified.</string>
+                    </property>
+                    <property name="inputMask">
+                     <string notr="true">\#HHHHHH;_</string>
+                    </property>
                     <property name="text">
-                     <string>Paper Color</string>
+                     <string notr="true">#</string>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
                     </property>
                    </widget>
                   </item>
-                  <item row="17" column="0">
+                  <item row="13" column="0">
+                   <widget class="QLabel" name="label_66">
+                    <property name="text">
+                     <string>Highlight Duration</string>
+                    </property>
+                    <property name="advancedOption" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="18" column="0">
                    <widget class="QLabel" name="label_76">
                     <property name="toolTip">
                      <string>The Render Backend used by the PDF library poppler.
@@ -4698,97 +4737,28 @@ Note: Changing this setting will only affect documents that are opened afterward
                     </property>
                    </widget>
                   </item>
-                  <item row="8" column="0">
-                   <widget class="QLabel" name="label_88">
+                  <item row="20" column="0" colspan="2">
+                   <widget class="QCheckBox" name="autoRecompileFullDocument">
                     <property name="text">
-                     <string>Presentation Laser Pointer Size:</string>
+                     <string>Auto-recompile document on changes</string>
                     </property>
                    </widget>
                   </item>
-                  <item row="0" column="0" colspan="2">
-                   <widget class="QLabel" name="label_77">
-                    <property name="text">
-                     <string>Note: Windowed/embedded mode is configured at Build -&gt; PDF Viewer</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="2" column="1">
-                   <widget class="QCheckBox" name="checkBoxDisableHorizontalScrollingForFitToTextWidth">
-                    <property name="text">
-                     <string>Disable horizontal scrolling for &quot;Fit to Text Width&quot;</string>
-                    </property>
-                    <property name="advancedOption" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="1" column="0">
-                   <widget class="QLabel" name="label_28">
-                    <property name="text">
-                     <string>Scale Option:</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="5" column="0">
-                   <widget class="QLabel" name="label_26">
-                    <property name="text">
-                     <string>Magnifier Shape:</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="17" column="1">
-                   <widget class="QComboBox" name="comboBoxPDFRenderBackend">
+                  <item row="11" column="1">
+                   <widget class="QLineEdit" name="lineEditPdfCanvasColor">
                     <property name="toolTip">
-                     <string>The Render Backend used by the PDF library poppler.
-'Splash' is the default and suitable for most situations.
-If there are rendering issues, you may try the alternative 'Arthur' backend.
-Note: Changing this setting will only affect documents that are opened afterwards.</string>
+                     <string>PDF canvas color. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</string>
+                    </property>
+                    <property name="inputMask">
+                     <string notr="true">\#HHHHHH;_</string>
+                    </property>
+                    <property name="text">
+                     <string notr="true">#</string>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
                     </property>
-                    <item>
-                     <property name="text">
-                      <string notr="true">Splash</string>
-                     </property>
-                    </item>
-                    <item>
-                     <property name="text">
-                      <string notr="true">Arthur</string>
-                     </property>
-                    </item>
                    </widget>
-                  </item>
-                  <item row="6" column="0">
-                   <widget class="QLabel" name="label_25">
-                    <property name="text">
-                     <string>Magnifier Size:</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="18" column="0" colspan="2">
-                   <widget class="QCheckBox" name="autoHideToolbars">
-                    <property name="text">
-                     <string>Auto-hide Toolbars in Embedded Mode</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="9" column="0">
-                   <widget class="QLabel" name="label_89">
-                    <property name="text">
-                     <string>Presentation Laser Pointer Color:</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="8" column="1">
-                   <widget class="QSpinBox" name="spinBoxPreviewLaserPointerSize">
-                    <property name="suffix">
-                     <string> px</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="9" column="1">
-                   <widget class="QLineEdit" name="lineEditLaserPointerColor"/>
                   </item>
                  </layout>
                 </widget>
@@ -4835,14 +4805,6 @@ Note: Changing this setting will only affect documents that are opened afterward
               <bool>true</bool>
              </property>
              <widget class="QWidget" name="scrollAreaWidgetContents_4">
-              <property name="geometry">
-               <rect>
-                <x>0</x>
-                <y>0</y>
-                <width>294</width>
-                <height>157</height>
-               </rect>
-              </property>
               <layout class="QGridLayout">
                <property name="leftMargin">
                 <number>0</number>
@@ -5320,6 +5282,182 @@ Note: Changing this setting will only affect documents that are opened afterward
   <tabstop>sbDirSearchDepth</tabstop>
   <tabstop>okButton</tabstop>
   <tabstop>cancelButton</tabstop>
+  <tabstop>contentsWidget</tabstop>
+  <tabstop>lineEditMetaFilter</tabstop>
+  <tabstop>comboBoxInterfaceIconTheme</tabstop>
+  <tabstop>checkBoxRememberFileFilter</tabstop>
+  <tabstop>checkBoxUseNativeFileDialog</tabstop>
+  <tabstop>checkBoxParseRootDoc</tabstop>
+  <tabstop>checkBoxMRUDocumentChooser</tabstop>
+  <tabstop>checkBoxRestoreSession</tabstop>
+  <tabstop>checkBoxSessionStoreRelativePaths</tabstop>
+  <tabstop>checkBoxCheckLatexConfiguration</tabstop>
+  <tabstop>comboBoxUpdateLevel</tabstop>
+  <tabstop>pushButtonUpdateCheckNow</tabstop>
+  <tabstop>spinBoxAutoUpdateCheckIntervalDays</tabstop>
+  <tabstop>checkBoxAutoUpdateCheck</tabstop>
+  <tabstop>scrollAreaBuild</tabstop>
+  <tabstop>checkBoxShowMessagesOnCompile</tabstop>
+  <tabstop>checkBoxSingleInstanceViewer</tabstop>
+  <tabstop>spinBoxRerunLatex</tabstop>
+  <tabstop>lineEditPathPDF</tabstop>
+  <tabstop>lineEditPathCommands</tabstop>
+  <tabstop>pushButtonPathPdf</tabstop>
+  <tabstop>lineEditPathLog</tabstop>
+  <tabstop>pushButtonPathLog</tabstop>
+  <tabstop>pushButtonPathCommands</tabstop>
+  <tabstop>checkBoxReplaceEnvironmentVariables</tabstop>
+  <tabstop>checkBoxShowLogInCaseOfCompileError</tabstop>
+  <tabstop>checkBoxInterpetCommandDefinitionInMagicComment</tabstop>
+  <tabstop>checkBoxCloseLogByEsc</tabstop>
+  <tabstop>checkBoxCloseEmbeddedViewerByEsc</tabstop>
+  <tabstop>checkBoxCloseFullscreenByEsc</tabstop>
+  <tabstop>checkBoxShowShortcutsInTooltips</tabstop>
+  <tabstop>horizontalSliderSymbol</tabstop>
+  <tabstop>tbRevertIcon</tabstop>
+  <tabstop>tbRevertCentralIcon</tabstop>
+  <tabstop>horizontalSliderCentraIcon</tabstop>
+  <tabstop>horizontalSliderIcon</tabstop>
+  <tabstop>tbRevertSymbol</tabstop>
+  <tabstop>horizontalSliderPDF</tabstop>
+  <tabstop>tbRevertPDF</tabstop>
+  <tabstop>scrollAreaEditor</tabstop>
+  <tabstop>comboboxLineNumbers</tabstop>
+  <tabstop>checkBoxInlineCheckNonTeXFiles</tabstop>
+  <tabstop>checkBoxScanInstalledLatexPackages</tabstop>
+  <tabstop>checkBoxReplaceIndentTabByWhitespace</tabstop>
+  <tabstop>checkBoxAutoDetectEncodingFromLatex</tabstop>
+  <tabstop>checkBoxAutoDetectEncodingFromChars</tabstop>
+  <tabstop>spinBoxLineSpacingPercent</tabstop>
+  <tabstop>checkBoxShowOnlyMonospacedFonts</tabstop>
+  <tabstop>checkBoxInlinePackageCheck</tabstop>
+  <tabstop>checkBoxReplaceTextTabByWhitespace</tabstop>
+  <tabstop>checkBoxHideGrammarErrorsInNonText</tabstop>
+  <tabstop>checkBoxHideSpellingErrorsInNonText</tabstop>
+  <tabstop>checkboxRemoveTrailingWsOnSave</tabstop>
+  <tabstop>checkBoxAutoLoad</tabstop>
+  <tabstop>checkBoxUseCache</tabstop>
+  <tabstop>scrollAreaAdvancedEditor</tabstop>
+  <tabstop>checkBoxShowIndentGuides</tabstop>
+  <tabstop>checkBoxState</tabstop>
+  <tabstop>sbTabSpace</tabstop>
+  <tabstop>checkBoxShowWhitespace</tabstop>
+  <tabstop>checkBoxBoldCursor</tabstop>
+  <tabstop>checkBoxShowLogMarkersWhenClickingLogEntry</tabstop>
+  <tabstop>checkBoxMonitorFilesForExternalChanges</tabstop>
+  <tabstop>checkOverwriteOpeningBracketFollowedByPlaceholder</tabstop>
+  <tabstop>checkBoxSilentReload</tabstop>
+  <tabstop>checkBoxCenterDocumentInEditor</tabstop>
+  <tabstop>comboBoxLogFileEncoding</tabstop>
+  <tabstop>checkBoxInsertSymbolAsUCS</tabstop>
+  <tabstop>checkBoxAllowDragAndDrop</tabstop>
+  <tabstop>comboBoxContextMenuSpellcheckingEntryLocation</tabstop>
+  <tabstop>checkBoxImageToolTip</tabstop>
+  <tabstop>checkBoxDoubleClickSelectionIncludeLeadingBackslash</tabstop>
+  <tabstop>checkBoxTexDocInternal</tabstop>
+  <tabstop>checkBoxGoToErrorWhenDisplayingLog</tabstop>
+  <tabstop>checkBoxUseQSaveWrite</tabstop>
+  <tabstop>comboBoxTripleClickSelection</tabstop>
+  <tabstop>checkBoxVerticalOverScroll</tabstop>
+  <tabstop>checkBoxSmoothScrolling</tabstop>
+  <tabstop>checkBoxToolTipHelp2</tabstop>
+  <tabstop>lineEditCiteCommand</tabstop>
+  <tabstop>checkOverwriteClosingBracketFollowingPlaceholder</tabstop>
+  <tabstop>checkBoxToolTipPreview</tabstop>
+  <tabstop>checkBoxEnableRainbowDelimiters</tabstop>
+  <tabstop>comboBoxTOCBackgroundColor</tabstop>
+  <tabstop>checkBoxMarkStructureElementsBeyondEnd</tabstop>
+  <tabstop>leReferenceCommandsInContextMenu</tabstop>
+  <tabstop>leRegExpTODO</tabstop>
+  <tabstop>checkBoxIndentIncludesInStructureTree</tabstop>
+  <tabstop>checkBoxScrollToCurrentPosition</tabstop>
+  <tabstop>checkBoxMarkStructureElementsInAppendix</tabstop>
+  <tabstop>checkBoxParseBibTeX</tabstop>
+  <tabstop>comboBoxBibFileEncoding</tabstop>
+  <tabstop>cbTableFormatingOneLinePerCell</tabstop>
+  <tabstop>cbTableFormatingSpecialCommandPos</tabstop>
+  <tabstop>leTableFormatingSpecialCommands</tabstop>
+  <tabstop>lineEditPathBib</tabstop>
+  <tabstop>lineEditPathImages</tabstop>
+  <tabstop>pushButtonPathBib</tabstop>
+  <tabstop>pushButtonPathImages</tabstop>
+  <tabstop>checkBoxAutoLRM</tabstop>
+  <tabstop>checkBoxVisualColumnMode</tabstop>
+  <tabstop>checkBoxSwitchLanguagesDirection</tabstop>
+  <tabstop>checkBoxSwitchLanguagesMath</tabstop>
+  <tabstop>comboBoxHackRenderMode</tabstop>
+  <tabstop>checkBoxHackDisableFixedPitch</tabstop>
+  <tabstop>checkBoxHackDisableWidthCache</tabstop>
+  <tabstop>checkBoxHackDisableLineCache</tabstop>
+  <tabstop>checkBoxAutoReplaceCommands</tabstop>
+  <tabstop>checkBoxUsePlaceholders</tabstop>
+  <tabstop>checkBoxToolTipCompletePreview</tabstop>
+  <tabstop>checkBoxShowPlaceholders</tabstop>
+  <tabstop>checkBoxToolTipHelp</tabstop>
+  <tabstop>checkBoxCompletion</tabstop>
+  <tabstop>checkBoxEOWCompletes</tabstop>
+  <tabstop>checkBoxCompletePrefix</tabstop>
+  <tabstop>comboBoxPreferedTab</tabstop>
+  <tabstop>checkBoxAutoInsertMathDelimiters</tabstop>
+  <tabstop>checkBoxCompleteUserConstructs</tabstop>
+  <tabstop>leCompletionFilter</tabstop>
+  <tabstop>completeListWidget</tabstop>
+  <tabstop>scrollAreaGrammar</tabstop>
+  <tabstop>pushButtonDictDir</tabstop>
+  <tabstop>comboBoxSpellcheckLang</tabstop>
+  <tabstop>leDictDir</tabstop>
+  <tabstop>comboBoxThesaurusFileName</tabstop>
+  <tabstop>btSelectThesaurusFileName</tabstop>
+  <tabstop>pushButtonImportDictionary</tabstop>
+  <tabstop>cbAIPreferredModel</tabstop>
+  <tabstop>pbRetrieveModels</tabstop>
+  <tabstop>cbAIProvider</tabstop>
+  <tabstop>cbAIRecordConversation</tabstop>
+  <tabstop>leAIAPIKey</tabstop>
+  <tabstop>leAIAPIURL</tabstop>
+  <tabstop>pbResetAIURL</tabstop>
+  <tabstop>cbAIUseTools</tabstop>
+  <tabstop>lineEditGrammarLTJava</tabstop>
+  <tabstop>pushButtonGrammarLTJava</tabstop>
+  <tabstop>pushButtonResetLTURL</tabstop>
+  <tabstop>lineEditGrammarLTArguments</tabstop>
+  <tabstop>pushButtonResetLTArgs</tabstop>
+  <tabstop>scrollAreaPreview</tabstop>
+  <tabstop>spinBoxSegmentPreviewScalePercent</tabstop>
+  <tabstop>scrollAreaPDFviewer</tabstop>
+  <tabstop>comboBoxPreviewScale</tabstop>
+  <tabstop>checkBoxDisableHorizontalScrollingForFitToTextWidth</tabstop>
+  <tabstop>spinBoxPreviewScale</tabstop>
+  <tabstop>spinBoxPreviewDPI</tabstop>
+  <tabstop>comboBoxPreviewMagnifierShape</tabstop>
+  <tabstop>spinBoxPreviewMagnifierSize</tabstop>
+  <tabstop>checkBoxPreviewMagnifierBorder</tabstop>
+  <tabstop>checkBoxPreviewMagnifierShadow</tabstop>
+  <tabstop>spinBoxPreviewLaserPointerSize</tabstop>
+  <tabstop>lineEditLaserPointerColor</tabstop>
+  <tabstop>lineEditPaperColor</tabstop>
+  <tabstop>lineEditPdfCanvasColor</tabstop>
+  <tabstop>lineEditHighlightColor</tabstop>
+  <tabstop>spinBoxHighlightDuration</tabstop>
+  <tabstop>lineEditPreviewSyncFileMask</tabstop>
+  <tabstop>spinBoxCacheSizeMB</tabstop>
+  <tabstop>comboBoxPDFLoadStrategy</tabstop>
+  <tabstop>comboBoxPDFRenderBackend</tabstop>
+  <tabstop>autoHideToolbars</tabstop>
+  <tabstop>autoRecompileFullDocument</tabstop>
+  <tabstop>scrollAreaSVN</tabstop>
+  <tabstop>comboBoxUseVCS</tabstop>
+  <tabstop>comboBoxAutoCheckinLevel</tabstop>
+  <tabstop>comboBoxTerminalColorScheme</tabstop>
+  <tabstop>comboBoxTerminalFont</tabstop>
+  <tabstop>spinBoxTerminalFontSize</tabstop>
+  <tabstop>lineEditTerminalShell</tabstop>
+  <tabstop>comboBoxCollaborativeTool</tabstop>
+  <tabstop>lineEditCollaborativeClientFolder</tabstop>
+  <tabstop>pbSelectCollaborativeToolPath</tabstop>
+  <tabstop>pbSelectClientFolder</tabstop>
+  <tabstop>lineEditCollaborativeToolPath</tabstop>
+  <tabstop>lineEditCollaborativeUserName</tabstop>
  </tabstops>
  <resources>
   <include location="../images.qrc"/>

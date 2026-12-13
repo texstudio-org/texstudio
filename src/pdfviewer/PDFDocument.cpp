@@ -771,7 +771,6 @@ PDFWidget::PDFWidget(bool embedded)
 	dpi = globalConfig->dpi;
 	if (dpi <= 0) dpi = 72; //it crashes if dpi=0
 
-    updateBackgroundColor();
 	setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 	setFocusPolicy(embedded ? Qt::NoFocus : Qt::StrongFocus);
 	setScaledContents(true);
@@ -964,9 +963,10 @@ void PDFWidget::paintEvent(QPaintEvent *event)
 	PDFDocument *doc = getPDFDocument();
 	if (!doc || !doc->renderManager)
 		return;
-    if (pages.size() > 0 && (realPageIndex != imagePage || qAbs(newDpi/imageDpi-1.0)>0.001 || newRect != imageRect || forceUpdate)) {
-		painter.setBrush(QApplication::palette().color(QPalette::Dark));
-		painter.setPen(QApplication::palette().color(QPalette::Dark));
+	if (pages.size() > 0 && (realPageIndex != imagePage || qAbs(newDpi/imageDpi-1.0)>0.001 || newRect != imageRect || forceUpdate)) {
+		QColor bgColor = pdfCanvasColor.isValid() ? pdfCanvasColor : QApplication::palette().color(QPalette::Dark);
+		painter.setBrush(bgColor);
+		painter.setPen(bgColor);
 		if (gridx <= 1 && gridy <= 1) {
 			int pageNr = pages.first();
 			QRect drawTo = pageRect(pageNr);
@@ -3051,21 +3051,6 @@ PDFScrollArea *PDFWidget::getScrollArea() const
         return nullptr;
 }
 
-void PDFWidget::updateBackgroundColor()
-{
-	QPalette pal = QApplication::palette();
-	QColor winColor = pal.color(QPalette::Window);
-
-	QColor bgColor = (winColor.lightness() < 128)
-						? winColor.darker(115)
-						: pal.color(QPalette::Dark);
-
-	pal.setColor(QPalette::Dark, bgColor);
-	setPalette(pal);
-	setBackgroundRole(QPalette::Dark);
-	setAutoFillBackground(true);
-}
-
 //#pragma mark === PDFDocument ===
 
 QList<PDFDocument *> PDFDocument::docList;
@@ -3114,6 +3099,7 @@ PDFDocument::PDFDocument(PDFDocumentConfig *const pdfConfig, bool embedded)
     if (embeddedMode && globalConfig->autoHideToolbars) {
         setAutoHideToolbars(true);
     }
+    updatePdfCanvasColor();
 }
 
 PDFDocument::~PDFDocument()
@@ -3360,7 +3346,7 @@ void PDFDocument::loadSyncIcons()
 void PDFDocument::reloadSettings()
 {
 	if (embeddedMode) setAutoHideToolbars(globalConfig->autoHideToolbars);
-	if (pdfWidget) pdfWidget->updateBackgroundColor();
+	updatePdfCanvasColor();
 }
 /*!
  * \brief initialize PDF window/widget
@@ -3775,11 +3761,53 @@ void PDFDocument::changeEvent(QEvent *event)
 		if (pdfWidget && pdfWidget->isVisible())
 			pdfWidget->updateStatusBar();
 	} else {
-		if ((event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::StyleChange) && pdfWidget) {
-			pdfWidget->updateBackgroundColor();
+		if ((event->type() == QEvent::ApplicationPaletteChange
+			 || event->type() == QEvent::PaletteChange
+			 || event->type() == QEvent::StyleChange
+			 || event->type() == QEvent::ThemeChange) && pdfWidget) {
+			updatePdfCanvasColor();
 		}
 		QMainWindow::changeEvent(event);
 	}
+}
+
+void PDFDocument::updatePdfCanvasColor()
+{
+    ConfigManagerInterface *conf = ConfigManagerInterface::getInstance();
+    QString colorName = conf ? conf->getOption("Preview/PdfCanvasColor").toString().trimmed() : QString();
+    bool hasCustomColor = !colorName.isEmpty() && QColor::isValidColorName(colorName);
+    QColor bgColor = hasCustomColor ? QColor(colorName) : QApplication::palette().color(QPalette::Dark);
+
+    if (pdfWidget) {
+        pdfWidget->pdfCanvasColor = bgColor;
+        if (pdfWidget->objectName().isEmpty()) {
+            pdfWidget->setObjectName("pdfWidget");
+        }
+        if (hasCustomColor) {
+            pdfWidget->setStyleSheet(QString("#%1 { background-color: %2; }").arg(pdfWidget->objectName(), colorName));
+        } else {
+            pdfWidget->setStyleSheet(QString());
+            pdfWidget->setPalette(QPalette());
+            pdfWidget->setBackgroundRole(QPalette::Dark);
+            pdfWidget->setAutoFillBackground(true);
+        }
+        pdfWidget->update();
+    }
+
+    if (scrollArea && scrollArea->viewport()) {
+        QWidget *vp = scrollArea->viewport();
+        if (vp->objectName().isEmpty()) {
+            vp->setObjectName("pdfScrollViewport");
+        }
+        if (hasCustomColor) {
+            vp->setStyleSheet(QString("#%1 { background-color: %2; }").arg(vp->objectName(), colorName));
+        } else {
+            vp->setStyleSheet(QString());
+            vp->setPalette(QPalette());
+            vp->setBackgroundRole(QPalette::Dark);
+            vp->setAutoFillBackground(true);
+        }
+    }
 }
 
 void PDFDocument::sideBySide()
