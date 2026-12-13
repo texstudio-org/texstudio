@@ -9,6 +9,8 @@
 - fix completion of expl3 commands if they end in _ or : [#4777](https://github.com/texstudio-org/texstudio/issues/4777)
 - show preview text cursor when dragging text [#4159](https://github.com/texstudio-org/texstudio/issues/4159)
 - improve complete common prefix with low number of shown entries [#4774](https://github.com/texstudio-org/texstudio/issues/4774)
+- fix edit shortcuts on macro editor on OSX [#3010](https://github.com/texstudio-org/texstudio/issues/3010)
+- make pdf canvas configurable [#4781](https://github.com/texstudio-org/texstudio/pull/4781)
 
 ## TeXstudio 4.9.10
 
