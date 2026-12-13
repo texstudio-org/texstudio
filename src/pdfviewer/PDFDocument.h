@@ -213,7 +213,6 @@ public:
 	Q_INVOKABLE int getPageOffset() const;
 	autoScaleOption getScaleOption() { return scaleOption; }
 	double totalScaleFactor() const;
-	QColor pdfCanvasColor;
 
 	int currentPageHistoryIndex() const;
 	const QList<PDFPageHistoryItem> currentPageHistory() const;

@@ -964,7 +964,7 @@ void PDFWidget::paintEvent(QPaintEvent *event)
 	if (!doc || !doc->renderManager)
 		return;
 	if (pages.size() > 0 && (realPageIndex != imagePage || qAbs(newDpi/imageDpi-1.0)>0.001 || newRect != imageRect || forceUpdate)) {
-		QColor bgColor = pdfCanvasColor.isValid() ? pdfCanvasColor : QApplication::palette().color(QPalette::Dark);
+        QColor bgColor = palette().color(QPalette::Dark);
 		painter.setBrush(bgColor);
 		painter.setPen(bgColor);
 		if (gridx <= 1 && gridy <= 1) {
@@ -3761,16 +3761,14 @@ void PDFDocument::changeEvent(QEvent *event)
 		if (pdfWidget && pdfWidget->isVisible())
 			pdfWidget->updateStatusBar();
 	} else {
-		if ((event->type() == QEvent::ApplicationPaletteChange
-			 || event->type() == QEvent::PaletteChange
-			 || event->type() == QEvent::StyleChange
-			 || event->type() == QEvent::ThemeChange) && pdfWidget) {
-			updatePdfCanvasColor();
-		}
 		QMainWindow::changeEvent(event);
 	}
 }
-
+/*!
+ * \brief set background color for scrollarea and pdfwidget
+ * Scrollarea background color is used as canvas color for pdfwidget. This allows to set a custom color for the pdf canvas.
+ * Scrollarea is used for empty pdf otherwise pdfWidget is used.
+ */
 void PDFDocument::updatePdfCanvasColor()
 {
     ConfigManagerInterface *conf = ConfigManagerInterface::getInstance();
@@ -3778,36 +3776,9 @@ void PDFDocument::updatePdfCanvasColor()
     bool hasCustomColor = !colorName.isEmpty() && QColor::isValidColorName(colorName);
     QColor bgColor = hasCustomColor ? QColor(colorName) : QApplication::palette().color(QPalette::Dark);
 
-    if (pdfWidget) {
-        pdfWidget->pdfCanvasColor = bgColor;
-        if (pdfWidget->objectName().isEmpty()) {
-            pdfWidget->setObjectName("pdfWidget");
-        }
-        if (hasCustomColor) {
-            pdfWidget->setStyleSheet(QString("#%1 { background-color: %2; }").arg(pdfWidget->objectName(), colorName));
-        } else {
-            pdfWidget->setStyleSheet(QString());
-            pdfWidget->setPalette(QPalette());
-            pdfWidget->setBackgroundRole(QPalette::Dark);
-            pdfWidget->setAutoFillBackground(true);
-        }
-        pdfWidget->update();
-    }
-
-    if (scrollArea && scrollArea->viewport()) {
-        QWidget *vp = scrollArea->viewport();
-        if (vp->objectName().isEmpty()) {
-            vp->setObjectName("pdfScrollViewport");
-        }
-        if (hasCustomColor) {
-            vp->setStyleSheet(QString("#%1 { background-color: %2; }").arg(vp->objectName(), colorName));
-        } else {
-            vp->setStyleSheet(QString());
-            vp->setPalette(QPalette());
-            vp->setBackgroundRole(QPalette::Dark);
-            vp->setAutoFillBackground(true);
-        }
-    }
+    QPalette pal=scrollArea->palette();
+    pal.setColor(QPalette::Dark, bgColor);
+    scrollArea->setPalette(pal);
 }
 
 void PDFDocument::sideBySide()
