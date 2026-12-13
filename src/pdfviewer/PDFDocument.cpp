@@ -3773,8 +3773,16 @@ void PDFDocument::updatePdfCanvasColor()
 {
     ConfigManagerInterface *conf = ConfigManagerInterface::getInstance();
     QString colorName = conf ? conf->getOption("Preview/PdfCanvasColor").toString().trimmed() : QString();
+#if (QT_VERSION >= QT_VERSION_CHECK(6, 4, 0))
     bool hasCustomColor = !colorName.isEmpty() && QColor::isValidColorName(colorName);
     QColor bgColor = hasCustomColor ? QColor(colorName) : QApplication::palette().color(QPalette::Dark);
+#else
+    QColor bgColor = QColor(colorName);
+    if(!bgColor.isValid()){
+        QApplication::palette().color(QPalette::Dark);
+    }
+#endif
+
 
     QPalette pal=scrollArea->palette();
     pal.setColor(QPalette::Dark, bgColor);
