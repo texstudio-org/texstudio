@@ -13,6 +13,7 @@
 **
 ****************************************************************************/
 
+#include <QDialog>
 #include "qeditor.h"
 #include "qeditoraccessible.h"
 #include <QtMath>
@@ -3154,6 +3155,19 @@ bool QEditor::event(QEvent *e)
 	// preparations for tooltips
     if(e->type() == QEvent::ShortcutOverride){
         QKeyEvent *event = static_cast<QKeyEvent *>(e);
+#ifdef Q_OS_MAC
+        // on macOS, application-wide actions of the main window would steal editing shortcuts from editors in dialogs
+        if(qobject_cast<QDialog *>(window())){
+            static const QKeySequence::StandardKey editKeys[] = {QKeySequence::Copy, QKeySequence::Cut, QKeySequence::Paste,
+                QKeySequence::Undo, QKeySequence::Redo, QKeySequence::SelectAll};
+            for(QKeySequence::StandardKey k : editKeys){
+                if(event->matches(k)){
+                    e->accept();
+                    return true;
+                }
+            }
+        }
+#endif
         if(event->matches(QKeySequence::Cancel)){
             if(cursorMirrorCount()>0){
                 // collapse mirrors to main cursor
