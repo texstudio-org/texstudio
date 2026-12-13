@@ -771,7 +771,6 @@ PDFWidget::PDFWidget(bool embedded)
 	dpi = globalConfig->dpi;
 	if (dpi <= 0) dpi = 72; //it crashes if dpi=0
 
-    setBackgroundRole(QPalette::Dark);
 	setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 	setFocusPolicy(embedded ? Qt::NoFocus : Qt::StrongFocus);
 	setScaledContents(true);
@@ -964,9 +963,10 @@ void PDFWidget::paintEvent(QPaintEvent *event)
 	PDFDocument *doc = getPDFDocument();
 	if (!doc || !doc->renderManager)
 		return;
-    if (pages.size() > 0 && (realPageIndex != imagePage || qAbs(newDpi/imageDpi-1.0)>0.001 || newRect != imageRect || forceUpdate)) {
-		painter.setBrush(QApplication::palette().color(QPalette::Dark));
-		painter.setPen(QApplication::palette().color(QPalette::Dark));
+	if (pages.size() > 0 && (realPageIndex != imagePage || qAbs(newDpi/imageDpi-1.0)>0.001 || newRect != imageRect || forceUpdate)) {
+        QColor bgColor = palette().color(QPalette::Dark);
+		painter.setBrush(bgColor);
+		painter.setPen(bgColor);
 		if (gridx <= 1 && gridy <= 1) {
 			int pageNr = pages.first();
 			QRect drawTo = pageRect(pageNr);
@@ -3051,7 +3051,6 @@ PDFScrollArea *PDFWidget::getScrollArea() const
         return nullptr;
 }
 
-
 //#pragma mark === PDFDocument ===
 
 QList<PDFDocument *> PDFDocument::docList;
@@ -3100,6 +3099,7 @@ PDFDocument::PDFDocument(PDFDocumentConfig *const pdfConfig, bool embedded)
     if (embeddedMode && globalConfig->autoHideToolbars) {
         setAutoHideToolbars(true);
     }
+    updatePdfCanvasColor();
 }
 
 PDFDocument::~PDFDocument()
@@ -3346,6 +3346,7 @@ void PDFDocument::loadSyncIcons()
 void PDFDocument::reloadSettings()
 {
 	if (embeddedMode) setAutoHideToolbars(globalConfig->autoHideToolbars);
+	updatePdfCanvasColor();
 }
 /*!
  * \brief initialize PDF window/widget
@@ -3759,8 +3760,25 @@ void PDFDocument::changeEvent(QEvent *event)
 		setWindowTitle(title);
 		if (pdfWidget && pdfWidget->isVisible())
 			pdfWidget->updateStatusBar();
-	} else
+	} else {
 		QMainWindow::changeEvent(event);
+	}
+}
+/*!
+ * \brief set background color for scrollarea and pdfwidget
+ * Scrollarea background color is used as canvas color for pdfwidget. This allows to set a custom color for the pdf canvas.
+ * Scrollarea is used for empty pdf otherwise pdfWidget is used.
+ */
+void PDFDocument::updatePdfCanvasColor()
+{
+    ConfigManagerInterface *conf = ConfigManagerInterface::getInstance();
+    QString colorName = conf ? conf->getOption("Preview/PdfCanvasColor").toString().trimmed() : QString();
+    bool hasCustomColor = !colorName.isEmpty() && QColor::isValidColorName(colorName);
+    QColor bgColor = hasCustomColor ? QColor(colorName) : QApplication::palette().color(QPalette::Dark);
+
+    QPalette pal=scrollArea->palette();
+    pal.setColor(QPalette::Dark, bgColor);
+    scrollArea->setPalette(pal);
 }
 
 void PDFDocument::sideBySide()

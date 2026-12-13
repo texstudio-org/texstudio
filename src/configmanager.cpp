@@ -796,6 +796,7 @@ ConfigManager::ConfigManager(QObject *parent): QObject (parent),
 	registerOption("Preview/Laser Pointer Color", &pdfDocumentConfig->laserPointerColor, "#FF0000", &pseudoDialog->lineEditLaserPointerColor);
 
 	registerOption("Preview/PaperColor", &pdfDocumentConfig->paperColor, "#FFFFFF", &pseudoDialog->lineEditPaperColor);
+	registerOption("Preview/PdfCanvasColor", &pdfDocumentConfig->pdfCanvasColor, "", &pseudoDialog->lineEditPdfCanvasColor);
 	registerOption("Preview/HighlightColor", &pdfDocumentConfig->highlightColor, "#FFFF003F", &pseudoDialog->lineEditHighlightColor);
 	registerOption("Preview/HighlightDuration", &pdfDocumentConfig->highlightDuration, 2000, &pseudoDialog->spinBoxHighlightDuration);
 	registerOption("Preview/Sync File Mask", &pdfDocumentConfig->syncFileMask, "*.tex;*.tikz;*.pdf_tex;*.ctx", &pseudoDialog->lineEditPreviewSyncFileMask);

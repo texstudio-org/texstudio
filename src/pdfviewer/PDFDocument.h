@@ -471,7 +471,8 @@ public:
 	bool autoClose;
 
 	void setStateEnlarged(bool state);
-    void updateIcons();
+	void updateIcons();
+	void updatePdfCanvasColor();
 
 protected:
 	virtual void changeEvent(QEvent *event);
