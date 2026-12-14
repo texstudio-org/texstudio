@@ -101,6 +101,7 @@ void SearchQuery::setSearchFolder(QFileInfo folder)
 {
     m_SearchInFilesWatcher.cancel();
     m_fileFolder=folder.absoluteDir();
+    mModel->setBaseDir(m_fileFolder.absolutePath());
 }
 /*!
  * \brief return search folder (absolute path)
