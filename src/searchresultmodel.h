@@ -80,6 +80,7 @@ private:
 	bool mIsWord, mIsCaseSensitive, mIsRegExp;
 	bool mAllowPartialSelection;
 	QString mBaseDir;
+	QString relativeToBaseDir(const QString &fn) const;
 	QFont mLineFont;
 };
 

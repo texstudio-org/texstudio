@@ -91,6 +91,7 @@ void SearchQuery::setSearchFolder(const QString &folder)
 {
     m_SearchInFilesWatcher.cancel();
     m_fileFolder.setPath(folder);
+    mModel->setBaseDir(m_fileFolder.absolutePath());
 }
 /*!
  *  \brief change search folder for search in files
@@ -165,6 +166,7 @@ void SearchQuery::run(LatexDocument *doc)
 		break;
 	case ProjectScope:
 		docs << doc->getListOfDocs();
+		if (doc->getRootDocument() && !doc->getRootDocument()->getFileName().isEmpty()) mModel->setBaseDir(doc->getRootDocument()->getFileInfo().absolutePath());
 		break;
 	default:
 		break;
