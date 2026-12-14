@@ -4330,7 +4330,7 @@ This may lead to unwanted data transfer to the AI provider.
                   <item row="11" column="0">
                    <widget class="QLabel" name="label_92">
                     <property name="text">
-                     <string>PDF Canvas Color:</string>
+                     <string>Canvas Color:</string>
                     </property>
                     <property name="advancedOption" stdset="0">
                      <bool>true</bool>
@@ -4747,7 +4747,7 @@ Note: Changing this setting will only affect documents that are opened afterward
                   <item row="11" column="1">
                    <widget class="QLineEdit" name="lineEditPdfCanvasColor">
                     <property name="toolTip">
-                     <string>PDF canvas color. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</string>
+                     <string>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</string>
                     </property>
                     <property name="inputMask">
                      <string notr="true">\#HHHHHH;_</string>
