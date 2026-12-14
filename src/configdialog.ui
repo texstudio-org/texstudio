@@ -4510,7 +4510,7 @@ This may lead to unwanted data transfer to the AI provider.
                      <string>Specify as hexadecimal RGBA value. Note: The transparency is required because the highlighting is drawn on top of the text due to technical limitations.</string>
                     </property>
                     <property name="inputMask">
-                     <string>\#HHHHHHHH;_</string>
+                     <string notr="true">\#HHHHHHHH;_</string>
                     </property>
                     <property name="text">
                      <string notr="true">#</string>
