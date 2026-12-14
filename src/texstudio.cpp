@@ -2459,6 +2459,7 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
         m_languages->setLanguage(edit->editor, f_real);
 
     edit->editor->load(f_real, QDocument::defaultCodec(),dontAsk);
+    edit->document->setClean(); // reused documents (e.g. former explicit root) may carry a stale modified state
 
     if (!edit->editor->languageDefinition())
         guessLanguageFromContent(m_languages, edit->editor);
