@@ -220,6 +220,13 @@ QVariant SearchResultModel::dataForResultEntry(const SearchInfo &search, int lin
 	return QVariant();
 }
 
+QString SearchResultModel::relativeToBaseDir(const QString &fn) const
+{
+	if (mBaseDir.isEmpty() || !QFileInfo(fn).isAbsolute()) return fn;
+	const QString rel = QDir(mBaseDir).relativeFilePath(fn);
+	return rel.startsWith("..") ? fn : rel;
+}
+
 QVariant SearchResultModel::dataForSearchResult(const SearchInfo &search, int role) const
 {
 	switch (role) {
@@ -241,13 +248,13 @@ QVariant SearchResultModel::dataForSearchResult(const SearchInfo &search, int ro
             if(search.filename.isEmpty()){
                 return tr("File closed") + QString(" (%1)").arg(search.lines.size());
             }else{
-                return QDir::toNativeSeparators(search.filename) + QString(" (%1)").arg(search.textlines.size());
+                return QDir::toNativeSeparators(relativeToBaseDir(search.filename)) + QString(" (%1)").arg(search.textlines.size());
             }
         }
         LatexDocument *ldoc=dynamic_cast<LatexDocument*>(search.doc.data());
         QString fn=ldoc->getFileName();
         if(fn.isEmpty()) fn=tr("untitled");
-        return QDir::toNativeSeparators(fn) + QString(" (%1)").arg(search.lines.size());
+        return QDir::toNativeSeparators(relativeToBaseDir(fn)) + QString(" (%1)").arg(search.lines.size());
     }
 	}
 	return QVariant();

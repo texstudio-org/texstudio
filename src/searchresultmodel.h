@@ -63,6 +63,7 @@ public:
 	void setReplacementText(QString text) { mReplacementText = text; }
 	QString replacementText() { return mReplacementText; }
 
+	void setBaseDir(const QString &dir) { mBaseDir = dir; }
 	void setAllowPartialSelection(bool b) { mAllowPartialSelection = b; }
     bool partialSelectionAllowed() const { return mAllowPartialSelection; }
 
@@ -78,6 +79,8 @@ private:
 	QString mExpression, mReplacementText;
 	bool mIsWord, mIsCaseSensitive, mIsRegExp;
 	bool mAllowPartialSelection;
+	QString mBaseDir;
+	QString relativeToBaseDir(const QString &fn) const;
 	QFont mLineFont;
 };
 
