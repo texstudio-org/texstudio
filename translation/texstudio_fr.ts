@@ -3095,7 +3095,7 @@ Remarque : modifier ce paramètre n&apos;affectera que les documents ouverts ens
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Couleur du canevas :</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3115,7 +3115,7 @@ Remarque : modifier ce paramètre n&apos;affectera que les documents ouverts ens
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Couleur d&apos;arrière-plan entre les pages. À spécifier sous forme de valeur RVB hexadécimale (par exemple, #A0A0A0). Effacer cette valeur rétablit le comportement par défaut.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>

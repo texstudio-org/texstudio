@@ -3093,7 +3093,7 @@ Megjegyzés: a beállítás módosítása csak a jövőben megnyitott dokumentum
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Vászon színe:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3113,7 +3113,7 @@ Megjegyzés: a beállítás módosítása csak a jövőben megnyitott dokumentum
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Az oldalak közötti háttérszín. Adja meg hexadecimális RGB-értékként (pl. #A0A0A0). Az érték törlése visszaállítja az alapértelmezett működést.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>

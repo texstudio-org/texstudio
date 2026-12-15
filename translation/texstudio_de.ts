@@ -3097,7 +3097,7 @@ Achtung: Eine Änderung dieser Einstellung macht sich erst bei Dokumenten bemerk
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation>Hintergrundsfarbe:</translation>
+        <translation>Hintergrundfarbe:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3117,7 +3117,7 @@ Achtung: Eine Änderung dieser Einstellung macht sich erst bei Dokumenten bemerk
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation>Hintergrundsfarbe zwischen Seite. Setze als hexadezimalen RGB Wert (z.B. #A0A0A0). Ein leerer Wert führt zur Verwendung des Vorgabewerts.</translation>
+        <translation>Hintergrundfarbe zwischen den Seiten. Als hexadezimalen RGB-Wert (z.B. #A0A0A0) angeben. Ein leerer Wert führt zur Verwendung des Vorgabewerts.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>

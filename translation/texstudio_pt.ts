@@ -3101,7 +3101,7 @@ Nota: a definição só tem efeito em documentos abertos após a alteração.</t
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Cor da tela:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3121,7 +3121,7 @@ Nota: a definição só tem efeito em documentos abertos após a alteração.</t
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Cor de fundo entre páginas. Especifique como valor RGB hexadecimal (e.g. #A0A0A0). Limpar o valor repõe a predefinição.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>
