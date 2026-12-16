@@ -239,11 +239,12 @@ bool SpellerManager::isOxtDictionary(const QString &fileName)
 	foreach (const QString &f, files) {
 		if (f.endsWith(".aff")) {
 			affFile = f;
+            break;
 		}
-		if (f.endsWith(".dic")) {
-			dicFile = f;
-		}
-	}
+    }
+    dicFile = affFile.left(affFile.length() - 4) + ".dic";
+    if(!files.contains(dicFile)) return false; // matching dic file not found
+
 	if (affFile.length() <= 4 || dicFile.length() <= 4) return false;
 	if (affFile.left(affFile.length() - 4) != dicFile.left(dicFile.length() - 4)) return false; // different names
 	return true;
@@ -262,6 +263,28 @@ bool SpellerManager::importDictionary(const QString &fileName, const QString &ta
 	if (extractedFiles.isEmpty()) {
 		UtilsUi::txsWarning(tr("Dictionary import failed: No files could be extracted."));
 	}
+    // copy extracted dic/aff files to targetDir
+    foreach (const QString &f, extractedFiles) {
+        if(f.endsWith(".aff")) {
+            QString fn_dic=f.left(f.length() - 4) + ".dic";
+            if(extractedFiles.contains(fn_dic)) {
+                QFileInfo fi(f);
+                QString targetFile = QDir(targetDir).filePath(fi.fileName());
+                if (!QFile::copy(f, targetFile)) {
+                    UtilsUi::txsWarning(tr("Dictionary import failed: Could not copy %1 to %2").arg(f).arg(targetFile));
+                    return false;
+                }
+                QFileInfo fi_dic(fn_dic);
+                targetFile = QDir(targetDir).filePath(fi_dic.fileName());
+                if (!QFile::copy(f, targetFile)) {
+                    UtilsUi::txsWarning(tr("Dictionary import failed: Could not copy %1 to %2").arg(f).arg(targetFile));
+                    return false;
+                }
+            }
+
+        }
+    }
+
 	return !extractedFiles.isEmpty();
 }
 
