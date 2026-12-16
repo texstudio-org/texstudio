@@ -268,6 +268,7 @@ bool SpellerManager::importDictionary(const QString &fileName, const QString &ta
         if(f.endsWith(".aff")) {
             QString fn_dic=f.left(f.length() - 4) + ".dic";
             if(extractedFiles.contains(fn_dic)) {
+                if(!f.contains("/")) continue; // already in targetDir
                 QFileInfo fi(f);
                 QString targetFile = QDir(targetDir).filePath(fi.fileName());
                 if (!QFile::copy(f, targetFile)) {
