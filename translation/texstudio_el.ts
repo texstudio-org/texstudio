@@ -3105,7 +3105,7 @@ Note: Changing this setting will only affect documents that are opened afterward
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Xρώμα μεταξύ σελίδων:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3125,7 +3125,7 @@ Note: Changing this setting will only affect documents that are opened afterward
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Το χρώμα υποβάθρου μεταξύ των σελίδων (δεξαεξαδική τιμή RGB, π.χ. #A0A0A0). Αφήστε αυτό το πεδίο κενό αν θέλετε να εμφανίζεται το προεπιλεγμένο χρώμα.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>
