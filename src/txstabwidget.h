@@ -35,6 +35,7 @@ signals:
 	void closeEditorRequested(LatexEditorView *edView);
 	void currentEditorChanged();
 	void activationRequested();
+	void editorDropped(LatexEditorView *edView, int index);
 
 public slots:
 	void gotoNextDocument();
@@ -55,6 +56,8 @@ protected slots:
 	void updateTabFromSender();
 
 private slots:
+	void startTabDrag(int index);
+	void onTabDropped(quintptr editorPtr, int index);
 	void currentTabAboutToChange(int from, int to);
     void onTabCloseRequest(int i);
 
@@ -74,9 +77,18 @@ signals:
 	void currentTabAboutToChange(int from, int to);
 	void tabLeftClicked();
 	void middleMouseButtonPressed(int tabNr);
+	void tabDragRequested(int tabNr);
+	void tabDropped(quintptr editorPtr, int index);
 
 protected:
 	virtual void mousePressEvent(QMouseEvent *event);
+	virtual void mouseMoveEvent(QMouseEvent *event);
+	virtual void dragEnterEvent(QDragEnterEvent *event);
+	virtual void dragMoveEvent(QDragMoveEvent *event);
+	virtual void dropEvent(QDropEvent *event);
+
+private:
+	int pressedTab = -1;
 };
 
 #endif // TXSTABWIDGET_H
