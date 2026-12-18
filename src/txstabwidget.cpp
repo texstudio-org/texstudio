@@ -1,7 +1,14 @@
 #include "txstabwidget.h"
+#include <QDrag>
+#include <QMimeData>
+#include <QDragEnterEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
 #include "latexeditorview.h"
 #include "latexdocument.h"
 #include "smallUsefulFunctions.h"
+
+static const char *txsTabMimeType = "application/x-texstudio-editor-tab";
 
 TxsTabWidget::TxsTabWidget(QWidget *parent) :
 	QTabWidget(parent),
@@ -19,6 +26,9 @@ TxsTabWidget::TxsTabWidget(QWidget *parent) :
 	connect(tb, SIGNAL(tabLeftClicked()), this, SIGNAL(activationRequested()));
     //connect(tb, SIGNAL(middleMouseButtonPressed(int)), this, SLOT(tabCloseRequest(int)));
     connect(this, SIGNAL(tabCloseRequested(int)), this, SLOT(onTabCloseRequest(int)));
+	tb->setAcceptDrops(true);
+	connect(tb, SIGNAL(tabDragRequested(int)), this, SLOT(startTabDrag(int)));
+	connect(tb, SIGNAL(tabDropped(quintptr,int)), this, SLOT(onTabDropped(quintptr,int)));
 	setTabBar(tb);
 
     setDocumentMode(true);
@@ -195,6 +205,27 @@ void TxsTabWidget::gotoLastDocument() {
 	setCurrentIndex(count()-1);
 }
 
+/*!
+ * \brief start a drag of the given tab, which can be dropped on the tab bar of another tab group
+ */
+void TxsTabWidget::startTabDrag(int index)
+{
+	LatexEditorView *edView = editorAt(index);
+	if (!edView) return;
+	QMimeData *mime = new QMimeData;
+	mime->setData(txsTabMimeType, QByteArray::number(reinterpret_cast<quintptr>(edView)));
+	QDrag *drag = new QDrag(tabBar());
+	drag->setMimeData(mime);
+	drag->exec(Qt::MoveAction);
+}
+
+void TxsTabWidget::onTabDropped(quintptr editorPtr, int index)
+{
+	LatexEditorView *edView = reinterpret_cast<LatexEditorView *>(editorPtr);
+	if (!edView || containsEditor(edView)) return;
+	emit editorDropped(edView, index);
+}
+
 void TxsTabWidget::currentTabAboutToChange(int from, int to)
 {
 	LatexEditorView *edFrom = qobject_cast<LatexEditorView *>(widget(from));
@@ -324,6 +355,7 @@ void ChangeAwareTabBar::mousePressEvent(QMouseEvent *event)
 {
 	int current = currentIndex();
 	int toIndex = tabAt(event->pos());
+	pressedTab = (event->button() == Qt::LeftButton) ? toIndex : -1;
 	if (event->button() == Qt::LeftButton) {
 		if (toIndex >= 0) {
 			emit currentTabAboutToChange(current, toIndex);
@@ -340,4 +372,37 @@ void ChangeAwareTabBar::mousePressEvent(QMouseEvent *event)
 	if (event->button() == Qt::LeftButton) {
 		emit tabLeftClicked();
 	}
+}
+
+void ChangeAwareTabBar::mouseMoveEvent(QMouseEvent *event)
+{
+	if (pressedTab >= 0 && (event->buttons() & Qt::LeftButton) && !rect().adjusted(-10, -10, 10, 10).contains(event->pos())) {
+		int tab = pressedTab;
+		pressedTab = -1;
+		// finish the internal tab move before starting the drag
+		QMouseEvent release(QEvent::MouseButtonRelease, event->pos(), Qt::LeftButton, Qt::NoButton, event->modifiers());
+		QTabBar::mouseReleaseEvent(&release);
+		emit tabDragRequested(tab);
+		return;
+	}
+	QTabBar::mouseMoveEvent(event);
+}
+
+void ChangeAwareTabBar::dragEnterEvent(QDragEnterEvent *event)
+{
+	if (event->mimeData()->hasFormat(txsTabMimeType)) event->acceptProposedAction();
+}
+
+void ChangeAwareTabBar::dragMoveEvent(QDragMoveEvent *event)
+{
+	if (event->mimeData()->hasFormat(txsTabMimeType)) event->acceptProposedAction();
+}
+
+void ChangeAwareTabBar::dropEvent(QDropEvent *event)
+{
+	if (!event->mimeData()->hasFormat(txsTabMimeType)) return;
+	quintptr ptr = event->mimeData()->data(txsTabMimeType).toULongLong();
+	int index = tabAt(event->pos());
+	event->acceptProposedAction();
+	emit tabDropped(ptr, index);
 }
