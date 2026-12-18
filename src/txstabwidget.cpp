@@ -216,6 +216,15 @@ void TxsTabWidget::startTabDrag(int index)
 	mime->setData(txsTabMimeType, QByteArray::number(reinterpret_cast<quintptr>(edView)));
 	QDrag *drag = new QDrag(tabBar());
 	drag->setMimeData(mime);
+	// show the tab following the cursor while dragging
+	QRect r = tabBar()->tabRect(index);
+	QPixmap pm = tabBar()->grab(r);
+	QPainter painter(&pm);
+	painter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+	painter.fillRect(pm.rect(), QColor(0, 0, 0, 180));
+	painter.end();
+	drag->setPixmap(pm);
+	drag->setHotSpot(tabBar()->mapFromGlobal(QCursor::pos()) - r.topLeft());
 	drag->exec(Qt::MoveAction);
 }
 
