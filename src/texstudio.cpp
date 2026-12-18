@@ -5541,9 +5541,17 @@ void Texstudio::insertTag(const QString &Entity, int dx, int dy)
 	int curline, curindex;
 	currentEditor()->getCursorPosition(curline, curindex);
 	currentEditor()->write(Entity);
-	if (dy == 0) currentEditor()->setCursorPosition(curline, curindex + dx);
-	else if (dx == 0) currentEditor()->setCursorPosition(curline + dy, 0);
-	else currentEditor()->setCursorPosition(curline + dy, curindex + dx);
+    if (dy == 0){
+        if(dx!=Entity.length()){ // skip position change on normal inserts
+            currentEditor()->setCursorPosition(curline, curindex + dx);
+        }
+    } else {
+        if (dx == 0) {
+            currentEditor()->setCursorPosition(curline + dy, 0);
+        } else {
+            currentEditor()->setCursorPosition(curline + dy, curindex + dx);
+        }
+    }
 	currentEditor()->setFocus();
 }
 
