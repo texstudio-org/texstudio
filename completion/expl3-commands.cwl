@@ -4764,6 +4764,14 @@
 \mark_use_last:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
 \mark_use_top:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
 
+## ltpara ##
+\g_para_indent_box#/%expl3
+\para_end:#/%expl3
+\para_omit_indent:#/%expl3
+\para_raw_end:#/%expl3
+\para_raw_indent:#/%expl3
+\para_raw_noindent:#/%expl3
+
 ## lttagging ##
 \tag_if_active:F {%<⟨false code⟩%>}#/%expl3
 \tag_if_active:T {%<⟨true code⟩%>}#/%expl3
