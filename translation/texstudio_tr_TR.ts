@@ -37,7 +37,7 @@
         <location filename="../src/aichatassistant.cpp" line="92"/>
         <location filename="../src/aichatassistant.cpp" line="391"/>
         <source>Add favourite query</source>
-        <translation type="unfinished"/>
+        <translation>Sık kullanılan sorgu ekle</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="98"/>
@@ -47,18 +47,18 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="117"/>
         <source>&amp;Show/Hide previous conversations</source>
-        <translation type="unfinished"/>
+        <translation>Önceki görüşmeleri &amp;görüntüle/gizle</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="122"/>
         <location filename="../src/aichatassistant.cpp" line="406"/>
         <source>Manage favourites</source>
-        <translation type="unfinished"/>
+        <translation>Sık kullanılanlar yönetimi</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="129"/>
         <source>Start a new conversation</source>
-        <translation type="unfinished"/>
+        <translation>Yen bir görüşme başlat</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="152"/>
@@ -73,42 +73,42 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="392"/>
         <source>Name for favourite query:</source>
-        <translation type="unfinished"/>
+        <translation>Sık kullanılan sorgu adı:</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="410"/>
         <source>Title</source>
-        <translation type="unfinished"/>
+        <translation>Başlık</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="417"/>
         <source>Query</source>
-        <translation type="unfinished"/>
+        <translation>Sorgu</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="429"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Yukarı taşı</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="430"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Aşağı taşı</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="431"/>
         <source>Remove</source>
-        <translation type="unfinished"/>
+        <translation>Kaldır</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="489"/>
         <source>Invalid favourite</source>
-        <translation type="unfinished"/>
+        <translation>Sık kullanılan geçersiz</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="490"/>
         <source>Favourite titles and queries must not be empty.</source>
-        <translation type="unfinished"/>
+        <translation>Sık kullanılan başlığı ve sorgusu boş olmamalıdır.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="557"/>
@@ -709,7 +709,7 @@ Mathtools paketi alignat, matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatr
     <message>
         <location filename="../src/buildmanager.cpp" line="369"/>
         <source>Default Compiler</source>
-        <translation>Varsayılan derleyici</translation>
+        <translation>Öntanımlı derleyici</translation>
     </message>
     <message>
         <location filename="../src/buildmanager.cpp" line="371"/>
@@ -720,7 +720,7 @@ Mathtools paketi alignat, matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatr
     <message>
         <location filename="../src/buildmanager.cpp" line="372"/>
         <source>Default Viewer</source>
-        <translation>Varsayılan görüntüleyici</translation>
+        <translation>Öntanımlı görüntüleyici</translation>
     </message>
     <message>
         <location filename="../src/buildmanager.cpp" line="374"/>
@@ -753,12 +753,12 @@ Mathtools paketi alignat, matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatr
     <message>
         <location filename="../src/buildmanager.cpp" line="378"/>
         <source>Default Bibliography Tool</source>
-        <translation>Varsayılan kaynakça aracı</translation>
+        <translation>Öntanımlı kaynakça aracı</translation>
     </message>
     <message>
         <location filename="../src/buildmanager.cpp" line="381"/>
         <source>Default Index Tool</source>
-        <translation>Varsayılan dizin aracı</translation>
+        <translation>Öntanımlı dizin aracı</translation>
     </message>
     <message>
         <location filename="../src/buildmanager.cpp" line="383"/>
@@ -768,7 +768,7 @@ Mathtools paketi alignat, matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatr
     <message>
         <location filename="../src/buildmanager.cpp" line="384"/>
         <source>Default Glossary Tool</source>
-        <translation>Varsayılan sözlük aracı</translation>
+        <translation>Öntanımlı sözlük aracı</translation>
     </message>
     <message>
         <location filename="../src/buildmanager.cpp" line="394"/>
@@ -944,7 +944,7 @@ Lütfen yapılandırmanızı değiştirin ve komut listelerini &apos;Ayarlar -&g
     <message>
         <location filename="../src/cleandialog.ui" line="42"/>
         <source>Restore default</source>
-        <translation>Varsayılanları geri yükle</translation>
+        <translation>Öntanımlı değerleri geri yükle</translation>
     </message>
     <message>
         <location filename="../src/cleandialog.ui" line="58"/>
@@ -1549,7 +1549,7 @@ Ardından aşağıdaki yöntemlerden birini kullanarak yeni bir kısayol atayabi
     <message>
         <location filename="../src/configdialog.ui" line="1701"/>
         <source>Default Font Encoding:</source>
-        <translation>Varsayılan metin kodlaması:</translation>
+        <translation>Öntanımlı yazı kodlaması:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="1708"/>
@@ -1976,7 +1976,7 @@ Bu durum, yapay zeka hizmeti sağlayıcısına istenmeyen verilerin aktarılmas�
     <message>
         <location filename="../src/configdialog.ui" line="2450"/>
         <source>Default Log Encoding</source>
-        <translation>Varsayılan günlük kodlaması</translation>
+        <translation>Öntanımlı günlük kodlaması</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="2471"/>
@@ -2416,7 +2416,7 @@ Bu durum, yapay zeka hizmeti sağlayıcısına istenmeyen verilerin aktarılmas�
     <message>
         <location filename="../src/configdialog.ui" line="3333"/>
         <source>Default Language:</source>
-        <translation>Varsayılan dil:</translation>
+        <translation>Öntanımlı dil:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="3360"/>
@@ -2566,7 +2566,7 @@ Bu durum, yapay zeka hizmeti sağlayıcısına istenmeyen verilerin aktarılmas�
     <message>
         <location filename="../src/configdialog.ui" line="3698"/>
         <source>Default</source>
-        <translation>Varsayılan</translation>
+        <translation>Öntanımlı</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="3721"/>
@@ -2647,7 +2647,7 @@ Bu durum, yapay zeka hizmeti sağlayıcısına istenmeyen verilerin aktarılmas�
         <location filename="../src/configdialog.ui" line="3921"/>
         <location filename="../src/configdialog.ui" line="3963"/>
         <source>Restore Default</source>
-        <translation>Varsayılanları geri yükle</translation>
+        <translation>Öntanımlı değerleri geri yükle</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="3935"/>
@@ -2916,7 +2916,7 @@ Examples:
     <message>
         <location filename="../src/configdialog.ui" line="4049"/>
         <source>Preview with default compiler</source>
-        <translation>Varsayılan derleyici ile ön izle</translation>
+        <translation>Öntanımlı derleyici ile ön izle</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4303"/>
@@ -3003,7 +3003,7 @@ Examples:
     <message>
         <location filename="../src/configdialog.ui" line="4701"/>
         <source>Default background color. Specify as hexadecimal RGB value. Note: This will only affect PDFs loaded after the change of the option. The paper color of already open PDFs is not modified.</source>
-        <translation>Varsayılan arka plan rengi. Onaltılık RGB değeri olarak belirtin. Not: Bu ayar yalnızca değiştirilmesinden sonra yüklenen PDF dosyalarını etkiler. Zaten açık olan PDF dosyalarının kağıt rengi değiştirilmez.</translation>
+        <translation>Öntanımlı arka plan rengi. Onaltılık RGB değeri olarak belirtin. Not: Bu ayar yalnızca değiştirilmesinden sonra yüklenen PDF dosyalarını etkiler. Zaten açık olan PDF dosyalarının kağıt rengi değiştirilmez.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4358"/>
@@ -3063,7 +3063,7 @@ Examples:
 If there are rendering issues, you may try the alternative 'Arthur' backend.
 Note: Changing this setting will only affect documents that are opened afterwards.</source>
         <translation>PDF kitaplığı oluşturucu arka plan uygulaması olarak poppler kullanıyor.
-Varsayılan değer olan &apos;Splash&apos; çoğu durum için uygundur.
+Öntanımlı değer olan &apos;Splash&apos; çoğu durum için uygundur.
 Oluşturma sorunları çıkıyorsa alternatif &apos;Arthur&apos; arka plan uygulamasını deneyebilirsiniz.
 Not: Bu ayar, yalnızca değiştirildikten sonra açılan belgeleri etkiler.</translation>
     </message>
@@ -3100,7 +3100,7 @@ Not: Bu ayar, yalnızca değiştirildikten sonra açılan belgeleri etkiler.</tr
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Tuval rengi:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3120,7 +3120,7 @@ Not: Bu ayar, yalnızca değiştirildikten sonra açılan belgeleri etkiler.</tr
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Sayfalar arasındaki arka plan rengi. Onaltılık bir RGB değeri olarak belirtin (#A0A0A0 gibi). Değeri temizlemek öntanımlı davranışı geri yükler.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>
@@ -3338,7 +3338,7 @@ ayarlamak istiyor musunuz?</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="535"/>
         <source>Default Shortcut</source>
-        <translation>Varsayılan kısayol</translation>
+        <translation>Öntanımlı kısayol</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="535"/>
@@ -3405,13 +3405,14 @@ ayarlamak istiyor musunuz?</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Error retrieving models</source>
-        <translation type="unfinished"/>
+        <translation>Modeller alınırken sorun çıktı</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="834"/>
         <source>Failed to retrieve models from the AI provider:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Yapay zeka hizmeti sağlayıcısından modeller alınırken sorun çıktı:
+%1</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="906"/>
@@ -4689,7 +4690,7 @@ görüntülemek için gelişmiş seçenekleri kapatın.</translation>
         <location filename="../src/configmanager.cpp" line="1957"/>
         <location filename="../src/configmanager.cpp" line="1967"/>
         <source>default</source>
-        <translation>varsayılan</translation>
+        <translation>öntanımlı</translation>
     </message>
     <message>
         <location filename="../src/configmanager.cpp" line="1538"/>
@@ -4787,7 +4788,7 @@ Bunları kaldırmak ister misiniz?</translation>
     <message>
         <location filename="../src/configmanager.cpp" line="2847"/>
         <source>&lt;default&gt;</source>
-        <translation>&lt;varsayılan&gt;</translation>
+        <translation>&lt;&lt;default&gt;&gt;</translation>
     </message>
     <message>
         <location filename="../src/configmanager.cpp" line="3136"/>
@@ -4802,7 +4803,7 @@ Bunları kaldırmak ister misiniz?</translation>
     <message>
         <location filename="../src/configmanager.cpp" line="3150"/>
         <source>Restore Default</source>
-        <translation>Varsayılanları geri yükle</translation>
+        <translation>Öntanımlı değerleri geri yükle</translation>
     </message>
     <message>
         <location filename="../src/configmanager.cpp" line="3197"/>
@@ -4875,7 +4876,7 @@ Bunları kaldırmak ister misiniz?</translation>
     <message>
         <location filename="../src/qcodeedit/lib/widgets/editconfig.ui" line="209"/>
         <source>Default encoding</source>
-        <translation>Varsayılan kodlama</translation>
+        <translation>Öntanımlı kodlama</translation>
     </message>
     <message>
         <location filename="../src/qcodeedit/lib/widgets/editconfig.ui" line="219"/>
@@ -5725,12 +5726,12 @@ Yardımcı komutu desteklemiyor</translation>
     <message>
         <location filename="../src/insertgraphics.ui" line="440"/>
         <source>Save current settings as default.</source>
-        <translation>Geçerli ayarları varsayılan olarak kaydet.</translation>
+        <translation>Geçerli ayarları öntanımlı olarak kaydet.</translation>
     </message>
     <message>
         <location filename="../src/insertgraphics.ui" line="443"/>
         <source>as Default</source>
-        <translation>Varsayılan olarak</translation>
+        <translation>Öntanımlı olarak</translation>
     </message>
     <message>
         <location filename="../src/insertgraphics.ui" line="467"/>
@@ -6171,7 +6172,7 @@ Yardımcı komutu desteklemiyor</translation>
     <message>
         <location filename="../src/latexlogwidget.cpp" line="176"/>
         <source>Log not loaded because of size constraint (%1 MB). User chose not to load it and set it as default option ! [Clear stored answer](%2)</source>
-        <translation>Günlük, boyut kısıtlaması (%1 MB) nedeniyle yüklenemedi. Kullanıcı yüklememeyi ve varsayılan seçenek olarak ayarlamayı seçti! [Kaydedilmiş yanıtı temizle](%2)</translation>
+        <translation>Günlük, boyut kısıtlaması (%1 MB) nedeniyle yüklenemedi. Kullanıcı yüklememeyi ve öntanımlı seçenek olarak ayarlamayı seçti! [Kaydedilmiş yanıtı temizle](%2)</translation>
     </message>
     <message>
         <location filename="../src/latexlogwidget.cpp" line="181"/>
@@ -7562,7 +7563,7 @@ Baştan yeniden başlanmasını ister misiniz?</translation>
         <location filename="../src/qcodeedit/lib/qeditor.cpp" line="708"/>
         <location filename="../src/qcodeedit/lib/qeditor.cpp" line="1506"/>
         <source>Default</source>
-        <translation>Varsayılan</translation>
+        <translation>Öntanımlı</translation>
     </message>
     <message>
         <location filename="../src/qcodeedit/lib/qeditor.cpp" line="528"/>
@@ -8777,7 +8778,7 @@ Notlar:
         <source>Font size relative to editor font size.
 
 Note: If the size is larger than the line spacing, characters may be clipped.</source>
-        <translation>Düzenleyicinin metin boyutuna göre metin boyutu.
+        <translation>Düzenleyicinin yazı boyutuna göre yazı boyutu.
 
 Not: Boyut satır boşluğundan büyük olursa karakterler kırpılabilir.</translation>
     </message>
@@ -8796,7 +8797,7 @@ Not: Boyut satır boşluğundan büyük olursa karakterler kırpılabilir.</tran
         <location filename="../src/qcodeedit/lib/widgets/qformatconfig.cpp" line="325"/>
         <location filename="../src/qcodeedit/lib/widgets/qformatconfig.cpp" line="560"/>
         <source>&lt;default&gt;</source>
-        <translation>&lt;varsayılan&gt;</translation>
+        <translation>&lt;default&gt;</translation>
     </message>
     <message>
         <location filename="../src/qcodeedit/lib/widgets/qformatconfig.cpp" line="598"/>
@@ -9547,7 +9548,7 @@ Yazı değiştirmede bir alt eşleşme eklemek için \1 ile \9 arasındaki ifade
     <message>
         <location filename="../src/configdialog.cpp" line="49"/>
         <source>&lt;default&gt;</source>
-        <translation>&lt;varsayılan&gt;</translation>
+        <translation>&lt;default&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="50"/>
@@ -10936,7 +10937,7 @@ ve kalıbı ayıklayın.</translation>
     <message>
         <location filename="../src/texstudio.cpp" line="711"/>
         <source>Right Side Panel</source>
-        <translation type="unfinished"/>
+        <translation>Sağ kenar panosu</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="782"/>
@@ -12092,7 +12093,7 @@ ve kalıbı ayıklayın.</translation>
     <message>
         <location filename="../src/texstudio.cpp" line="1535"/>
         <source>Restore &amp;Default Settings...</source>
-        <translation>&amp;Varsayılan ayarları geri yükle...</translation>
+        <translation>Ö&amp;ntanımlı ayarları geri yükle...</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="1538"/>
@@ -12169,7 +12170,7 @@ ve kalıbı ayıklayın.</translation>
     <message>
         <location filename="../src/texstudio.cpp" line="1740"/>
         <source>Default</source>
-        <translation>Varsayılan</translation>
+        <translation>Öntanımlı</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="1774"/>
@@ -12531,7 +12532,7 @@ dosyayı kaydetmeniz ya da kapatmanız gerekiyor.</translation>
         <source>This will reset all settings to their defaults. At the end, TeXstudio will be closed. Please start TeXstudio manually anew afterwards.
 
 Do you want to continue?</source>
-        <translation>Bu işlem, tüm ayarları varsayılan değerlerine sıfırlar. Tamamlandığında TeXstudio kapatılır. Ardından TeXstudio uygulamasını el ile yeniden başlatabilirsiniz.
+        <translation>Bu işlem, tüm ayarları öntanımlı değerlerine sıfırlar. Tamamlandığında TeXstudio kapatılır. Ardından TeXstudio uygulamasını el ile yeniden başlatabilirsiniz.
 
 İlerlemek istiyor musunuz?</translation>
     </message>
@@ -12656,7 +12657,7 @@ Yeni, değiştirilecek komutun kullanılmasına izin veriyor musunuz?
 
 (a) Evet, yeni komut yalnızca bu belgede kullanılabilsin (yalnızca bu belgeye güveniyorsanız)
 (b) Evet, yeni komut tüm belgelerde kullanılabilsin (yalnızca yeni komutun belgeleri isteğe göre işlemesine güveniyorsanız)
-(c) Hayır, &quot;%3&quot; komutu kullanılmasın ve varsayılan &quot;%2&quot; komutu kullanılmaya devam edilsin</translation>
+(c) Hayır, &quot;%3&quot; komutu kullanılmasın ve öntanımlı &quot;%2&quot; komutu kullanılmaya devam edilsin</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="6828"/>
@@ -12672,7 +12673,7 @@ Yeni, değiştirilecek komutun kullanılmasına izin veriyor musunuz?
     <message>
         <location filename="../src/texstudio.cpp" line="6890"/>
         <source>%!TeX program not recognized! (%1). Using default.</source>
-        <translation>%!TeX programı belirlenemedi! (%1). Varsayılan kullanılıyor.</translation>
+        <translation>%!TeX programı belirlenemedi! (%1). Öntanımlı kullanılıyor.</translation>
     </message>
     <message>
         <location filename="../src/texstudio.cpp" line="6952"/>
