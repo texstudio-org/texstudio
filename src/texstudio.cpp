@@ -800,6 +800,7 @@ void Texstudio::setupDockWidgets()
             connect(aiChatWdg,&AIChatAssistant::executeMacro,this,[this](QString script){this->runScript(script);});
         }
         aiChatDockWidget = addDock("aiChat","dialog-messages_R90",tr("AI Chat"), aiChatWdg,false); // place right dock area
+        aiChatDockWidget->hide();
     }
 
     addTagList("brackets", getRealIconFile("leftright_R90"), tr("Left/Right Brackets"), "brackets_tags.xml");
