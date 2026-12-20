@@ -3653,7 +3653,9 @@ void PDFDocument::init(bool embedded)
 	if (embedded)
 		dw->hide();
 	addDockWidget(Qt::LeftDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/toggleoutline");
 	connect(this, SIGNAL(documentLoaded()), dw, SLOT(documentLoaded()));
 	connect(this, SIGNAL(documentClosed()), dw, SLOT(documentClosed()));
     connect(pdfWidget, SIGNAL(changedPage(int,bool)), dw, SLOT(pageChanged(int)));
@@ -3661,7 +3663,9 @@ void PDFDocument::init(bool embedded)
 	dw = dwInfo = new PDFInfoDock(this);
 	dw->hide();
 	addDockWidget(Qt::LeftDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/toggleinfo");
 	connect(this, SIGNAL(documentLoaded()), dw, SLOT(documentLoaded()));
 	connect(this, SIGNAL(documentClosed()), dw, SLOT(documentClosed()));
     connect(pdfWidget, SIGNAL(changedPage(int,bool)), dw, SLOT(pageChanged(int)));
@@ -3672,12 +3676,16 @@ void PDFDocument::init(bool embedded)
     connect(dwSearch, SIGNAL(search(bool,bool)),  SLOT(search(bool,bool)));
     connect(dwSearch, SIGNAL(visibilityChanged(bool)),  SLOT(clearHightlight(bool)));
 	addDockWidget(Qt::BottomDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/togglesearch");
 
 	dw = dwFonts = new PDFFontsDock(this);
 	dw->hide();
 	addDockWidget(Qt::BottomDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/togglefonts");
 	connect(this, SIGNAL(documentLoaded()), dw, SLOT(documentLoaded()));
 	connect(this, SIGNAL(documentClosed()), dw, SLOT(documentClosed()));
 	connect(pdfWidget, SIGNAL(changedPage(int, bool)), dw, SLOT(pageChanged(int)));
@@ -3685,7 +3693,9 @@ void PDFDocument::init(bool embedded)
 	dw = dwOverview = new PDFOverviewDock(this);
 	dw->hide();
 	addDockWidget(Qt::LeftDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/toggleoverview");
 	connect(this, SIGNAL(documentLoaded()), dw, SLOT(documentLoaded()));
 	connect(this, SIGNAL(documentClosed()), dw, SLOT(documentClosed()));
 	connect(pdfWidget, SIGNAL(changedPage(int, bool)), dw, SLOT(pageChanged(int)));
@@ -3693,7 +3703,9 @@ void PDFDocument::init(bool embedded)
 	dw = dwClock = new PDFClockDock(this);
 	dw->hide();
 	addDockWidget(Qt::BottomDockWidgetArea, dw);
-	menuShow->addAction(dw->toggleViewAction());
+    act=dw->toggleViewAction();
+    menuShow->addAction(act);
+    retrieveShortcutForAction(act,"pdf/window/show/toggleclock");
     connect(pdfWidget, SIGNAL(changedPage(int,bool)), dw, SLOT(pageChanged(int)));
     connect(pdfWidget, SIGNAL(changedPage(int,bool)), dw, SLOT(update()));
 
@@ -4485,6 +4497,28 @@ void PDFDocument::loadSyncData()
 	else {
 		statusBar()->showMessage(tr("SyncTeX: \"%1\"").arg(QDir::toNativeSeparators(scanner.synctexFilename())), 3000);
 	}
+}
+/*!
+ * \brief for window/show/toggle actions retrieve the shortcut from configmanager and set it to the action
+ * Set the action to the correct name and then checks if a shortcut has been defined.
+ * \param act
+ * \param id
+ */
+void PDFDocument::retrieveShortcutForAction(QAction *act, QString id)
+{
+    ConfigManager *configManager=dynamic_cast<ConfigManager *>(ConfigManager::getInstance());
+    if(configManager){
+        act->setObjectName(id);
+        act->setParent(menuroot);
+        for(int i=0;i<configManager->managedMenuNewShortcuts.size();++i){
+            QPair<QString,QString>elem=configManager->managedMenuNewShortcuts[i];
+            QString shortcut_id=elem.first;
+            if(shortcut_id.startsWith(id)){
+                QString ks=elem.second;
+                act->setShortcut(QKeySequence(ks));
+            }
+        }
+    }
 }
 
 void PDFDocument::syncClick(int pageIndex, const QPointF &pos, bool activate)

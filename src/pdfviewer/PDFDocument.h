@@ -580,6 +580,8 @@ private:
 	void setCurrentFile(const QString &fileName);
 	void loadSyncData();
 
+    void retrieveShortcutForAction(QAction *act,QString id);
+
 	qreal zoomSliderPosToScale(int pos);
 	int scaleToZoomSliderPos(qreal scale);
 
