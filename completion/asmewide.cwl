@@ -1,17 +1,17 @@
 # asmewide package
-# Matthew Bertucci 2022/06/28 for v1.1
+# Matthew Bertucci 2026/12/08 for v2.0
 
-#include:etoolbox
 #include:cuted
 #include:flushend
 
 #keyvals:\usepackage/asmewide#c
 raggedend
+manual
+topcap=##L
+toptol=##L
 #endkeyvals
 
 \begin{widetext}
 \begin{widetext}[stripsep]
 \begin{widetext}[stripsep][placement]
 \end{widetext}
-
-\savparskip#*

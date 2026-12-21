@@ -879,6 +879,7 @@
 <file>completion/class-ltxguide.cwl</file>
 <file>completion/class-ltxguidex.cwl</file>
 <file>completion/class-ltx-talk.cwl</file>
+<file>completion/class-luatufte.cwl</file>
 <file>completion/class-maabook.cwl</file>
 <file>completion/class-matapli.cwl</file>
 <file>completion/class-mcmthesis.cwl</file>
@@ -2430,6 +2431,7 @@
 <file>completion/luatikz.cwl</file>
 <file>completion/luatodonotes.cwl</file>
 <file>completion/luatruthtable.cwl</file>
+<file>completion/luatufte-biblio.cwl</file>
 <file>completion/lua-typo.cwl</file>
 <file>completion/lua-ul.cwl</file>
 <file>completion/lua-unicode-math.cwl</file>
@@ -3082,6 +3084,7 @@
 <file>completion/pmhanguljamo.cwl</file>
 <file>completion/pmhanguljamo-frkim.cwl</file>
 <file>completion/pm-isomath.cwl</file>
+<file>completion/podium.cwl</file>
 <file>completion/poemscol.cwl</file>
 <file>completion/poetry.cwl</file>
 <file>completion/poetrytex.cwl</file>
@@ -4476,6 +4479,7 @@
 <file>completion/xepersian.cwl</file>
 <file>completion/xepersian-hm.cwl</file>
 <file>completion/xepersian-multiplechoice.cwl</file>
+<file>completion/xeroemoji.cwl</file>
 <file>completion/xesearch.cwl</file>
 <file>completion/xespotcolor.cwl</file>
 <file>completion/xetex.cwl</file>

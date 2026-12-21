@@ -1,11 +1,10 @@
 # jacow class
 # Matthew Bertucci 4/19/2022 for v2.7
 
-#include:fix-cm
+#include:authblk
 #include:flushend
 #include:etoolbox
 #include:iftex
-#include:textcase
 #include:siunitx
 #include:graphicx
 #include:booktabs
@@ -58,9 +57,6 @@ openbib
 
 #ifOption:biblatex
 #include:biblatex
-# loads style=ieee option of biblatex
-\mkpagegrouped{text}#*
-\mkonepagegrouped{text}#*
 #endif
 
 \begin{Enumerate}
@@ -75,6 +71,7 @@ openbib
 \titleblockendskip#*
 \copyrightspace
 \copyrightspace[length]
+\doi{DOI}
 
 \fileversion#S
 \filedate#S

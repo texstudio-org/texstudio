@@ -12,7 +12,7 @@
 #include:verbatim
 #include:shortvrb
 
-#keyvals:\documentclass/memoir
+#keyvals:\documentclass/memoir#c
 10pt
 11pt
 12pt

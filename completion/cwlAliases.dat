@@ -1626,3 +1626,7 @@ bxjsslide:
 class-bxjsslide
 latex-document
 tex
+luatufte:
+class-luatufte
+latex-document
+tex

@@ -1,5 +1,5 @@
 # florilegium package
-# Matthew Bertucci 2026/11/19 for v2.1.0
+# Matthew Bertucci 2026/12/09 for v2.2.0
 
 #include:luatex
 #include:tikz
@@ -15,7 +15,7 @@ nomargin
 noshells
 novisitors
 sections
-theme=#geometric,math,shells
+theme=#geometric,math,shells,chemistry,glass
 #endkeyvals
 
 \florilegiumage{factor}

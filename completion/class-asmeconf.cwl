@@ -1,5 +1,5 @@
 # asmeconf class
-# Matthew Bertucci 2026/11/02 for v1.47
+# Matthew Bertucci 2026/12/08 for v1.48
 
 #include:etoolbox
 #include:geometry
@@ -30,18 +30,20 @@
 balance
 colorlinks
 contractor
-nocaption
-nofontspec
 govt
 govtsome
 grid
 hyphenate
 lineno
+loadscripts
 mono
+nocaption
+nofontspec
 nofoot
 nohead
-var0
 unboldcaption
+var0
+widetext
 # options passed to babel (a few language options explicitly listed)
 activeacute
 activegrave
@@ -57,7 +59,6 @@ headfoot=%<language%>
 hyphenmap=#off,first,select,other,other*
 indonesian
 italian
-japanese
 KeepShorthandsActive
 layout=#sectioning,counters,contents,footnotes,captions,columns,graphics,extras
 macedonian
@@ -135,6 +136,10 @@ amsthm
 scaled=%<factor%>
 vecsep=##L
 #endkeyvals
+
+#ifOption:widetext
+#include:asmewide
+#endif
 
 #ifOption:lineno
 #include:lineno
@@ -896,23 +901,6 @@ SuppressWarning#true,false
 \CaporaliFrom{encoding}{family}{open guill slot}{close guill slot}#*
 #endif
 
-#ifOption:japanese
-\captionsjapanese#*
-\datejapanese#*
-\extrasjapanese#*
-\noextrasjapanese#*
-\prefacename#*
-\bibname#*
-\prechaptername#*
-\postchaptername#*
-\presectionname#*
-\postsectionname#*
-\prepartname#*
-\postpartname#*
-\proofname#*
-\glossaryname#*
-#endif
-
 #ifOption:layout=footnotes
 \localfootnote{text}
 \mainfootnote{text}
@@ -1587,6 +1575,7 @@ SuppressWarning#true,false
 \begin{nomenclature}[dimen%l]
 \begin{nomenclature}[dimen%l][title%text]
 \CAwords#*
+\CAwordsplural#*
 \ConfAcronym{acronym}
 \ConfCity{city}
 \ConfDate{date}
@@ -1598,7 +1587,6 @@ SuppressWarning#true,false
 \EntryHeading{heading%text}
 \hrefurl{URL}{text%plain}#U
 \ifFontspecLoaded#*
-\ifJapaneseLoaded#*
 \ifpdftex#*
 \ifScriptsLoaded#*
 \JAwords#*
@@ -1608,8 +1596,6 @@ SuppressWarning#true,false
 \nomenwidth#*
 \nomname#*
 \PaperNo{number}#*
-\savemakefnmark#S
-\savethefootnote#S
 \savitemsep#*
 \scaption[short text%text]{text}#*
 \scaption{text}#*
@@ -1727,6 +1713,11 @@ SuppressWarning#true,false
 \sfvartheta#m
 \sfxi#m
 \sfzeta#m
+\sfnabla#m
+\sfitnabla#m
+\sfitvarkappa#m
+\sfhslash#m
+\sfhbar#m
 \shortcaption#*
 \versiondate#S
 \versionfootnote{text}

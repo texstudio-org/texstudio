@@ -4670,34 +4670,33 @@
 \hook_use_once:n {%<⟨hook⟩%>}#/%expl3
 \hook_use_once:nnw {%<⟨hook⟩%>} {%<⟨number⟩%>} %<{⟨arg1⟩} {⟨arg2⟩} ...%>#/%expl3
 
-## ltsockets ##
-\socket_assign_plug:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
-\socket_debug_off:#/%expl3
-\socket_debug_on:#/%expl3
-\socket_get_plug:nN {%<⟨socket⟩%>} %<⟨tl var⟩%>#/%expl3
-\socket_if_exist:nF {%<⟨socket⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_exist:nT {%<⟨socket⟩%>} {%<⟨true code⟩%>}#/%expl3
-\socket_if_exist:nTF {%<⟨socket⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_exist_p:n {%<⟨socket⟩%>}#/%expl3
-\socket_if_plug_assigned:nnF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_plug_assigned:nnT {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>}#/%expl3
-\socket_if_plug_assigned:nnTF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_plug_assigned_p:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
-\socket_if_plug_exist:nnF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_plug_exist:nnT {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>}#/%expl3
-\socket_if_plug_exist:nnTF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
-\socket_if_plug_exist_p:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
-\socket_log:n {%<⟨socket⟩%>}#/%expl3
-\socket_new_plug:nnn {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨code⟩%>}#/%expl3
-\socket_set_plug:nnn {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨code⟩%>}#/%expl3
-\socket_show:n {%<⟨socket⟩%>}#/%expl3
-\socket_use:n {%<⟨socket⟩%>}#/%expl3
-\socket_use:nn {%<⟨socket⟩%>} {%<⟨arg1⟩%>}#/%expl3
-\socket_use:nnn {%<⟨socket⟩%>} {%<⟨arg1⟩%>} {%<⟨arg2⟩%>}#/%expl3
-\socket_use:nnnn {%<⟨socket⟩%>} {%<⟨arg1⟩%>} {%<⟨arg2⟩%>} {%<⟨arg3⟩%>}#/%expl3
-\socket_use:nw {%<⟨socket⟩%>} %<{⟨arg1⟩} {⟨arg2⟩} ...%>#/%expl3
-\socket_use_expandable:n {%<⟨socket⟩%>}#/%expl3
-\socket_use_expandable:nw {%<⟨socket⟩%>} %<{⟨arg1⟩} {⟨arg2⟩} ...%>#/%expl3
+## ltmarks ##
+\mark_clear_structure:n {%<⟨region⟩%>}#/%expl3
+\mark_copy_structure:nn {%<⟨alias⟩%>} {%<⟨source⟩%>}#/%expl3
+\mark_debug_off:#/%expl3
+\mark_debug_on:#/%expl3
+\mark_get_marks_for_reinsertion:nNN {%<⟨source⟩%>} %<⟨tl var1⟩%> %<⟨tl var2⟩%>#/%expl3
+\mark_if_eq:nnnnF {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨false code⟩%>}#/%expl3
+\mark_if_eq:nnnnnnF {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨false code⟩%>}#/%expl3
+\mark_if_eq:nnnnnnT {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>}#/%expl3
+\mark_if_eq:nnnnnnTF {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
+\mark_if_eq:nnnnT {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>}#/%expl3
+\mark_if_eq:nnnnTF {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
+\mark_insert:nn {%<⟨class⟩%>} {%<⟨text⟩%>}#/%expl3
+\mark_new_class:n {%<⟨class⟩%>}#/%expl3
+\mark_set_structure_to_err:n {%<⟨region⟩%>}#/%expl3
+\mark_update_structure_from_material:nn {%<⟨region⟩%>} {%<⟨material with marks⟩%>}#/%expl3
+\mark_use_first:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
+\mark_use_last:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
+\mark_use_top:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
+
+## ltpara ##
+\g_para_indent_box#/%expl3
+\para_end:#/%expl3
+\para_omit_indent:#/%expl3
+\para_raw_end:#/%expl3
+\para_raw_indent:#/%expl3
+\para_raw_noindent:#/%expl3
 
 ## ltproperties ##
 \property_gset:nnnn {%<⟨property⟩%>} {%<⟨setpoint⟩%>} {%<⟨default⟩%>} {%<⟨code⟩%>}#/%expl3
@@ -4744,25 +4743,46 @@
 \property_ref_undefined_warn:n {%<⟨label⟩%>}#/%expl3
 \property_ref_undefined_warn:nn {%<⟨label⟩%>} {%<⟨property⟩%>}#/%expl3
 
-## ltmarks ##
-\mark_clear_structure:n {%<⟨region⟩%>}#/%expl3
-\mark_copy_structure:nn {%<⟨alias⟩%>} {%<⟨source⟩%>}#/%expl3
-\mark_debug_off:#/%expl3
-\mark_debug_on:#/%expl3
-\mark_get_marks_for_reinsertion:nNN {%<⟨source⟩%>} %<⟨tl var1⟩%> %<⟨tl var2⟩%>#/%expl3
-\mark_if_eq:nnnnF {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨false code⟩%>}#/%expl3
-\mark_if_eq:nnnnnnF {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨false code⟩%>}#/%expl3
-\mark_if_eq:nnnnnnT {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>}#/%expl3
-\mark_if_eq:nnnnnnTF {%<⟨region1⟩%>} {%<⟨class1⟩%>} {%<⟨pos1⟩%>} {%<⟨region2⟩%>} {%<⟨class2⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
-\mark_if_eq:nnnnT {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>}#/%expl3
-\mark_if_eq:nnnnTF {%<⟨region⟩%>} {%<⟨class⟩%>} {%<⟨pos1⟩%>} {%<⟨pos2⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
-\mark_insert:nn {%<⟨class⟩%>} {%<⟨text⟩%>}#/%expl3
-\mark_new_class:n {%<⟨class⟩%>}#/%expl3
-\mark_set_structure_to_err:n {%<⟨region⟩%>}#/%expl3
-\mark_update_structure_from_material:nn {%<⟨region⟩%>} {%<⟨material with marks⟩%>}#/%expl3
-\mark_use_first:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
-\mark_use_last:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
-\mark_use_top:nn {%<⟨region⟩%>} {%<⟨class⟩%>}#/%expl3
+## ltshipout ##
+\g_shipout_readonly_int#/%expl3
+\g_shipout_totalpages_int#/%expl3
+\l_shipout_box#/%expl3
+\l_shipout_box_dp_dim#/%expl3
+\l_shipout_box_ht_dim#/%expl3
+\l_shipout_box_ht_plus_dp_dim#/%expl3
+\l_shipout_box_wd_dim#/%expl3
+\shipout_debug_off:#/%expl3
+\shipout_debug_on:#/%expl3
+\shipout_discard:#/%expl3
+
+## ltsockets ##
+\socket_assign_plug:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
+\socket_debug_off:#/%expl3
+\socket_debug_on:#/%expl3
+\socket_get_plug:nN {%<⟨socket⟩%>} %<⟨tl var⟩%>#/%expl3
+\socket_if_exist:nF {%<⟨socket⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_exist:nT {%<⟨socket⟩%>} {%<⟨true code⟩%>}#/%expl3
+\socket_if_exist:nTF {%<⟨socket⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_exist_p:n {%<⟨socket⟩%>}#/%expl3
+\socket_if_plug_assigned:nnF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_plug_assigned:nnT {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>}#/%expl3
+\socket_if_plug_assigned:nnTF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_plug_assigned_p:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
+\socket_if_plug_exist:nnF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_plug_exist:nnT {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>}#/%expl3
+\socket_if_plug_exist:nnTF {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨true code⟩%>} {%<⟨false code⟩%>}#/%expl3
+\socket_if_plug_exist_p:nn {%<⟨socket⟩%>} {%<⟨plug⟩%>}#/%expl3
+\socket_log:n {%<⟨socket⟩%>}#/%expl3
+\socket_new_plug:nnn {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨code⟩%>}#/%expl3
+\socket_set_plug:nnn {%<⟨socket⟩%>} {%<⟨plug⟩%>} {%<⟨code⟩%>}#/%expl3
+\socket_show:n {%<⟨socket⟩%>}#/%expl3
+\socket_use:n {%<⟨socket⟩%>}#/%expl3
+\socket_use:nn {%<⟨socket⟩%>} {%<⟨arg1⟩%>}#/%expl3
+\socket_use:nnn {%<⟨socket⟩%>} {%<⟨arg1⟩%>} {%<⟨arg2⟩%>}#/%expl3
+\socket_use:nnnn {%<⟨socket⟩%>} {%<⟨arg1⟩%>} {%<⟨arg2⟩%>} {%<⟨arg3⟩%>}#/%expl3
+\socket_use:nw {%<⟨socket⟩%>} %<{⟨arg1⟩} {⟨arg2⟩} ...%>#/%expl3
+\socket_use_expandable:n {%<⟨socket⟩%>}#/%expl3
+\socket_use_expandable:nw {%<⟨socket⟩%>} %<{⟨arg1⟩} {⟨arg2⟩} ...%>#/%expl3
 
 ## lttagging ##
 \tag_if_active:F {%<⟨false code⟩%>}#/%expl3

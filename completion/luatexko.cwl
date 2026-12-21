@@ -1,5 +1,5 @@
 # luatexko package
-# Matthew Bertucci 2026/01/31 for v5.5
+# Matthew Bertucci 2026/12/11 for v6.0
 
 #include:luatexbase
 #include:fontspec
@@ -169,19 +169,21 @@ hanja
 \luatexhangulnormalize=%<0 or 1%>
 \luatexuhcinputencoding=%<0 or 1%>
 \hellipsis
+\hangulspaceskip=%<0 or 1%>
 
 #keyvals:\setmainhangulfont,\setmainhanjafont,\setmainfallbackfont,\setsanshangulfont,\setsanshanjafont,\setsansfallbackfont,\setmonohangulfont,\setmonohanjafont,\setmonofallbackfont,\newhangulfontfamily,\newhanjafontfamily,\newfallbackfontfamily,\newhangulfontface,\newhanjafontface,\newfallbackfontface,\addhangulfontfeature,\addhangulfontfeatures,\addhanjafontfeature,\addhanjafontfeatures,\addfallbackfontfeature,\addfallbackfontfeatures,\hangulfontspec,\adhochangulfont,\hanjafontspec,\adhochanjafont,\fallbackfontspec,\adhocfallbackfont,\setmathhangulfont,\addfontfeature,\addfontfeatures,\defaultfontfeatures,\fontspec,\newfontface,\newfontfamily,\providefontface,\providefontfamily,\renewfontface,\renewfontfamily,\setboldmathrm,\setfontface,\setfontfamily,\setmainfont,\setmathrm,\setmathsf,\setmathtt,\setmonofont,\setromanfont,\setsansfont
 # features specific to luatexko
-InterHangul=##L
-InterLatinCJK=##L
 CharRaise=##L
-RemoveClassicSpaces
 CompressPunctuations
 Expansion
-Protrusion=
 InterCharacter=##L
-InterCharStretch=##L
 InterCharPenalty=%<number%>
+InterCharStretch=##L
+InterHangul=##L
+InterLatinCJK=##L
+Protrusion=
+ReduceHangulSide
+RemoveClassicSpaces
 #endkeyvals
 
 #keyvals:\setmainhangulfont,\setmainhanjafont,\setmainfallbackfont,\setsanshangulfont,\setsanshanjafont,\setsansfallbackfont,\setmonohangulfont,\setmonohanjafont,\setmonofallbackfont,\newhangulfontfamily,\newhanjafontfamily,\newfallbackfontfamily,\newhangulfontface,\newhanjafontface,\newfallbackfontface,\addhangulfontfeature,\addhangulfontfeatures,\addhanjafontfeature,\addhanjafontfeatures,\addfallbackfontfeature,\addfallbackfontfeatures,\hangulfontspec,\adhochangulfont,\hanjafontspec,\adhochanjafont,\fallbackfontspec,\adhocfallbackfont,\setmathhangulfont
@@ -284,6 +286,7 @@ Renderer=#Node,Base,Harfbuzz,OpenType,AAT,Graphite
 \luatexkohangulnormalize#S
 \luatexkohangulpunctuations#S
 \luatexkohangulselectfont#S
+\luatexkohangulspaceskip#S
 \luatexkohanjabyhanjaattr#S
 \luatexkohanjabyhanjafont#S
 \luatexkohanjafont#S

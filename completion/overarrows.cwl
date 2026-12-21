@@ -1,5 +1,5 @@
 # overarrows package
-# Matthew Bertucci 2025/10/24 for v1.5
+# Matthew Bertucci 2026/12/08 for v1.6
 
 #include:amsmath
 #include:etoolbox
@@ -21,6 +21,7 @@ old-arrows
 tikz
 pstricks
 pstarrows
+metapost
 subscripts
 subother
 subactive
@@ -102,6 +103,10 @@ allcommands
 
 #ifOption:pstarrows
 #include:pict2e
+#endif
+
+#ifOption:metapost
+#include:luamplib
 #endif
 
 #ifOption:overrightarrow

@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/12/06 for v16.39.0
+# Matthew Bertucci 2026/12/11 for v16.40.0
 
 #include:iftex
 
@@ -410,6 +410,7 @@ braintrust
 brandfetch
 brandfolder
 brave
+braveorigin
 breaker
 brenntag
 brevo
