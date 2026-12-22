@@ -461,8 +461,24 @@ jobs:
           wget https://github.com/sunderme/homebrew-qt6-modules/releases/download/${{ env.OSX_QT_VERSION }}/QuaZip-${{ env.OSX_QUAZIP_VERSION }}-Darwin.tar.xz
           sudo tar xvf ./QuaZip-${{ env.OSX_QUAZIP_VERSION }}-Darwin.tar.xz -C /usr/local --strip-components=1
           rm QuaZip-${{ env.OSX_QUAZIP_VERSION }}-Darwin.tar.xz
-          brew install --quiet cairo fontconfig freetype gettext jpeg libpng libtiff little-cms2 openjpeg
-          brew install --quiet ninja pkg-config
+    
+      - name: Install Dependencies via Homebrew
+        run: |
+          set -x
+          brew update
+
+          # Use the "adriank1410/intel" tap for macOS Intel bottles.
+          # See https://github.com/adriank1410/homebrew-intel
+          brew tap adriank1410/intel
+          brew trust --command adriank1410/intel/intel
+
+          # specify formulae in their non-aliased names, so `pkgconf` is used
+          # instead of `pkg-config`
+          brew intel install cairo fontconfig freetype gettext jpeg libpng libtiff little-cms2 openjpeg --apply
+          brew intel install ninja pkgconf --apply
+        env:
+          # see https://github.com/adriank1410/homebrew-intel/issues/6014#issuecomment-7953846303
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configure
         run: |
@@ -562,7 +578,7 @@ jobs:
           sudo tar xvf ./QuaZip-${{ env.OSX_QUAZIP_VERSION }}-Darwin-M1.tar.xz -C /usr/local --strip-components=1
           rm QuaZip-${{ env.OSX_QUAZIP_VERSION }}-Darwin-M1.tar.xz
           brew install --quiet cairo fontconfig freetype gettext jpeg libpng libtiff little-cms2 openjpeg
-          brew install --quiet ninja pkg-config
+          brew install --quiet ninja pkgconf
 
       - name: Configure
         run: |
@@ -631,7 +647,7 @@ jobs:
       actions: write # for GeekyEggo/delete-artifact to delete artifacts
       contents: write # for softprops/action-gh-release to create GitHub release
     name: Release
-    needs: [build-win10, build-win10-arm, build-linux-release, macosxM1] # build-linux-win,macosx-qt5,macosx is disabled
+    needs: [build-win10, build-win10-arm, build-linux-release, macosx, macosxM1] # build-linux-win,macosx-qt5 is disabled
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
