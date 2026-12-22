@@ -426,7 +426,7 @@ jobs:
 
   macosx:
     name: Mac OS X
-    if: False
+    if: true
     runs-on: macos-15-intel
 
     steps:
