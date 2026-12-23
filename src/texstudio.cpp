@@ -13077,17 +13077,19 @@ void Texstudio::updateDockVisibility(bool visible)
 /*!
  * \brief at start with old window set-up, all dock may be involuntarily be spread out (not tabified)
  * This is checked here.
- * \return true if no dock is tabified
+ * Hidden docks are ignored, as Qt never reports them as tabified.
+ * \return true if several docks are shown on the left side and no dock is tabified
  */
 bool Texstudio::checkDockSpread()
 {
     QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
-    QList<QDockWidget*>tabifiedWidgets;
+    int shownLeftDocks=0;
     foreach(QDockWidget* dw,lst){
-        if (dw == aiChatDockWidget) continue;
-        tabifiedWidgets.append(tabifiedDockWidgets(dw));
+        if (dw == aiChatDockWidget || dw->isHidden()) continue;
+        if(!tabifiedDockWidgets(dw).isEmpty()) return false;
+        if(dockWidgetArea(dw)==Qt::LeftDockWidgetArea) ++shownLeftDocks;
     }
-    return tabifiedWidgets.isEmpty();
+    return shownLeftDocks>1;
 }
 /*!
     \brief call updateTOC & updateStructureLocally as only one call works with a signal

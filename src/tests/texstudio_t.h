@@ -17,6 +17,7 @@ private slots:
     void normalCompletion_data();
     void normalCompletion();
     void dragDropTexFileSource();
+    void dockSpreadCheck();
 
 private:
     bool allTests;
