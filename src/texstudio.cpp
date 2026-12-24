@@ -12918,7 +12918,6 @@ void Texstudio::toggleDocks(bool visible)
     QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
     const QStringList hiddenDocks=hiddenLeftPanelWidgets.split("|");
     QList<QDockWidget*>tobeRaised;
-    QStringList collectDocksToBeRaised;
     foreach(QDockWidget* dw,lst){
 #if QT_VERSION >= 0x060900
         if(dw->dockLocation()!=Qt::LeftDockWidgetArea) continue;
@@ -12930,9 +12929,6 @@ void Texstudio::toggleDocks(bool visible)
         }else{
             if(!visible){
                 dw->setProperty("toBeRaised",dw->property("isVisible").toBool());
-                if(dw->property("isVisible").toBool()){
-                    collectDocksToBeRaised<<dw->objectName();
-                }
             }
             dw->setVisible(visible);
             if(visible && dw->property("toBeRaised").toBool()){
@@ -12947,9 +12943,7 @@ void Texstudio::toggleDocks(bool visible)
         // force update of TOC
         updateTOCs();
     }else{
-        // store docks to be raised in config
-        // to handle restart correctly
-        docksToBeRaised=collectDocksToBeRaised.join("|");
+        storeDocksToBeRaised();
     }
 }
 /*!
@@ -12961,7 +12955,6 @@ void Texstudio::toggleAIDocks(bool visible)
     QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
     const QStringList hiddenDocks=hiddenLeftPanelWidgets.split("|");
     QList<QDockWidget*>tobeRaised;
-    QStringList collectDocksToBeRaised;
     foreach(QDockWidget* dw,lst){
 #if QT_VERSION >= 0x060900
         if(dw->dockLocation()!=Qt::RightDockWidgetArea) continue;
@@ -12973,9 +12966,6 @@ void Texstudio::toggleAIDocks(bool visible)
         }else{
             if(!visible){
                 dw->setProperty("toBeRaised",dw->property("isVisible").toBool());
-                if(dw->property("isVisible").toBool()){
-                    collectDocksToBeRaised<<dw->objectName();
-                }
             }
             dw->setVisible(visible);
             if(visible && dw->property("toBeRaised").toBool()){
@@ -12990,10 +12980,22 @@ void Texstudio::toggleAIDocks(bool visible)
         // force update of TOC
         updateTOCs();
     }else{
-        // store docks to be raised in config
-        // to handle restart correctly
-        docksToBeRaised=collectDocksToBeRaised.join("|");
+        storeDocksToBeRaised();
     }
+}
+/*!
+ * \brief store docks to be raised in config to handle restart correctly
+ * The docks of both side panels are stored, as both panels may be hidden.
+ */
+void Texstudio::storeDocksToBeRaised()
+{
+    QStringList names;
+    foreach(QDockWidget* dw,findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly)){
+        if(dw->property("toBeRaised").toBool()){
+            names<<dw->objectName();
+        }
+    }
+    docksToBeRaised=names.join("|");
 }
 /*!
  * \brief reset docks to default order (tabified,left hand side)

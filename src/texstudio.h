@@ -796,6 +796,7 @@ public slots:
     void maniplateDockingTabBars();
     void toggleDocks(bool visible);
     void toggleAIDocks(bool visible);
+    void storeDocksToBeRaised();
     void resetDocks();
     void toggleDockVisibility();
     void updateDockVisibility(bool visible);

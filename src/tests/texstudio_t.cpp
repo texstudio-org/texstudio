@@ -320,3 +320,49 @@ void TexStudioTest::dockSpreadCheck()
     QVERIFY2(spreadWhenSpread, "docks which are all shown separately on the left side are spread");
     QVERIFY2(!spreadAfterReset, "docks are not spread after a reset");
 }
+
+/*!
+ * \brief check that the selected docks of both side panels are remembered when both panels are hidden
+ * Hiding the right side panel must not forget the selected dock of the left side panel
+ */
+void TexStudioTest::docksToBeRaisedOfBothPanels()
+{
+#if QT_VERSION < 0x060900
+    QSKIP("the side panels are told apart with Qt 6.9 or later only");
+#else
+    Texstudio *txs = txsInstance;
+    QVERIFY2(txs, "The Texstudio instance must exist for dock tests");
+    QVERIFY2(txs->m_firstDockWidget && txs->m_docksOrder.size() > 1, "The side panel docks must exist for dock tests");
+
+    const QByteArray state = txs->saveState();
+    const QString oldDocksToBeRaised = txs->docksToBeRaised;
+    QDockWidget *leftDock = txs->m_docksOrder.at(0);
+    QDockWidget *rightDock = txs->m_docksOrder.at(1);
+
+    txs->toggleDocks(true);
+    txs->resetDocks();
+    txs->addDockWidget(Qt::RightDockWidgetArea, rightDock);
+    rightDock->show();
+    leftDock->raise();
+    QApplication::processEvents();
+
+    txs->toggleDocks(false);
+    txs->toggleAIDocks(false);
+    const QStringList leftHiddenFirst = txs->docksToBeRaised.split("|");
+    txs->toggleDocks(true);
+    txs->toggleAIDocks(true);
+    QApplication::processEvents();
+    txs->toggleAIDocks(false);
+    txs->toggleDocks(false);
+    const QStringList rightHiddenFirst = txs->docksToBeRaised.split("|");
+
+    txs->docksToBeRaised = oldDocksToBeRaised;
+    txs->restoreState(state);
+
+    const QStringList expected = {leftDock->objectName(), rightDock->objectName()};
+    foreach (const QString &name, expected) {
+        QVERIFY2(leftHiddenFirst.contains(name), qPrintable(name + " is not remembered when the left side panel is hidden first"));
+        QVERIFY2(rightHiddenFirst.contains(name), qPrintable(name + " is not remembered when the right side panel is hidden first"));
+    }
+#endif
+}
