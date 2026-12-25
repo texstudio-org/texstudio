@@ -13084,6 +13084,7 @@ void Texstudio::updateDockVisibility(bool visible)
  * This is checked here.
  * If a dock is hidden or placed on the right side, the docks have been arranged by the user and are left alone.
  * Only docks which are hidden by default may be hidden.
+ * The AI chat is not checked, as it belongs to the right side (it is not in m_docksOrder).
  * \return true if all docks are shown on the left side and no dock is tabified
  */
 bool Texstudio::checkDockSpread()

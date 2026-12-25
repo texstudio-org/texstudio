@@ -308,6 +308,8 @@ void TexStudioTest::dockSpreadCheck()
     foreach (QDockWidget *dw, txs->m_docksOrder)
         txs->addDockWidget(Qt::LeftDockWidgetArea, dw);
     const bool spreadWhenSpread = txs->checkDockSpread();
+    txs->aiChatDockWidget->show(); // on the right side
+    const bool spreadWhenAIChatShown = txs->checkDockSpread();
 
     // only two docks are shown, one below the other on the left side
     setDocksVisible(false);
@@ -325,6 +327,7 @@ void TexStudioTest::dockSpreadCheck()
     QVERIFY2(!spreadWhenStackedRight, "docks placed on the right side are not spread when the left side panel is hidden");
     QVERIFY2(!spreadWhenTwoShown, "a few docks which are shown separately while the others are hidden are not spread");
     QVERIFY2(spreadWhenSpread, "docks which are all shown separately on the left side are spread");
+    QVERIFY2(spreadWhenAIChatShown, "docks which are all shown separately on the left side are spread, even if the AI chat is shown on the right side");
     QVERIFY2(!spreadAfterReset, "docks are not spread after a reset");
 }
 
