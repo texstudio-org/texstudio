@@ -48,6 +48,71 @@ void QEditorTest::setText(){
 	QEQUAL(restext,text);
 }
 
+void QEditorTest::cursorMirrorPainting()
+{
+	QEditor ed;
+	ed.resize(400, 100);
+	ed.setText("                ", false);
+	ed.show();
+	QCoreApplication::processEvents();
+	const QDocumentCursor first = ed.document()->cursor(0, 1);
+	const QDocumentCursor second = ed.document()->cursor(0, 8);
+	auto render = [&ed]() {
+		QImage image(ed.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+		image.fill(Qt::transparent);
+		ed.viewport()->render(&image);
+		return image;
+	};
+
+	for (bool overwrite : {false, true}) {
+		ed.document()->setOverwriteMode(overwrite);
+		for (bool bold : {false, true}) {
+			ed.setCursorBold(bold);
+			ed.setCursor(first, false);
+			ed.addCursorMirror(second);
+			ed.setFlag(QEditor::CursorOn, true);
+			const QImage firstPrimary = render();
+			ed.setFlag(QEditor::CursorOn, false);
+			const QImage hidden = render();
+			QVERIFY(firstPrimary != hidden);
+
+			ed.setCursor(second, false);
+			ed.addCursorMirror(first);
+			QCOMPARE(render(), firstPrimary);
+			ed.setFlag(QEditor::CursorOn, false);
+			QCOMPARE(render(), hidden);
+		}
+	}
+}
+
+void QEditorTest::dropCursorPainting()
+{
+	QEditor ed;
+	ed.setText("        ", false);
+	QDocumentCursor cursor = ed.document()->cursor(0, 1);
+	QDocument::PaintContext ctx{};
+	ctx.palette = ed.palette();
+	ctx.extra << cursor.handle();
+	auto render = [&]() {
+		QImage image(200, 100, QImage::Format_ARGB32_Premultiplied);
+		image.fill(Qt::transparent);
+		QPainter painter(&image);
+		painter.setRenderHint(QPainter::Antialiasing, true);
+		ed.document()->impl()->drawCursors(&painter, ctx);
+		return image;
+	};
+
+	const QImage drop = render();
+	QImage blank(drop.size(), drop.format());
+	blank.fill(Qt::transparent);
+	QVERIFY(drop != blank);
+	ctx.blinkingCursor = true;
+	QCOMPARE(render(), drop);
+	ctx.extra.clear();
+	ctx.cursors << cursor.handle();
+	QVERIFY(render() != drop);
+}
+
 
 void QEditorTest::loadSave_data(){
 	QTest::addColumn<QString>("outCodecName");
