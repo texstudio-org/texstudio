@@ -308,6 +308,12 @@ void TexStudioTest::dockSpreadCheck()
     foreach (QDockWidget *dw, txs->m_docksOrder)
         txs->addDockWidget(Qt::LeftDockWidgetArea, dw);
     const bool spreadWhenSpread = txs->checkDockSpread();
+
+    // only two docks are shown, one below the other on the left side
+    setDocksVisible(false);
+    secondDock->show();
+    const bool spreadWhenTwoShown = txs->checkDockSpread();
+    setDocksVisible(true);
     txs->resetDocks();
     const bool spreadAfterReset = txs->checkDockSpread();
 
@@ -317,6 +323,7 @@ void TexStudioTest::dockSpreadCheck()
     QVERIFY2(!spreadWhenLeftHidden, "docks are not spread when the left side panel is hidden");
     QVERIFY2(!spreadWhenAllHidden, "docks are not spread when all of them are hidden");
     QVERIFY2(!spreadWhenStackedRight, "docks placed on the right side are not spread when the left side panel is hidden");
+    QVERIFY2(!spreadWhenTwoShown, "a few docks which are shown separately while the others are hidden are not spread");
     QVERIFY2(spreadWhenSpread, "docks which are all shown separately on the left side are spread");
     QVERIFY2(!spreadAfterReset, "docks are not spread after a reset");
 }

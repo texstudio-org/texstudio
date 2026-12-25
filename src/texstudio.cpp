@@ -120,6 +120,14 @@
 
 const QString APPICON(":appicon");
 
+// side panel docks which are hidden by default
+#ifdef Q_OS_MAC
+// hide some docks as OSX dockwidget handle larger number badly
+const QString defaultHiddenDocks("brackets|pstricks|metapost|tikz|asymptote|beamer|xymatrix");
+#else
+const QString defaultHiddenDocks("");
+#endif
+
 bool programStopped = false;
 Texstudio *txsInstance = nullptr;
 QCache<QString, QIcon> iconCache;
@@ -4857,12 +4865,7 @@ void Texstudio::readSettings(bool reread)
     symbolListModel = new SymbolListModel(config->value("Symbols/UsageCount").toMap(),
                                           config->value("Symbols/FavoriteIDs").toStringList());
     symbolListModel->setDarkmode(darkMode);
-#ifdef Q_OS_MAC
-    // hide some docks by default as OSX dockwidget handle larger number badly
-    hiddenLeftPanelWidgets = config->value("Symbols/hiddenlists", "brackets|pstricks|metapost|tikz|asymptote|beamer|xymatrix").toString();
-#else
-    hiddenLeftPanelWidgets = config->value("Symbols/hiddenlists", "").toString();
-#endif
+    hiddenLeftPanelWidgets = config->value("Symbols/hiddenlists", defaultHiddenDocks).toString();
     docksToBeRaised = config->value("Symbols/docksToBeRaised", "").toString();
 
     configManager.editorKeys = QEditor::getEditOperations(false); //this will also initialize the default keys
@@ -13079,19 +13082,25 @@ void Texstudio::updateDockVisibility(bool visible)
 /*!
  * \brief at start with old window set-up, all dock may be involuntarily be spread out (not tabified)
  * This is checked here.
- * Hidden docks are ignored, as Qt never reports them as tabified.
- * \return true if several docks are shown on the left side and no dock is tabified
+ * If a dock is hidden or placed on the right side, the docks have been arranged by the user and are left alone.
+ * Only docks which are hidden by default may be hidden.
+ * \return true if all docks are shown on the left side and no dock is tabified
  */
 bool Texstudio::checkDockSpread()
 {
-    QList<QDockWidget*>lst=this->findChildren<QDockWidget*>(QString(),Qt::FindDirectChildrenOnly);
-    int shownLeftDocks=0;
+    if(!m_firstDockWidget) return false;
+    const QStringList hiddenByDefault=defaultHiddenDocks.split("|");
+    QList<QDockWidget*>lst=m_docksOrder;
+    lst.prepend(m_firstDockWidget);
     foreach(QDockWidget* dw,lst){
-        if (dw == aiChatDockWidget || dw->isHidden()) continue;
+        if(dw->isHidden()){
+            if(hiddenByDefault.contains(dw->objectName())) continue;
+            return false;
+        }
+        if(dockWidgetArea(dw)!=Qt::LeftDockWidgetArea) return false;
         if(!tabifiedDockWidgets(dw).isEmpty()) return false;
-        if(dockWidgetArea(dw)==Qt::LeftDockWidgetArea) ++shownLeftDocks;
     }
-    return shownLeftDocks>1;
+    return true;
 }
 /*!
     \brief call updateTOC & updateStructureLocally as only one call works with a signal
