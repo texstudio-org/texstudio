@@ -13015,6 +13015,7 @@ void Texstudio::resetDocks()
 /*!
  * \brief toggle visibility of dock
  * search for dock with name and toggle visibility
+ * Switching a dock on also opens its side panel, so that the button of the side panel agrees with the shown dock.
  */
 void Texstudio::toggleDockVisibility()
 {
@@ -13033,6 +13034,11 @@ void Texstudio::toggleDockVisibility()
             hiddenDocks.append(name);
         }
         hiddenLeftPanelWidgets=hiddenDocks.join("|");
+        if(visible){
+            QAction *sidePanelAction=(dockWidgetArea(dw)==Qt::RightDockWidgetArea) ? m_toggleAIDocksAction : m_toggleDocksAction;
+            sidePanelAction->setChecked(true);
+            dw->raise();
+        }
         break;
     }
 
