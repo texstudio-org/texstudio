@@ -21,6 +21,8 @@ private:
 private slots:
 	void setText_data();
 	void setText();
+	void cursorMirrorPainting();
+	void dropCursorPainting();
 	void loadSave_data();
 	void loadSave();
 	void foldedText_data();

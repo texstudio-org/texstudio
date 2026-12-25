@@ -136,6 +136,7 @@ class QCE_EXPORT QDocument : public QObject
 			bool fillCursorRect;
 			QList<QDocumentCursorHandle*> extra;
 			QList<QDocumentCursorHandle*> cursors;
+			QList<QDocumentCursorHandle*> mirrors;
 			QList<QDocumentSelection> selections;
             int curPlaceHolder;
 			QList<PlaceHolder> placeHolders;

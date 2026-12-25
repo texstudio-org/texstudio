@@ -6880,8 +6880,8 @@ void QDocumentPrivate::drawTextLine(QPainter *p, QDocument::PaintContext &cxt, D
 
 
 	if ( cxt.blinkingCursor)
-		for (QList<QDocumentCursorHandle*>::iterator cit = cxt.extra.begin(); cit != cxt.extra.end() && !cursorOnLine; ++cit)
-			if ( (*cit)->lineNumber() == lcxt.docLineNr )
+		for (QDocumentCursorHandle *cursor : cxt.extra + cxt.mirrors)
+			if ( cursor->lineNumber() == lcxt.docLineNr )
 				cursorOnLine = true;
 
 	QList<int> m = marks(dlh);
@@ -7110,7 +7110,7 @@ void QDocumentPrivate::drawCursors(QPainter *p, const QDocument::PaintContext &c
 		repForeground = cxt.palette.text().color(); // Fallback
 	p->setPen(repForeground);
 
-	foreach(QDocumentCursor cur, QList<QDocumentCursorHandle*>() << cxt.cursors) {
+	foreach(QDocumentCursor cur, cxt.cursors + cxt.mirrors) {
 		if (!cur.line().isHidden()) {
 			if (cxt.blinkingCursor) {
 				if (m_overwrite && !cur.hasSelection()) {
@@ -7136,7 +7136,7 @@ void QDocumentPrivate::drawCursors(QPainter *p, const QDocument::PaintContext &c
 					// regular line cursor
                     QPointF pt = cur.documentPosition()+QPointF(0,2.);
                     QPointF curHt(0, QDocumentPrivate::m_lineSpacing-4.);
-                    QPen pen(p->pen());
+                    QPen pen(repForeground);
                     if (m_drawCursorBold) {
                        pen.setWidthF(2.);
                     }

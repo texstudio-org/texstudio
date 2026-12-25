@@ -3310,7 +3310,7 @@ void QEditor::paintEvent(QPaintEvent */*e*/)
 	foreach ( const QDocumentCursor& m, m_mirrors )
 	{
 		if ( ctx.blinkingCursor )
-			ctx.extra << m.handle();
+			ctx.mirrors << m.handle();
 
 		if ( m.hasSelection() )
 		{
