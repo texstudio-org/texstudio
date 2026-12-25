@@ -266,3 +266,113 @@ void TexStudioTest::dragDropTexFileSource()
     QVERIFY2(!txs->isInternalFileExplorerDragSource(nullptr), "a drop without a source (e.g. from an external application) must not be recognized as internal");
     QVERIFY2(!txs->isInternalFileExplorerDragSource(txs), "a drag from an unrelated widget must not be recognized as internal");
 }
+
+/*!
+ * \brief check that the start-up check for spread docks does not mistake hidden docks for spread ones
+ * Otherwise the dock positions are reset at the next start, see #3869
+ */
+void TexStudioTest::dockSpreadCheck()
+{
+    Texstudio *txs = txsInstance;
+    QVERIFY2(txs, "The Texstudio instance must exist for dock tests");
+    QDockWidget *structureDock = txs->m_firstDockWidget;
+    QVERIFY2(structureDock && txs->m_docksOrder.size() > 1, "The side panel docks must exist for dock tests");
+
+    const QByteArray state = txs->saveState();
+    auto setDocksVisible = [txs](bool visible) {
+        foreach (QDockWidget *dw, txs->m_docksOrder)
+            dw->setVisible(visible);
+    };
+
+    // all docks tabified, except for one which was moved to the right side
+    structureDock->show();
+    setDocksVisible(true);
+    txs->resetDocks();
+    txs->addDockWidget(Qt::RightDockWidgetArea, structureDock);
+    const bool spreadWhenShown = txs->checkDockSpread();
+    setDocksVisible(false);
+    const bool spreadWhenLeftHidden = txs->checkDockSpread();
+    structureDock->hide();
+    const bool spreadWhenAllHidden = txs->checkDockSpread();
+
+    // two docks on top of each other on the right side while the left side is hidden
+    QDockWidget *secondDock = txs->m_docksOrder.first();
+    structureDock->show();
+    secondDock->show();
+    txs->addDockWidget(Qt::RightDockWidgetArea, secondDock);
+    const bool spreadWhenStackedRight = txs->checkDockSpread();
+
+    // every dock on its own on the left side
+    setDocksVisible(true);
+    txs->addDockWidget(Qt::LeftDockWidgetArea, structureDock);
+    foreach (QDockWidget *dw, txs->m_docksOrder)
+        txs->addDockWidget(Qt::LeftDockWidgetArea, dw);
+    const bool spreadWhenSpread = txs->checkDockSpread();
+    txs->aiChatDockWidget->show(); // on the right side
+    const bool spreadWhenAIChatShown = txs->checkDockSpread();
+
+    // only two docks are shown, one below the other on the left side
+    setDocksVisible(false);
+    secondDock->show();
+    const bool spreadWhenTwoShown = txs->checkDockSpread();
+    setDocksVisible(true);
+    txs->resetDocks();
+    const bool spreadAfterReset = txs->checkDockSpread();
+
+    txs->restoreState(state);
+
+    QVERIFY2(!spreadWhenShown, "tabified docks are not spread");
+    QVERIFY2(!spreadWhenLeftHidden, "docks are not spread when the left side panel is hidden");
+    QVERIFY2(!spreadWhenAllHidden, "docks are not spread when all of them are hidden");
+    QVERIFY2(!spreadWhenStackedRight, "docks placed on the right side are not spread when the left side panel is hidden");
+    QVERIFY2(!spreadWhenTwoShown, "a few docks which are shown separately while the others are hidden are not spread");
+    QVERIFY2(spreadWhenSpread, "docks which are all shown separately on the left side are spread");
+    QVERIFY2(spreadWhenAIChatShown, "docks which are all shown separately on the left side are spread, even if the AI chat is shown on the right side");
+    QVERIFY2(!spreadAfterReset, "docks are not spread after a reset");
+}
+
+/*!
+ * \brief check that the selected docks of both side panels are remembered when both panels are hidden
+ * Hiding the right side panel must not forget the selected dock of the left side panel
+ */
+void TexStudioTest::docksToBeRaisedOfBothPanels()
+{
+#if QT_VERSION < 0x060900
+    QSKIP("the side panels are told apart with Qt 6.9 or later only");
+#else
+    Texstudio *txs = txsInstance;
+    QVERIFY2(txs, "The Texstudio instance must exist for dock tests");
+    QVERIFY2(txs->m_firstDockWidget && txs->m_docksOrder.size() > 1, "The side panel docks must exist for dock tests");
+
+    const QByteArray state = txs->saveState();
+    const QString oldDocksToBeRaised = txs->docksToBeRaised;
+    QDockWidget *leftDock = txs->m_docksOrder.at(0);
+    QDockWidget *rightDock = txs->m_docksOrder.at(1);
+
+    txs->toggleDocks(true);
+    txs->resetDocks();
+    txs->addDockWidget(Qt::RightDockWidgetArea, rightDock);
+    rightDock->show();
+    leftDock->raise();
+    QApplication::processEvents();
+
+    txs->toggleDocks(false);
+    txs->toggleAIDocks(false);
+    const QStringList leftHiddenFirst = txs->docksToBeRaised.split("|");
+    txs->toggleDocks(true);
+    txs->toggleAIDocks(true);
+    QApplication::processEvents();
+    txs->toggleAIDocks(false);
+    txs->toggleDocks(false);
+    const QStringList rightHiddenFirst = txs->docksToBeRaised.split("|");
+
+    txs->docksToBeRaised = oldDocksToBeRaised;
+    txs->restoreState(state);
+
+    const QStringList expected = {leftDock->objectName(), rightDock->objectName()};
+    foreach (const QString &name, expected) {
+        QVERIFY2(leftHiddenFirst.contains(name), qPrintable(name + " is not remembered when the left side panel is hidden first"));
+        QVERIFY2(rightHiddenFirst.contains(name), qPrintable(name + " is not remembered when the right side panel is hidden first"));
+    }
+#endif
+}
