@@ -53,6 +53,8 @@ void QEditorTest::cursorMirrorPainting()
 	QEditor ed;
 	ed.resize(400, 100);
 	ed.setText("                ", false);
+	ed.show();
+	QCoreApplication::processEvents();
 	const QDocumentCursor first = ed.document()->cursor(0, 1);
 	const QDocumentCursor second = ed.document()->cursor(0, 8);
 	auto render = [&ed]() {
