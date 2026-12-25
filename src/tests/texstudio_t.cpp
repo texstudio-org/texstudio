@@ -376,3 +376,88 @@ void TexStudioTest::docksToBeRaisedOfBothPanels()
     }
 #endif
 }
+
+void TexStudioTest::dockMenuOpensSidePanel_data()
+{
+    QTest::addColumn<bool>("rightSide");
+
+    QTest::newRow("left side panel") << false;
+    QTest::newRow("right side panel") << true;
+}
+
+/*!
+ * \brief check that the buttons of the side panels agree with the docks which are switched on in the menu
+ * Switching a dock on opens its side panel, switching it off does not change the button
+ */
+void TexStudioTest::dockMenuOpensSidePanel()
+{
+    QFETCH(bool, rightSide);
+
+    Texstudio *txs = txsInstance;
+    QVERIFY2(txs, "The Texstudio instance must exist for dock tests");
+    QVERIFY2(txs->m_firstDockWidget && !txs->m_docksOrder.isEmpty() && txs->aiChatDockWidget, "The side panel docks must exist for dock tests");
+
+    QDockWidget *dock = rightSide ? txs->aiChatDockWidget : txs->m_docksOrder.first();
+    QAction *button = rightSide ? txs->m_toggleAIDocksAction : txs->m_toggleDocksAction;
+    QAction *otherButton = rightSide ? txs->m_toggleDocksAction : txs->m_toggleAIDocksAction;
+    QAction *menuEntry = nullptr;
+    foreach (QAction *act, txs->findChildren<QAction *>()) {
+        if (act->objectName().contains("/dockview_") && act->data().toString() == dock->objectName())
+            menuEntry = act;
+    }
+    QVERIFY2(menuEntry, "The dock must have a menu entry");
+
+    const QByteArray state = txs->saveState();
+    const QString oldDocksToBeRaised = txs->docksToBeRaised;
+    const bool oldMenuEntryChecked = menuEntry->isChecked();
+    const bool oldButtonChecked = button->isChecked();
+
+    if (!oldMenuEntryChecked)
+        menuEntry->trigger();
+    button->setChecked(true);
+    txs->resetDocks(); // another dock is on top on the left side
+    txs->addDockWidget(Qt::RightDockWidgetArea, txs->aiChatDockWidget);
+    QApplication::processEvents();
+    const bool otherButtonChecked = otherButton->isChecked();
+
+    // hide the side panel, then switch the dock off and on again
+    button->setChecked(false);
+    menuEntry->trigger();
+    const bool checkedAfterOffWhenClosed = button->isChecked();
+    menuEntry->trigger();
+    QApplication::processEvents();
+    const bool checkedAfterOnWhenClosed = button->isChecked();
+    const bool onTopWhenClosed = dock->property("isVisible").toBool();
+
+    // the same with an open side panel
+    button->setChecked(true);
+    menuEntry->trigger();
+    const bool checkedAfterOffWhenOpen = button->isChecked();
+    menuEntry->trigger();
+    QApplication::processEvents();
+    const bool checkedAfterOnWhenOpen = button->isChecked();
+    const bool onTopWhenOpen = dock->property("isVisible").toBool();
+    const bool otherButtonUnchanged = otherButton->isChecked() == otherButtonChecked;
+
+    button->trigger();
+    const bool hiddenAfterOneClick = dock->isHidden();
+
+    if (menuEntry->isChecked() != oldMenuEntryChecked)
+        menuEntry->trigger();
+    button->setChecked(oldButtonChecked);
+    txs->docksToBeRaised = oldDocksToBeRaised;
+    txs->restoreState(state);
+
+    QVERIFY2(!checkedAfterOffWhenClosed, "switching a dock off does not open the side panel");
+    QVERIFY2(checkedAfterOnWhenClosed, "switching a dock on opens its side panel");
+    QVERIFY2(onTopWhenClosed, "the dock is on top when its side panel was opened");
+    QVERIFY2(checkedAfterOffWhenOpen, "switching a dock off does not close the side panel");
+    QVERIFY2(checkedAfterOnWhenOpen, "the side panel stays open when a dock is switched on");
+    QVERIFY2(onTopWhenOpen, "the dock is on top when it was switched on in an open side panel");
+    QVERIFY2(otherButtonUnchanged, "the other side panel is not affected");
+#if QT_VERSION >= 0x060900
+    QVERIFY2(hiddenAfterOneClick, "one click on the button hides the dock");
+#else
+    Q_UNUSED(hiddenAfterOneClick)
+#endif
+}

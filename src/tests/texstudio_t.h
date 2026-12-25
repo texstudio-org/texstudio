@@ -19,6 +19,8 @@ private slots:
     void dragDropTexFileSource();
     void dockSpreadCheck();
     void docksToBeRaisedOfBothPanels();
+    void dockMenuOpensSidePanel_data();
+    void dockMenuOpensSidePanel();
 
 private:
     bool allTests;
