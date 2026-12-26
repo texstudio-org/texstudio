@@ -11050,18 +11050,18 @@ void Texstudio::loadProfile()
 				config->setValue(key, profile->value(key));
 			}
 			// handle macros
-			for (int i = 0; i < ConfigManager::MAX_NUM_MACROS; i++) {
-			    QStringList ls = profile->value(QString("texmaker/Macros/%1").arg(i)).toStringList();
-			    if (ls.isEmpty()) break;
-			    if (!macro) { //remove old values
-				config->beginGroup("texmaker");
-				config->remove("Macros");
-				config->endGroup();
-				configManager.completerConfig->userMacros.clear();
-			    }
-			    configManager.completerConfig->userMacros.append(Macro(ls));
-			    macro=true;
-			}
+            for (int i = 0; i < ConfigManager::MAX_NUM_MACROS; i++) {
+                QStringList ls = profile->value(QString("texmaker/Macros/%1").arg(i)).toStringList();
+                if (ls.isEmpty()) break;
+                if (!macro) { //remove old values
+                    config->beginGroup("texmaker");
+                    config->remove("Macros");
+                    config->endGroup();
+                    configManager.completerConfig->userMacros.clear();
+                }
+                configManager.completerConfig->userMacros.append(Macro(ls));
+                macro=true;
+            }
 		}
 		delete profile;
 		delete config;
