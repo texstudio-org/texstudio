@@ -6888,9 +6888,20 @@ void Texstudio::commandLineRequested(const QString &cmdId, QString *result, bool
 		QString viewer = buildManager.guessViewerFromProgramMagicComment(program);
 		if (!viewer.isEmpty() && !compiler.isEmpty()) {
 			*result = BuildManager::chainCommands(compiler, viewer);
-        } else if (checkProgramPermission(program, cmdId, rootDoc)) {  // directly execute whatever program is. Why does quick behave differently from compile ?
-			*result = program;
-		}
+        } else {
+            if(!compiler.isEmpty() && viewer.isEmpty()){
+                // guess viewer from default
+                QStringList cmds=result->split("|");
+                if(cmds.size()>1){
+                    viewer=cmds.last();
+                }
+                *result = BuildManager::chainCommands(compiler, viewer);
+            }else{
+                if (checkProgramPermission(program, cmdId, rootDoc)) {  // directly execute whatever program is. Why does quick behave differently from compile ?
+                    *result = program;
+                }
+            }
+        }
 	} else if (cmdId == "compile") {
         QString compiler = buildManager.guessCompilerFromProgramMagicComment(program);
         if(!compiler.isEmpty()){
