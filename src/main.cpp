@@ -204,6 +204,9 @@ int main(int argc, char **argv)
         QApplication::setAttribute(Qt::AA_DisableHighDpiScaling);
     }
 #endif
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 7, 0)) && defined(Q_OS_LINUX)
+    QGuiApplication::setDesktopFileName("texstudio");
+#endif
 	// This is a dummy constructor so that the programs loads fast.
 	TexstudioApp a(appId, argc, argv);
 	bool startAlways = false;
@@ -225,9 +228,7 @@ int main(int argc, char **argv)
 	}
 
 	a.setApplicationName( TEXSTUDIO );
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 7, 0)) && defined(Q_OS_LINUX)
-	a.setDesktopFileName("texstudio");
-#endif
+
 	a.init(cmdLine); // Initialization takes place only if there is no other instance running.
 
     QObject::connect(&a, SIGNAL(messageReceived(const QString&)),
