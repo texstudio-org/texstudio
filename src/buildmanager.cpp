@@ -1954,10 +1954,11 @@ bool BuildManager::waitingForProcess() const
 
 void BuildManager::killCurrentProcess()
 {
-	if (!processWaitedFor) return;
-	processWaitedFor->kill();
-    processWaitedFor = nullptr;
-    m_expandedCommands.commands.clear();
+    if (processWaitedFor){
+        processWaitedFor->kill();
+        processWaitedFor = nullptr;
+        m_expandedCommands.commands.clear();
+    }
     emit endRunningCommands("", false, false, false);
 }
 
