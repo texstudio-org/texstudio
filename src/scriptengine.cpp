@@ -6,7 +6,6 @@
 #include "buildmanager.h"
 #include "latexdocument.h"
 #include "texstudio.h"
-#include "usermacro.h"
 #include <QCryptographicHash>
 #include "PDFDocument.h"
 
@@ -88,6 +87,23 @@ QJSValue qScriptValueFromQFileInfo(QJSEngine *engine, QFileInfo const &fi)
 	return engine->toScriptValue(fi.absoluteFilePath());
 }
 
+QJSValue qScriptValueFromMacro(QJSEngine *engine, QList<Macro> *macros, int index)
+{
+	const Macro &macro = macros->at(index);
+	QJSValue result = engine->newQObject(new ScriptMacro(macros, index, engine));
+	result.setProperty("name", macro.name);
+	result.setProperty("abbrev", macro.abbrev);
+	result.setProperty("description", macro.description);
+	result.setProperty("menu", macro.menu);
+	result.setProperty("type", static_cast<int>(macro.type));
+	result.setProperty("trigger", macro.trigger);
+	result.setProperty("snippet", macro.snippet());
+	result.setProperty("script", macro.script());
+	result.setProperty("shortcut", macro.shortcut());
+	result.setProperty("typedTag", macro.typedTag());
+	return result;
+}
+
 void qScriptValueToQFileInfo(const QJSValue &value, QFileInfo &fi)
 {
 	fi = QFileInfo(value.toString());
@@ -154,6 +170,7 @@ scriptengine::scriptengine(QObject *parent) : QObject(parent), triggerId(-1), m_
     qmlRegisterType<LatexDocument>("com.txs.qmlcomponents", 1, 0, "LatexDocument");
     qmlRegisterType<LatexDocuments>("com.txs.qmlcomponents", 1, 0, "LatexDocuments");
     qmlRegisterType<QEditor>("com.txs.qmlcomponents", 1, 0, "QEditor");
+    qmlRegisterType<Macro>("com.txs.qmlcomponents", 1, 0, "Macro");
 #ifndef NO_POPPLER_PREVIEW
     //qmlRegisterType<PDFDocument>("com.txs.qmlcomponents", 1, 0, "PDFDocument");
     qmlRegisterType<PDFWidget>("com.txs.qmlcomponents", 1, 0, "PDFWidget");
@@ -235,6 +252,15 @@ void scriptengine::run(const bool quiet)
     engine->globalObject().setProperty("getPersistent", scriptJS.property("getPersistent"));
     engine->globalObject().setProperty("registerAsBackgroundScript", scriptJS.property("registerAsBackgroundScript"));
     engine->globalObject().setProperty("system", scriptJS.property("system"));
+
+	// Register a snapshot of the user macros. Macro is a value type, not a QObject,
+	// so it cannot be exposed with newQObject().
+	QJSValue jsMacros = engine->newArray(macros ? macros->size() : 0);
+	if (macros) {
+		for (int i = 0; i < macros->size(); ++i)
+			jsMacros.setProperty(i, qScriptValueFromMacro(engine, macros, i));
+	}
+	engine->globalObject().setProperty("macros", jsMacros);
 
 
 	if (m_editor) {

@@ -16,13 +16,13 @@
 //#endif
 
 #include "qeditor.h"
+#include "usermacro.h"
 //#include "latexeditorview.h"
 class BuildManager;
 class Texstudio;
 class ProcessX;
-
 class LatexEditorView;
-class Macro;
+
 class scriptengine : public QObject
 {
 	Q_OBJECT
@@ -124,6 +124,46 @@ public slots:
 
 private:
     QJSEngine *engine;
+};
+
+class ScriptMacro : public QObject
+{
+    Q_OBJECT
+
+public:
+    ScriptMacro(QList<Macro> *macros, int index, QObject *parent = nullptr)
+        : QObject(parent), macros(macros), index(index)
+    {
+    }
+
+    const Macro &macro() const
+    {
+        return macros->at(index);
+    }
+
+    Q_INVOKABLE int checkState() const
+    {
+        return macro().checkState();
+    }
+
+    Q_INVOKABLE void setCheckState(int state)
+    {
+        macro().setCheckState(static_cast<Qt::CheckState>(state));
+    }
+    Q_INVOKABLE void setTrigger(QString newTrigger)
+    {
+        macro().setTrigger(newTrigger);
+    }
+
+
+    Macro &macro()
+    {
+        return (*macros)[index];
+    }
+
+private:
+    QList<Macro> *macros;
+    int index;
 };
 
 #endif // SCRIPTENGINE_H

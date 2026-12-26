@@ -446,6 +446,7 @@ are the objects that provide the interface to the TeXstudio internals:
     simple file selection dialog
 -   \"app\" to access application wide things like the clipboard or the
     menus
+-  \"macros\" to access user macros
 
 The following table gives an overview on the provided commands.
 
@@ -592,6 +593,19 @@ The following table gives an overview on the provided commands.
 | fileChooser.setFilter(filter) | set file filter to *filter*, using the QT-format, see above |
 | fileChooser.fileName() | return selected filename (after exec) |
 | buildManager.runCommand(cmd,fileInfo) | run synchronously (blocking) a build command, like `buildManager.runCommand("txs:///compile",editor.fileInfo())` | 
+| macros.length | return number of macros |
+| macros[i].name | return name of macro *i*|
+| macros[i].description | return description of macro *i* |
+| macros[i].abbrev  | return abbreviation of macro *i* |
+| macros[i].type | return type of macro *i*. 0 text macro, 1 environment, 2 script, 3 ai query |
+| macros[i].trigger | return trigger of macro *i* |
+| macros[i].shortcut | return shortcut of macro *i* |
+| macros[i].snippet | return snippet of macro *i* if it is a text macro, otherwise empty|
+| macros[i].script | return script of macro *i* if it is a script, otherwise empty|
+| macros[i].typedTag | return typedTag of macro *i* |
+| macros[i].checkState() | return state of macro *i*: 0 disabled, 2 enabled |
+| macros[i].setCheckState | set state of macro *i* |
+| macros[i].setTrigger | set trigger of macro *i* |
 
 
 Some examples:
@@ -643,6 +657,14 @@ Some examples:
 
     The dialog is described in an ui file which can be created with the
     Qt Designer.
+
+-   Work with macros
+    ```javascript
+    for(var elem in macros){
+      debug(macros[elem].name)
+      debug(macros[elem].checkState())
+    }
+    ```
 
 More examples can be found in the
 [Wiki](https://github.com/texstudio-org/texstudio/wiki/Scripts).

@@ -678,6 +678,7 @@ and deleting texts.</p></li>
 simple file selection dialog</p></li>
 <li><p>“app” to access application wide things like the clipboard or the
 menus</p></li>
+<li><p>“macros” to access user macros</p></li>
 </ul>
 <p>The following table gives an overview on the provided commands.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -1111,6 +1112,45 @@ menus</p></li>
 <tr class="row-even"><td><p>buildManager.runCommand(cmd,fileInfo)</p></td>
 <td><p>run synchronously (blocking) a build command, like <code class="docutils literal notranslate"><span class="pre">buildManager.runCommand(&quot;txs:///compile&quot;,editor.fileInfo())</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p>macros.length</p></td>
+<td><p>return number of macros</p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].name</p></td>
+<td><p>return name of macro <em>i</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].description</p></td>
+<td><p>return description of macro <em>i</em></p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].abbrev</p></td>
+<td><p>return abbreviation of macro <em>i</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].type</p></td>
+<td><p>return type of macro <em>i</em>. 0 text macro, 1 environment, 2 script, 3 ai query</p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].trigger</p></td>
+<td><p>return trigger of macro <em>i</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].shortcut</p></td>
+<td><p>return shortcut of macro <em>i</em></p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].snippet</p></td>
+<td><p>return snippet of macro <em>i</em> if it is a text macro, otherwise empty</p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].script</p></td>
+<td><p>return script of macro <em>i</em> if it is a script, otherwise empty</p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].typedTag</p></td>
+<td><p>return typedTag of macro <em>i</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].checkState()</p></td>
+<td><p>return state of macro <em>i</em>: 0 disabled, 2 enabled</p></td>
+</tr>
+<tr class="row-even"><td><p>macros[i].setCheckState</p></td>
+<td><p>set state of macro <em>i</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>macros[i].setTrigger</p></td>
+<td><p>set trigger of macro <em>i</em></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1160,6 +1200,14 @@ menus</p></li>
 </div>
 <p>The dialog is described in an ui file which can be created with the
 Qt Designer.</p>
+</li>
+<li><p>Work with macros</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nx">elem</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">macros</span><span class="p">){</span>
+<span class="w">  </span><span class="nx">debug</span><span class="p">(</span><span class="nx">macros</span><span class="p">[</span><span class="nx">elem</span><span class="p">].</span><span class="nx">name</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">debug</span><span class="p">(</span><span class="nx">macros</span><span class="p">[</span><span class="nx">elem</span><span class="p">].</span><span class="nx">checkState</span><span class="p">())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </li>
 </ul>
 <p>More examples can be found in the
