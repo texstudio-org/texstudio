@@ -1594,7 +1594,9 @@ bool BuildManager::prependCommandAsync(const QString &unparsedCommandLine, const
  */
 bool BuildManager::runCommandAsync(const QString &unparsedCommandLine, const QFileInfo &mainFile, const QFileInfo &currentFile, int currentLine, QSharedPointer<QString> buffer, QSharedPointer<QString> errorMsg, QObject *returnObj, const char *returnCmd)
 {
-    emit clearLogs();
+    if(!unparsedCommandLine.startsWith("txs:///view")){
+        emit clearLogs();
+    }
 
     if (unparsedCommandLine.isEmpty()) {
         emit processNotification(tr("Error: No command given"));
