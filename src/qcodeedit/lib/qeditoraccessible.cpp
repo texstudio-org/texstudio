@@ -149,6 +149,8 @@ QAccessible::State QEditorAccessible::state() const
 
         if (ed->cursor().hasSelection())
             s.selected = true;
+
+        s.multiLine = true;
     }
     return s;
 }
