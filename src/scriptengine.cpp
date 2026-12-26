@@ -170,7 +170,6 @@ scriptengine::scriptengine(QObject *parent) : QObject(parent), triggerId(-1), m_
     qmlRegisterType<LatexDocument>("com.txs.qmlcomponents", 1, 0, "LatexDocument");
     qmlRegisterType<LatexDocuments>("com.txs.qmlcomponents", 1, 0, "LatexDocuments");
     qmlRegisterType<QEditor>("com.txs.qmlcomponents", 1, 0, "QEditor");
-    qmlRegisterType<Macro>("com.txs.qmlcomponents", 1, 0, "Macro");
 #ifndef NO_POPPLER_PREVIEW
     //qmlRegisterType<PDFDocument>("com.txs.qmlcomponents", 1, 0, "PDFDocument");
     qmlRegisterType<PDFWidget>("com.txs.qmlcomponents", 1, 0, "PDFWidget");
