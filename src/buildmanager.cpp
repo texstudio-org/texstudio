@@ -1835,6 +1835,11 @@ void BuildManager::runNextCommandInternalAsync()
     if (!p->waitForStarted(1000)){
         m_expandedCommands.commands.clear();
         processWaitedFor=nullptr;
+        emit endRunningCommands(m_expandedCommands.primaryCommand, false, false, false);
+        if(m_returnCmdObj && m_returnCmd){
+            QMetaObject::invokeMethod(m_returnCmdObj, m_returnCmd,Q_ARG(int,255),Q_ARG(QProcess::ExitStatus,QProcess::CrashExit));
+        }
+        return;
         return;
     }
     if(detach){
