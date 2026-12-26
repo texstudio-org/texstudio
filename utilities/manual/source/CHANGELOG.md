@@ -13,6 +13,7 @@
 - make pdf canvas configurable [#4781](https://github.com/texstudio-org/texstudio/pull/4781)
 - Show relative paths in project-wide search results [#4788](https://github.com/texstudio-org/texstudio/issues/4788)
 - add access to macros from scripts. Allows setting triggers, enabling/disabling.
+- don't clear logs on view commands [#3760](https://github.com/texstudio-org/texstudio/issues/3760)
 
 ## TeXstudio 4.9.10
 
