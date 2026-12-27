@@ -301,6 +301,7 @@ if(${TEXSTUDIO_ENABLE_TESTS})
 		src/tests/qdocumentsearch_t.h
 		src/tests/qeditor_t.h
 		src/tests/qsearchreplacepanel_t.h
+		src/tests/qsynctex_t.h
 		src/tests/scriptengine_t.h
 		src/tests/smallUsefulFunctions_t.h
 		src/tests/structureview_t.h
@@ -333,6 +334,7 @@ if(${TEXSTUDIO_ENABLE_TESTS})
 		src/tests/qdocumentsearch_t.cpp
 		src/tests/qeditor_t.cpp
 		src/tests/qsearchreplacepanel_t.cpp
+		src/tests/qsynctex_t.cpp
 		src/tests/scriptengine_t.cpp
 		src/tests/smallUsefulFunctions_t.cpp
 		src/tests/structureview_t.cpp

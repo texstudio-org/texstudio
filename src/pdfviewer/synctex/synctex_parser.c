@@ -1103,7 +1103,7 @@ static _synctex_open_s __synctex_open_v2(const char * output, synctex_io_mode_t 
         free(quoteless_synctex_name);
         quoteless_synctex_name = NULL;
     }
-    if (NULL == (open.file = gzopen(open.synctex,mode))) {
+    if (NULL == (open.file = _synctex_gzopen(open.synctex,mode))) {
         /*  Could not open this file */
         if (errno != ENOENT) {
             /*  The file does exist, this is a lower level error, I can't do anything. */
@@ -1122,7 +1122,7 @@ static _synctex_open_s __synctex_open_v2(const char * output, synctex_io_mode_t 
             free(quoteless_synctex_name);
             quoteless_synctex_name = NULL;
         }
-        if (NULL == (open.file = gzopen(open.synctex,mode))) {
+        if (NULL == (open.file = _synctex_gzopen(open.synctex,mode))) {
             /*  Could not open this file */
             if (errno != ENOENT) {
                 /*  The file does exist, this is a lower level error, I can't do anything. */
@@ -1138,7 +1138,7 @@ static _synctex_open_s __synctex_open_v2(const char * output, synctex_io_mode_t 
         if (rename(open.synctex,quoteless_synctex_name)) {
             _synctex_error("Could not rename %s to %s, error %i\n",open.synctex,quoteless_synctex_name,errno);
             /*	We could not rename, reopen the file with the quoted name. */
-            if (NULL == (open.file = gzopen(open.synctex,mode))) {
+            if (NULL == (open.file = _synctex_gzopen(open.synctex,mode))) {
                 /*  No luck, could not re open this file, something has happened meanwhile */
                 if (errno != ENOENT) {
                     /*  The file does not exist any more, it has certainly be removed somehow
@@ -1149,7 +1149,7 @@ static _synctex_open_s __synctex_open_v2(const char * output, synctex_io_mode_t 
             }
         } else {
             /*  The file has been successfully renamed */
-            if (NULL == (open.file = gzopen(quoteless_synctex_name,mode))) {
+            if (NULL == (open.file = _synctex_gzopen(quoteless_synctex_name,mode))) {
                 /*  Could not open this file */
                 if (errno != ENOENT) {
                     /*  The file does exist, this is a lower level error, I can't do anything. */

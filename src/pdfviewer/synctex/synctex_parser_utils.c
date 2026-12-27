@@ -65,8 +65,9 @@
 
 #ifdef SYNCTEX_WINDOWS
 #include <windows.h>
-#include <shlwapi.h> /* Use shlwapi.lib */
 #endif
+
+#include <zlib.h>
 
 void *_synctex_malloc(size_t size) {
     void * ptr = malloc(size);
@@ -164,15 +165,6 @@ void _synctex_strip_last_path_extension(char * string) {
 	if(NULL != string){
 		char * last_component = NULL;
 		char * last_extension = NULL;
-#       if defined(SYNCTEX_WINDOWS)
-                last_component = PathFindFileNameA(string);
-                last_extension = PathFindExtensionA(string);
-		if(last_extension == NULL)return;
-		if(last_component == NULL)last_component = string;
-		if(last_extension>last_component){/* filter out paths like "my/dir/.hidden" */
-			last_extension[0] = '\0';
-		}
-#       else
 		char * next = NULL;
 		/*  first we find the last path component */
 		if(NULL == (last_component = strstr(string,"/"))){
@@ -183,12 +175,12 @@ void _synctex_strip_last_path_extension(char * string) {
 				last_component = next+1;
 			}
 		}
-#               if defined(SYNCTEX_OS2)
-		/*  On OS2, the '\' is also a path separator. */
+#               if defined(SYNCTEX_WINDOWS) || defined(SYNCTEX_OS2)
+		/*  On Windows and OS2, the '\' is also a path separator. */
 		while((next = strstr(last_component,"\\"))){
 			last_component = next+1;
 		}
-#               endif /* SYNCTEX_OS2 */
+#               endif /* SYNCTEX_WINDOWS || SYNCTEX_OS2 */
 		/*  then we find the last path extension */
 		if((last_extension = strstr(last_component,"."))){
 			++last_extension;
@@ -200,7 +192,6 @@ void _synctex_strip_last_path_extension(char * string) {
 				last_extension[0] = '\0';
 			}
 		}
-#       endif /* SYNCTEX_WINDOWS */
 	}
 }
 
@@ -555,6 +546,21 @@ const char * _synctex_get_io_mode_name(synctex_io_mode_t io_mode) {
     static const char * synctex_io_modes[4] = {"r","rb","a","ab"}; 
     unsigned index = ((io_mode & synctex_io_gz_mask)?1:0) + ((io_mode & synctex_io_append_mask)?2:0);// bug pointed out by Jose Alliste
     return synctex_io_modes[index];
+}
+
+void * _synctex_gzopen(const char * path, const char * mode) {
+#if defined(SYNCTEX_WINDOWS)
+    gzFile file = NULL;
+    int size = MultiByteToWideChar(CP_UTF8, 0, path, -1, NULL, 0);
+    wchar_t * wpath = size > 0 ? (wchar_t *)_synctex_malloc(size * sizeof(wchar_t)) : NULL;
+    if (wpath && MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, size) > 0) {
+        file = gzopen_w(wpath, mode);
+    }
+    _synctex_free(wpath);
+    return file;
+#else
+    return gzopen(path, mode);
+#endif
 }
 
 typedef int(*synctex_parse_int_f)(char * ptr, char ** endptr);

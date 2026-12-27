@@ -35,6 +35,26 @@ QRectF Node::boxVisibleRect() const
 }
 
 
+// The active code page of Windows can't represent all file names, so the parser takes UTF-8 there.
+static QByteArray encodeSynctexName(const QString &filename)
+{
+#ifdef Q_OS_WIN
+	return filename.toUtf8();
+#else
+	return QFile::encodeName(filename);
+#endif
+}
+
+static QString decodeSynctexName(const char *filename)
+{
+#ifdef Q_OS_WIN
+	return QString::fromUtf8(filename);
+#else
+	return QFile::decodeName(filename);
+#endif
+}
+
+
 Scanner::Scanner(QObject *parent) : QObject(parent), scanner(nullptr)
 {
 
@@ -53,7 +73,7 @@ Scanner::Scanner(const QString &filename, QObject *parent) : QObject(parent), sc
 bool Scanner::load(const QString &filename)
 {
 	clear();
-    scanner = synctex_scanner_new_with_output_file(QFile::encodeName(filename).data(), nullptr, 1);
+    scanner = synctex_scanner_new_with_output_file(encodeSynctexName(filename).data(), nullptr, 1);
     return scanner != nullptr;
 }
 
@@ -67,7 +87,7 @@ void Scanner::clear()
 
 QString Scanner::synctexFilename() const
 {
-	return QFile::decodeName(synctex_scanner_get_synctex(scanner));
+	return decodeSynctexName(synctex_scanner_get_synctex(scanner));
 }
 
 QFileInfo Scanner::getNameFileInfo(const QDir &curDir, const Node &node, const char **rawName) const
