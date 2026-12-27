@@ -164,6 +164,11 @@ int _synctex_get_name(const char * output, const char * build_directory, char **
 /*  returns the correct mode required by fopen and gzopen from the given io_mode */
 const char * _synctex_get_io_mode_name(synctex_io_mode_t io_mode);
 
+/*  TeXstudio: same as gzopen, but on Windows path is encoded in UTF-8,
+ *  because the active code page can't represent all file names.
+ *  Returns a gzFile. */
+void * _synctex_gzopen(const char * path, const char * mode);
+
 synctex_bool_t synctex_ignore_leading_dot_slash_in_path(const char ** name);
     
 synctex_bool_t synctex_ignore_leading_dot_slash_in_path(const char ** name);
