@@ -3526,8 +3526,12 @@ void Texstudio::closeEvent(QCloseEvent *e)
         e->accept();
 #ifndef NO_POPPLER_PREVIEW
         // close open pdf viewers
-        foreach (PDFDocument *viewer, PDFDocument::documentList())
+        foreach (PDFDocument *viewer, PDFDocument::documentList()) {
             viewer->close();
+            // Don't rely on deleteLater() from PDFDocument::closeEvent(). When quitting via the macOS Dock,
+            // it may only be processed during exit(), after Qt globals have been destroyed (crash).
+            delete viewer;
+        }
 #endif
         // trigger user event
         emit infoTxsQuit();
@@ -8624,7 +8628,8 @@ QObject *Texstudio::newPdfPreviewer(bool embedded)
 	connect(pdfviewerWindow, SIGNAL(triggeredShrink()), SLOT(shrinkEmbeddedPDFViewer()));
 	connect(pdfviewerWindow, SIGNAL(triggeredManual()), SLOT(userManualHelp()));
 	connect(pdfviewerWindow, SIGNAL(documentClosed()), SLOT(pdfClosed()));
-	connect(pdfviewerWindow, SIGNAL(triggeredQuit()), SLOT(fileExit()));
+	// queued: quitting destroys the viewer, so it must not be on the call stack
+	connect(pdfviewerWindow, SIGNAL(triggeredQuit()), SLOT(fileExit()), Qt::QueuedConnection);
 	connect(pdfviewerWindow, SIGNAL(triggeredConfigure()), SLOT(generalOptions()));
     connect(pdfviewerWindow, SIGNAL(syncSource(const QString&,int,bool,QString)), SLOT(syncFromViewer(const QString&,int,bool,QString)));
 	connect(pdfviewerWindow, SIGNAL(focusEditor()), SLOT(focusEditor()));
