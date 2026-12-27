@@ -14,6 +14,7 @@
 #include "qdocumentsearch_t.h"
 #include "qsearchreplacepanel_t.h"
 #include "qeditor_t.h"
+#include "qsynctex_t.h"
 #include "latexcompleter_t.h"
 #include "latexeditorview_t.h"
 #include "latexeditorview_bm.h"
@@ -107,6 +108,9 @@ QString TestManager::execute(TestLevel level, LatexEditorView* edView, QCodeEdit
             << new TexStudioTest(level==TL_ALL)
             << new AIChatAssistantTest()
             << new GitTest(buildManager,level!=TL_AUTO);
+#ifndef NO_POPPLER_PREVIEW
+    tests << new QSynctexTest();
+#endif
 	bool allPassed=true;
 	if (level!=TL_ALL)
 		tr="There are skipped tests. Please rerun with --execute-all-tests\n\n";
