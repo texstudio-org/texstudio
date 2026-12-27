@@ -15,6 +15,7 @@
 - add access to macros from scripts. Allows setting triggers, enabling/disabling.
 - don't clear logs on view commands [#3760](https://github.com/texstudio-org/texstudio/issues/3760)
 - fix synctex issue with utf8 filename characters [#4755](https://github.com/texstudio-org/texstudio/issues/4755)
+- fix crash on macOS when quitting from the Dock while the PDF viewer is open [#4807](https://github.com/texstudio-org/texstudio/issues/4807)
 
 ## TeXstudio 4.9.10
 
