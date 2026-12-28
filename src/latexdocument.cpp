@@ -2669,12 +2669,15 @@ void LatexDocuments::removeDocs(QStringList removeIncludes)
 				}
 			}
 		}
-		if (dc && dc->isHidden()) {
-            // check if child documents are still open, if yes -> don't delete
+        if (dc) {
+            bool childIsOpen=true; // if dc is not hidden, reset masterDocument
             QList<LatexDocument*>children=dc->getListOfDocs(nullptr,true);
-            bool childIsOpen=std::any_of(children.begin(),children.end(),[this](LatexDocument *child){
-                return !child->isHidden();
-            });
+            if(dc->isHidden()){
+                // check if child documents are still open, if yes -> don't delete
+                bool childIsOpen=std::any_of(children.begin(),children.end(),[this](LatexDocument *child){
+                    return !child->isHidden();
+                });
+            }
             if(!childIsOpen){
                 QStringList toremove = dc->includedFiles();
                 dc->setMasterDocument(nullptr,false);
