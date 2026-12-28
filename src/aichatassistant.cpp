@@ -1339,17 +1339,15 @@ QString AIChatAssistant::tfReplaceRange(QEditor *ed, const QString &arg)
     if(startLine<0 || startLine>=doc->lineCount()) return "operation:failed, invalid start line number";
     if(endLine<startLine || endLine>=doc->lineCount()) return "operation:failed, invalid end line number";
 
-    const QStringList lines=doc->textLines();
-    const QString content=lines.join('\n');
-    int startPos=0;
-    for(int line=0;line<startLine;++line) startPos+=lines[line].length()+1;
-    int endPos=startPos;
-    for(int line=startLine;line<=endLine;++line) endPos+=lines[line].length()+(line<doc->lineCount()-1 ? 1 : 0);
-    QDocumentCursor cursor=cursorAtPosition(doc,content,startPos);
-    const QDocumentCursor end=cursorAtPosition(doc,content,endPos);
-    cursor.moveTo(end,QDocumentCursor::KeepAnchor);
+    QDocumentCursor cursor(doc,startLine,0,endLine,doc->line(endLine).length());
+    QString new_text=normalizeNewlines(stringArgs["new_text"]);
     doc->beginMacro();
-    cursor.replaceSelectedText(normalizeNewlines(stringArgs["new_text"]));
+    if(new_text.isEmpty()){
+        // remove lines
+        cursor.eraseLine();
+    }else{
+        cursor.replaceSelectedText(new_text);
+    }
     doc->endMacro();
     return QString("operation:success. Replaced lines %1-%2.").arg(startLine).arg(endLine);
 }

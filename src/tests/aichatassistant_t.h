@@ -70,12 +70,12 @@ private slots:
 		{
 			QEditor rangeEditor(nullptr);
 			rangeEditor.setText("one\n2 ee\nthree", false);
-			auto rangeContent=[&rangeEditor](){ return QStringList(rangeEditor.document()->textLines()).join('\n'); };
-			QEQUAL(AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":1,\"end_line\":1,\"new_text\":\"replaced\\nblock\"}"), "operation:success. Replaced lines 1-1.");
-			QEQUAL(rangeContent(), "one\nreplaced\nblock\nthree");
+            QString result=AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":1,\"end_line\":1,\"new_text\":\"replaced\\nblock\"}");
+            QEQUAL(result, "operation:success. Replaced lines 1-1.");
+            QEQUAL(rangeEditor.text(), "one\nreplaced\nblock\nthree");
 			QVERIFY(AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":4,\"end_line\":4,\"new_text\":\"x\"}").startsWith("operation:failed"));
 			AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":1,\"end_line\":2,\"new_text\":\"\"}");
-			QEQUAL(rangeContent(), "one\nthree");
+            QEQUAL(rangeEditor.text(), "one\nthree");
 		}
 		AIChatAssistant::tfInsert(&editor, "{\"anchor_text\":\"one\\n\",\"new_text\":\"a\\n\",\"position\":\"after\"}");
 		QEQUAL(content(), "one\na\n2 ee");
