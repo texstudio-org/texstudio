@@ -67,6 +67,9 @@ The LLM decides which function to use based on the query and the given descripti
 | find_text | Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. |
 | find_regexp | Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned | 
 | replace_selected_text | Replace selected text with given text. If no text is selected, insert given text at current cursor position |
+| replace_range | Replace complete lines from start_line through end_line in the current document with new_text. Line numbers are 0-based and inclusive. |
+| compile | Compile the current LaTeX file, wait until it has finished and return errors and warnings |
+| get_log | Get the log of the last LaTeX compilation of the current file |
 
 ### Examples
 

@@ -1320,6 +1320,40 @@ QString AIChatAssistant::tfReplaceText(QEditor *ed, const QString &arg)
     return QString("operation:success. Replaced %1 occurrence(s).").arg(positions.size());
 }
 /*!
+ * \brief replace a range of complete lines with new_text
+ * \param ed
+ * \param arg start_line, end_line, new_text
+ * \return
+ */
+QString AIChatAssistant::tfReplaceRange(QEditor *ed, const QString &arg)
+{
+    const QMap<QString, QString> stringArgs=retrieveToolArgumentsString(arg);
+    if(!stringArgs.contains("new_text")) return "operation:failed, missing argument new_text";
+    const QMap<QString, int> intArgs=retrieveToolArguments(arg);
+    if(!intArgs.contains("start_line")) return "operation:failed, missing argument start_line";
+    if(!intArgs.contains("end_line")) return "operation:failed, missing argument end_line";
+    if(!ed) return "operation:failed, no editor";
+    QDocument *doc=ed->document();
+    const int startLine=intArgs["start_line"];
+    const int endLine=intArgs["end_line"];
+    if(startLine<0 || startLine>=doc->lineCount()) return "operation:failed, invalid start line number";
+    if(endLine<startLine || endLine>=doc->lineCount()) return "operation:failed, invalid end line number";
+
+    const QStringList lines=doc->textLines();
+    const QString content=lines.join('\n');
+    int startPos=0;
+    for(int line=0;line<startLine;++line) startPos+=lines[line].length()+1;
+    int endPos=startPos;
+    for(int line=startLine;line<=endLine;++line) endPos+=lines[line].length()+(line<doc->lineCount()-1 ? 1 : 0);
+    QDocumentCursor cursor=cursorAtPosition(doc,content,startPos);
+    const QDocumentCursor end=cursorAtPosition(doc,content,endPos);
+    cursor.moveTo(end,QDocumentCursor::KeepAnchor);
+    doc->beginMacro();
+    cursor.replaceSelectedText(normalizeNewlines(stringArgs["new_text"]));
+    doc->endMacro();
+    return QString("operation:success. Replaced lines %1-%2.").arg(startLine).arg(endLine);
+}
+/*!
  * \brief insert new_text before or after anchor_text, which needs to be unique
  * \param ed
  * \param arg anchor_text, new_text, position ("before" or "after")
@@ -1598,6 +1632,8 @@ void AIChatAssistant::registerToolFunctions()
                                     "startLine:first line to return, default is the first line of the document\nendLine:last line to return, default is the last line of the document",[](QString input) { return tfGetText(txsInstance->currentEditor(),input); }};
     m_toolFunctions<<ToolFunction{"replace_text","Replace old_text with new_text in current document. old_text is matched exactly (including whitespace and line breaks). Nothing is changed if the number of occurrences differs from expected_count.",
                                     "*old_text:text to be replaced\n*new_text:replacement text, empty to delete old_text\nexpected_count:number of occurrences to be replaced, 1 or more, default 1",[](QString input) { return tfReplaceText(txsInstance->currentEditor(),input); }};
+    m_toolFunctions<<ToolFunction{"replace_range","Replace complete lines from start_line through end_line in the current document with new_text. Line numbers are 0-based and inclusive. Line breaks in new_text are preserved.",
+                                    "*start_line:first line to replace\n*end_line:last line to replace\n*new_text:replacement text, empty to delete the selected lines",[](QString input) { return tfReplaceRange(txsInstance->currentEditor(),input); }};
     m_toolFunctions<<ToolFunction{"insert","Insert new_text directly before or after anchor_text in current document. anchor_text is matched exactly and must occur exactly once. Line breaks are not added automatically.",
                                     "*anchor_text:existing text which marks the insert position\n*new_text:text to insert\n*position:either before or after",[](QString input) { return tfInsert(txsInstance->currentEditor(),input); }};
     m_toolFunctions<<ToolFunction{"undo","Undo the last editing steps of the current document. Each replace_text or insert call is one step. Edits made by the user are undone as well.",

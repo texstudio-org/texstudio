@@ -29,6 +29,7 @@ public:
     // tool functions working on a given editor, arg is the JSON argument object of the tool call
     static QString tfGetText(QEditor *ed, const QString &arg);
     static QString tfReplaceText(QEditor *ed, const QString &arg);
+    static QString tfReplaceRange(QEditor *ed, const QString &arg);
     static QString tfInsert(QEditor *ed, const QString &arg);
     static QString tfUndo(QEditor *ed, const QString &arg);
 signals:
