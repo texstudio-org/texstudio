@@ -2233,7 +2233,7 @@ void LatexDocuments::deleteDocument(LatexDocument *document, bool hidden, bool p
                         elem->setMasterDocument(nullptr);
                 }
             }
-            if (document->lp) document->lp->projectDocuments.clear(); // clear cache before deletion to avoid dangling pointer
+            clearProjectDocumentsCaches(); // clear cache before deletion to avoid dangling pointer
             delete document;
             if (rootDoc != document) {
                 // update parents
@@ -2276,7 +2276,7 @@ void LatexDocuments::deleteDocument(LatexDocument *document, bool hidden, bool p
             }
         } else {
             // no open document remains, remove all others as well
-            if (document->lp) document->lp->projectDocuments.clear(); // clear cache before deleting related docs
+            clearProjectDocumentsCaches(); // clear cache before deleting related docs
             foreach (LatexDocument *elem, getDocuments()) {
                 if (elem->containsChild(document)) {
                     elem->removeChild(document);
@@ -2357,6 +2357,21 @@ void LatexDocuments::deleteAllDocuments()
     hiddenDocuments.clear();
     documents.clear();
 }
+/*!
+* \brief clear cached document lists of all visible documents
+* A document that is shared by several root documents may be in the cached list of any of them,
+* so all caches need to be cleared after deleting a document, see #4817
+*/
+void LatexDocuments::clearProjectDocumentsCaches()
+{
+    foreach(LatexDocument *doc,documents) {
+        if (doc->lp){
+            doc->lp->projectDocuments.clear();
+        }
+    }
+}
+
+
 
 void LatexDocuments::requestedClose()
 {
