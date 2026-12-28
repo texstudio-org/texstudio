@@ -55,16 +55,21 @@ The LLM decides which function to use based on the query and the given descripti
 | get_filename | Get the name of the current file |
 | get_list_of_docs | Get the names of all files which are included in the current project |
 | get_selection | Get selected text |
-| get_text | Get complete text of current document |
+| get_text | Get text of current document, either complete or from startLine to endLine (both included) |
+| replace_text | Replace old_text with new_text. Nothing is changed if the number of occurrences differs from expected_count (default 1) |
+| insert | Insert new_text before or after anchor_text, which must occur exactly once |
+| undo | Undo the last editing steps (default 1), including edits made by the user |
 | set_cursor | Set cursor to given line, column is optional |
 | get_cursor_position | Get the line number and column number of current cursor. Anchor line and anchor column as well |
-| get_line_text | Get text of a given line|
 | set_selection | Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position |
 | get_line_length | Get length of a given line |
 | get_number_lines | Get number of lines of current document |
 | find_text | Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. |
 | find_regexp | Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned | 
 | replace_selected_text | Replace selected text with given text. If no text is selected, insert given text at current cursor position |
+| replace_range | Replace complete lines from start_line through end_line in the current document with new_text. Line numbers are 0-based and inclusive. |
+| compile | Compile the current LaTeX file, wait until it has finished and return errors and warnings |
+| get_log | Get the log of the last LaTeX compilation of the current file |
 
 ### Examples
 

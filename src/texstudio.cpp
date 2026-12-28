@@ -7518,23 +7518,33 @@ bool Texstudio::loadLog()
 		QMessageBox::warning(this, tr("Error"), tr("File must be saved and compiling before you can view the log"));
 		return false;
 	}
-	QString logPathname(getAbsoluteFilePath(documents.getLogFileName()));
-	FindInDirs findInDirs(
-		true,
-		true,
-		QFileInfo(logPathname).absolutePath(),
-		BuildManager::resolvePaths(buildManager.additionalLogPaths)
-	);
-	QString foundPathname = findInDirs.findAbsolute(logPathname);
-	if (foundPathname == "") {
-		return false;
-	}
+    QString foundPathname = findLogFile();
+    if (foundPathname == "") {
+        return false;
+    }
 	QTextCodec * codec = QTextCodec::codecForName(configManager.logFileEncoding.toLatin1());
 	return outputView->getLogWidget()->loadLogFile(
 		foundPathname,
 		compileFileName,
 		codec ? codec : documents.getCurrentDocument()->codec()
 	);
+}
+/*!
+ * \brief find log file
+ * \return found name, empty otherwise
+ */
+QString Texstudio::findLogFile()
+{
+    QString logPathname(getAbsoluteFilePath(documents.getLogFileName()));
+    FindInDirs findInDirs(
+        true,
+        true,
+        QFileInfo(logPathname).absolutePath(),
+        BuildManager::resolvePaths(buildManager.additionalLogPaths)
+    );
+    QString foundPathname = findInDirs.findAbsolute(logPathname);
+
+    return foundPathname;
 }
 /// open log page on panel
 void Texstudio::showLog()

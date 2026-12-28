@@ -11,6 +11,8 @@
 #include "chatdelegate.h"
 #include "llm/llm_stream.hpp"
 
+class QEditor;
+
 class AIChatAssistant : public QWidget
 {
     Q_OBJECT
@@ -23,6 +25,13 @@ public:
     void executeQuery();
 
     static QString streamDeltaText(const std::string &eventData);
+
+    // tool functions working on a given editor, arg is the JSON argument object of the tool call
+    static QString tfGetText(QEditor *ed, const QString &arg);
+    static QString tfReplaceText(QEditor *ed, const QString &arg);
+    static QString tfReplaceRange(QEditor *ed, const QString &arg);
+    static QString tfInsert(QEditor *ed, const QString &arg);
+    static QString tfUndo(QEditor *ed, const QString &arg);
 signals:
     void insertText(QString text);
     void executeMacro(QString script);
@@ -89,19 +98,19 @@ protected:
     QString tfGetListFiles(const QString arg=QString()) const;
     QString tfGetSelection(const QString arg=QString()) const;
     QString tfRunMacro(const QString arg) const; //TODO ?
-    QString tfGetLog(const QString arg=QString()) const; // TODO ? fails only ?
-    QString tfGetText(const QString arg=QString()) const;
+    QString tfGetLog(const QString arg=QString()) const;
     QString tfSetCursor(const QString arg) const;
     QString tfSetSelection(const QString arg) const;
     QString tfGetCursorPosition(const QString arg=QString()) const;
-    QString tfGetLineText(const QString arg) const;
     QString tfGetLineLength(const QString arg) const;
     QString tfGetNumberLines(const QString arg) const;
     QString tfFindText(const QString arg,bool regExp=false) const;
     QString tfReplaceSelectedText(const QString arg) const;
 
-    QMap<QString,int> retrieveToolArguments(const QString &parameter) const;
-    QMap<QString,QString> retrieveToolArgumentsString(const QString &parameter) const;
+    QString tfCompileFile(const QString arg=QString()) const;
+
+    static QMap<QString,int> retrieveToolArguments(const QString &parameter);
+    static QMap<QString,QString> retrieveToolArgumentsString(const QString &parameter);
 
     struct ToolFunction
     {

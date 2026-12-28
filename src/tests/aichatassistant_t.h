@@ -4,7 +4,10 @@
 
 #include "mostQtHeaders.h"
 #include "aichatassistant.h"
+#include "qeditor.h"
+#include "qdocument.h"
 #include "testutil.h"
+#include "texstudio.h"
 #include <QtTest/QtTest>
 
 class AIChatAssistantTest: public QObject{
@@ -45,6 +48,45 @@ private slots:
 		}
 		parser.finish(onEvent);
 		QEQUAL(result,text);
+	}
+
+    void editTools() {
+		QEditor editor(nullptr);
+		editor.setText("one\ntwo two\nthree", false);
+		QDocument *doc=editor.document();
+		auto content=[doc](){ return QStringList(doc->textLines()).join('\n'); };
+
+		QEQUAL(AIChatAssistant::tfGetText(&editor, "{\"startLine\":1,\"endLine\":\"2\"}"), "two two\nthree");
+		QVERIFY(AIChatAssistant::tfGetText(&editor, "{\"startLine\":2,\"endLine\":1}").startsWith("operation:failed"));
+
+		QVERIFY(AIChatAssistant::tfReplaceText(&editor, "{\"old_text\":\"two\",\"new_text\":\"2\"}").contains("found 2"));
+		QVERIFY(AIChatAssistant::tfReplaceText(&editor, "{\"old_text\":\"four\",\"new_text\":\"4\"}").contains("found 0"));
+		QEQUAL(content(), "one\ntwo two\nthree");
+
+		AIChatAssistant::tfReplaceText(&editor, "{\"old_text\":\"two\",\"new_text\":\"2\",\"expected_count\":2}");
+		QEQUAL(content(), "one\n2 2\nthree");
+		AIChatAssistant::tfReplaceText(&editor, "{\"old_text\":\"2\\nthr\",\"new_text\":\"\"}");
+		QEQUAL(content(), "one\n2 ee");
+		{
+			QEditor rangeEditor(nullptr);
+			rangeEditor.setText("one\n2 ee\nthree", false);
+            QString result=AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":1,\"end_line\":1,\"new_text\":\"replaced\\nblock\"}");
+            QEQUAL(result, "operation:success. Replaced lines 1-1.");
+            QEQUAL(rangeEditor.text(), "one\nreplaced\nblock\nthree");
+			QVERIFY(AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":4,\"end_line\":4,\"new_text\":\"x\"}").startsWith("operation:failed"));
+			AIChatAssistant::tfReplaceRange(&rangeEditor, "{\"start_line\":1,\"end_line\":2,\"new_text\":\"\"}");
+            QEQUAL(rangeEditor.text(), "one\nthree");
+		}
+		AIChatAssistant::tfInsert(&editor, "{\"anchor_text\":\"one\\n\",\"new_text\":\"a\\n\",\"position\":\"after\"}");
+		QEQUAL(content(), "one\na\n2 ee");
+		AIChatAssistant::tfInsert(&editor, "{\"anchor_text\":\"one\",\"new_text\":\"zero \",\"position\":\"before\"}");
+		QEQUAL(content(), "zero one\na\n2 ee");
+
+		AIChatAssistant::tfUndo(&editor, "{}");
+		QEQUAL(content(), "one\na\n2 ee");
+		AIChatAssistant::tfUndo(&editor, "{\"steps\":3}");
+		QEQUAL(content(), "one\ntwo two\nthree");
+		QVERIFY(AIChatAssistant::tfUndo(&editor, "").startsWith("operation:failed"));
 	}
 };
 

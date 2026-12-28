@@ -1214,19 +1214,189 @@ QString AIChatAssistant::tfGetSelection(const QString arg) const
     return selectedText;
 }
 /*!
- * \brief provide complete text of current document to LLM
+ * \brief return compilation log for current file
  * \param arg
  * \return
  */
-QString AIChatAssistant::tfGetText(const QString arg) const
+QString AIChatAssistant::tfGetLog(const QString arg) const
 {
-    if(arg.isEmpty()){
-        LatexDocument *doc=txsInstance->documents.currentDocument;
-        if(doc){
-            return doc->text();
-        }
+    QString log;
+    QString fn=txsInstance->documents.getTemporaryCompileFileName();
+    if(fn.isEmpty()){
+        return "Operation failed: no compile file available";
     }
-    return "";
+    QString foundPathname = txsInstance->findLogFile();
+    if (foundPathname == "") {
+        return "Operation failed: no log file available";;
+    }
+    // read-in log file
+    QFile file(foundPathname);
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream in(&file);
+        log = in.readAll();
+        file.close();
+    } else {
+        return "Operation failed: could not open log file";
+    }
+    return log;
+}
+namespace {
+// document content with "\n" as line separator, independent of the line ending of the file
+QString plainText(const QDocument *doc)
+{
+    return doc->textLines().join('\n');
+}
+
+// cursor at a character position of plainText()
+QDocumentCursor cursorAtPosition(const QDocument *doc, const QString &content, int pos)
+{
+    const QString head=content.left(pos);
+    return doc->cursor(head.count('\n'), pos-head.lastIndexOf('\n')-1);
+}
+
+QList<int> findAll(const QString &content, const QString &text)
+{
+    QList<int> positions;
+    for(int pos=content.indexOf(text); pos>=0; pos=content.indexOf(text,pos+text.length())){
+        positions<<pos;
+    }
+    return positions;
+}
+
+QString normalizeNewlines(QString text)
+{
+    return text.replace("\r\n","\n");
+}
+}
+/*!
+ * \brief provide text of current document to LLM
+ * \param ed
+ * \param arg optional startLine and endLine (0-based, inclusive), complete text if both are missing
+ * \return
+ */
+QString AIChatAssistant::tfGetText(QEditor *ed, const QString &arg)
+{
+    if(!ed) return "operation:failed, no editor";
+    const QDocument *doc=ed->document();
+    const QMap<QString, int> args=retrieveToolArguments(arg);
+    const int startLine=args.value("startLine",0);
+    const int endLine=args.value("endLine",doc->lineCount()-1);
+    if(startLine<0 || startLine>=doc->lineCount()) return "operation:failed, invalid start line number";
+    if(endLine<startLine || endLine>=doc->lineCount()) return "operation:failed, invalid end line number";
+    return QStringList(doc->textLines().mid(startLine,endLine-startLine+1)).join('\n');
+}
+/*!
+ * \brief replace old_text with new_text if it occurs exactly expected_count times
+ * \param ed
+ * \param arg old_text, new_text, optional expected_count (default 1)
+ * \return
+ */
+QString AIChatAssistant::tfReplaceText(QEditor *ed, const QString &arg)
+{
+    const QMap<QString, QString> args=retrieveToolArgumentsString(arg);
+    if(!args.contains("old_text")) return "operation:failed, missing argument old_text";
+    if(!args.contains("new_text")) return "operation:failed, missing argument new_text";
+    const QString oldText=normalizeNewlines(args["old_text"]);
+    if(oldText.isEmpty()) return "operation:failed, old_text must not be empty";
+    const int expectedCount=retrieveToolArguments(arg).value("expected_count",1);
+    if(expectedCount<1) return "operation:failed, expected_count must be 1 or more";
+    if(!ed) return "operation:failed, no editor";
+    QDocument *doc=ed->document();
+    const QString content=plainText(doc);
+    const QList<int> positions=findAll(content,oldText);
+    if(positions.size()!=expectedCount){
+        return QString("operation:failed, expected %1 occurrence(s) of old_text but found %2. Nothing was changed.").arg(expectedCount).arg(positions.size());
+    }
+    const QString newText=normalizeNewlines(args["new_text"]);
+    doc->beginMacro(); // single undo step
+    // back to front, so that earlier positions stay valid
+    for(int i=positions.size()-1;i>=0;--i){
+        QDocumentCursor cursor=cursorAtPosition(doc,content,positions[i]);
+        const QDocumentCursor end=cursorAtPosition(doc,content,positions[i]+oldText.length());
+        cursor.moveTo(end,QDocumentCursor::KeepAnchor);
+        cursor.replaceSelectedText(newText);
+    }
+    doc->endMacro();
+    return QString("operation:success. Replaced %1 occurrence(s).").arg(positions.size());
+}
+/*!
+ * \brief replace a range of complete lines with new_text
+ * \param ed
+ * \param arg start_line, end_line, new_text
+ * \return
+ */
+QString AIChatAssistant::tfReplaceRange(QEditor *ed, const QString &arg)
+{
+    const QMap<QString, QString> stringArgs=retrieveToolArgumentsString(arg);
+    if(!stringArgs.contains("new_text")) return "operation:failed, missing argument new_text";
+    const QMap<QString, int> intArgs=retrieveToolArguments(arg);
+    if(!intArgs.contains("start_line")) return "operation:failed, missing argument start_line";
+    if(!intArgs.contains("end_line")) return "operation:failed, missing argument end_line";
+    if(!ed) return "operation:failed, no editor";
+    QDocument *doc=ed->document();
+    const int startLine=intArgs["start_line"];
+    const int endLine=intArgs["end_line"];
+    if(startLine<0 || startLine>=doc->lineCount()) return "operation:failed, invalid start line number";
+    if(endLine<startLine || endLine>=doc->lineCount()) return "operation:failed, invalid end line number";
+
+    QDocumentCursor cursor(doc,startLine,0,endLine,doc->line(endLine).length());
+    QString new_text=normalizeNewlines(stringArgs["new_text"]);
+    doc->beginMacro();
+    if(new_text.isEmpty()){
+        // remove lines
+        cursor.eraseLine();
+    }else{
+        cursor.replaceSelectedText(new_text);
+    }
+    doc->endMacro();
+    return QString("operation:success. Replaced lines %1-%2.").arg(startLine).arg(endLine);
+}
+/*!
+ * \brief insert new_text before or after anchor_text, which needs to be unique
+ * \param ed
+ * \param arg anchor_text, new_text, position ("before" or "after")
+ * \return
+ */
+QString AIChatAssistant::tfInsert(QEditor *ed, const QString &arg)
+{
+    const QMap<QString, QString> args=retrieveToolArgumentsString(arg);
+    for(const QString &name:{QString("anchor_text"),QString("new_text"),QString("position")}){
+        if(args.value(name).isEmpty()) return "operation:failed, missing argument "+name;
+    }
+    const QString position=args["position"];
+    if(position!="before" && position!="after") return "operation:failed, position must be \"before\" or \"after\"";
+    if(!ed) return "operation:failed, no editor";
+    const QDocument *doc=ed->document();
+    const QString content=plainText(doc);
+    const QString anchorText=normalizeNewlines(args["anchor_text"]);
+    const QList<int> positions=findAll(content,anchorText);
+    if(positions.size()!=1){
+        return QString("operation:failed, expected 1 occurrence of anchor_text but found %1. Nothing was changed.").arg(positions.size());
+    }
+    const int pos=positions.first()+(position=="after" ? anchorText.length() : 0);
+    QDocumentCursor cursor=cursorAtPosition(doc,content,pos);
+    const int line=cursor.lineNumber();
+    cursor.insertText(normalizeNewlines(args["new_text"]));
+    return QString("operation:success. Inserted text at line %1.").arg(line);
+}
+/*!
+ * \brief undo the last editing steps of the current document
+ * \param ed
+ * \param arg optional steps (default 1)
+ * \return
+ */
+QString AIChatAssistant::tfUndo(QEditor *ed, const QString &arg)
+{
+    const int steps=retrieveToolArguments(arg).value("steps",1);
+    if(steps<1) return "operation:failed, steps must be 1 or more";
+    if(!ed) return "operation:failed, no editor";
+    int done=0;
+    while(done<steps && ed->document()->canUndo()){
+        ed->undo();
+        ++done;
+    }
+    if(done==0) return "operation:failed, nothing to undo";
+    return QString("operation:success. Undid %1 of %2 step(s).").arg(done).arg(steps);
 }
 
 QString AIChatAssistant::tfSetCursor(const QString arg) const
@@ -1292,23 +1462,6 @@ QString AIChatAssistant::tfGetCursorPosition(const QString arg) const
         int lineAnchor=cursor.anchorLineNumber();
         int columnAnchor=cursor.anchorColumnNumber();
         return QString("line:%1,column:%2,anchorLine:%3,anchorColumn:%4").arg(line).arg(column).arg(lineAnchor).arg(columnAnchor);
-    }
-    return "";
-}
-/*!
- * \brief return text of a given line number
- * \param arg
- * \return
- */
-QString AIChatAssistant::tfGetLineText(const QString arg) const
-{
-    QMap<QString, int> args=retrieveToolArguments(arg);
-    if(!args.contains("line")) return "";
-    int ln=args["line"]; // line numbers start with 1 for user, but with 0 in cursor
-    LatexDocument *doc=txsInstance->currentEditorView()->document;
-    if(doc){
-        if(ln<0 || ln>=doc->lineCount()) return "operation:failed, invalid line number";
-        return doc->line(ln).text();
     }
     return "";
 }
@@ -1408,6 +1561,19 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
     }
     return "operation:failed, no editor";
 }
+/*!
+ * \brief compile current file
+ * \param arg
+ * \return
+ */
+QString AIChatAssistant::tfCompileFile(const QString arg) const
+{
+    bool ok=txsInstance->runCommand("txs:///compile");
+    if(!ok){
+        return "operation:failed. Could not compile current file";
+    }
+    return "operation:success. Compiling current file";
+}
 
 /*!
  * \brief return arguments for tool function, e.g. line number for set_cursor
@@ -1415,13 +1581,24 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
  * \param parameter
  * \return
  */
-QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &parameter) const
+QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &parameter)
 {
     QJsonDocument doc=QJsonDocument::fromJson(parameter.toUtf8());
     QJsonObject obj=doc.object();
     QMap<QString, int> args;
     for(auto it=obj.begin();it!=obj.end();++it){
-        args[it.key()]=it.value().toInt(-1);
+        if(it.value().isString()){
+            QString val=it.value().toString();
+            bool ok;
+            int ival=val.toInt(&ok);
+            if(ok){
+                args[it.key()]=ival;
+            }else{
+                args[it.key()]=-1;
+            }
+        } else {
+            args[it.key()]=it.value().toInt(-1);
+        }
     }
     return args;
 }
@@ -1431,7 +1608,7 @@ QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &paramet
  * \param parameter
  * \return
  */
-QMap<QString, QString> AIChatAssistant::retrieveToolArgumentsString(const QString &parameter) const
+QMap<QString, QString> AIChatAssistant::retrieveToolArgumentsString(const QString &parameter)
 {
     QJsonDocument doc=QJsonDocument::fromJson(parameter.toUtf8());
     QJsonObject obj=doc.object();
@@ -1449,19 +1626,30 @@ void AIChatAssistant::registerToolFunctions()
     m_toolFunctions<<ToolFunction{"get_filename","Get the name of the current file","",[this](QString input) { return this->tfGetFilename(); }};
     m_toolFunctions<<ToolFunction{"get_list_of_docs","Get the names of all files which are included in the current project","",[this](QString input) { return this->tfGetListFiles(); }};
     m_toolFunctions<<ToolFunction{"get_selection","Get selected text","",[this](QString input) { return this->tfGetSelection(); }};
-    m_toolFunctions<<ToolFunction{"get_text","Get complete text of current document","",[this](QString input) { return this->tfGetText(); }};
+    m_toolFunctions<<ToolFunction{"get_text","Get text of current document, either complete or from startLine to endLine (both included). First line has number 0.",
+                                    "startLine:first line to return, default is the first line of the document\nendLine:last line to return, default is the last line of the document",[](QString input) { return tfGetText(txsInstance->currentEditor(),input); }};
+    m_toolFunctions<<ToolFunction{"replace_text","Replace old_text with new_text in current document. old_text is matched exactly (including whitespace and line breaks). Nothing is changed if the number of occurrences differs from expected_count.",
+                                    "*old_text:text to be replaced\n*new_text:replacement text, empty to delete old_text\nexpected_count:number of occurrences to be replaced, 1 or more, default 1",[](QString input) { return tfReplaceText(txsInstance->currentEditor(),input); }};
+    m_toolFunctions<<ToolFunction{"replace_range","Replace complete lines from start_line through end_line in the current document with new_text. Line numbers are 0-based and inclusive. Line breaks in new_text are preserved.",
+                                    "*start_line:first line to replace\n*end_line:last line to replace\n*new_text:replacement text, empty to delete the selected lines",[](QString input) { return tfReplaceRange(txsInstance->currentEditor(),input); }};
+    m_toolFunctions<<ToolFunction{"insert","Insert new_text directly before or after anchor_text in current document. anchor_text is matched exactly and must occur exactly once. Line breaks are not added automatically.",
+                                    "*anchor_text:existing text which marks the insert position\n*new_text:text to insert\n*position:either before or after",[](QString input) { return tfInsert(txsInstance->currentEditor(),input); }};
+    m_toolFunctions<<ToolFunction{"undo","Undo the last editing steps of the current document. Each replace_text or insert call is one step. Edits made by the user are undone as well.",
+                                    "steps:number of steps to undo, default 1",[](QString input) { return tfUndo(txsInstance->currentEditor(),input); }};
     // example for function with arguments, e.g. to set cursor position
     // arguments are given as single string "arg:descript\narg2:desc2". "*arg:desc" means required argument, "arg:desc" means optional argument
     m_toolFunctions<<ToolFunction{"set_cursor","Set cursor to given line","*line:line number to put cursor\ncolumn:column number to put cursor",[this](QString input) { return this->tfSetCursor(input); }};
     m_toolFunctions<<ToolFunction{"get_cursor_position","Get the line number and column number of current cursor. Anchor line and anchor column as well","",[this](QString input) { return this->tfGetCursorPosition(); }};
-    m_toolFunctions<<ToolFunction{"get_line_text","Get text of a given line","*line:line number of which text is wanted",[this](QString input) { return this->tfGetLineText(input); }};
-    m_toolFunctions<<ToolFunction{"set_selection","Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position",
+    m_toolFunctions<<ToolFunction{"set_selection","Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position. First line has number 0, first column has number 0.",
                                     "*startLine:line number to start selection\nstartColumn:start column number for selection\nendLine:line number to end selection\nendColumn:end column number for selection",[this](QString input) { return this->tfSetSelection(input); }};
     m_toolFunctions<<ToolFunction{"get_line_length","Get length of a given line","*line:line number for which line length is wanted",[this](QString input) { return this->tfGetLineLength(input); }};
     m_toolFunctions<<ToolFunction{"get_number_lines","Get number of lines of current document","",[this](QString input) { return this->tfGetNumberLines(input); }};
-    m_toolFunctions<<ToolFunction{"find_text","Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor.","*text:search text,withinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input); }};
+    m_toolFunctions<<ToolFunction{"find_text","Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor.","*text:search text\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input); }};
     m_toolFunctions<<ToolFunction{"find_regexp","Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned","*text:search text that contains a regular expression\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input,true); }};
     m_toolFunctions<<ToolFunction{"replace_selected_text","Replace selected text with given text. If no text is selected, insert given text at current cursor position","*text:text to replace with",[this](QString input) { return this->tfReplaceSelectedText(input); }};
+    // compile and log read
+    m_toolFunctions<<ToolFunction{"compile","Compile the current LaTeX file","",[this](QString input) { return this->tfCompileFile(); }};
+    m_toolFunctions<<ToolFunction{"get_log","Get the log of the last LaTeX compilation of the current file.","",[this](QString input) { return this->tfGetLog(); }};
 }
 /*!
  * \brief load query favourites from file
