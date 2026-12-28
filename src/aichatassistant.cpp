@@ -1461,7 +1461,18 @@ QMap<QString, int> AIChatAssistant::retrieveToolArguments(const QString &paramet
     QJsonObject obj=doc.object();
     QMap<QString, int> args;
     for(auto it=obj.begin();it!=obj.end();++it){
-        args[it.key()]=it.value().toInt(-1);
+        if(it.value().isString()){
+            QString val=it.value().toString();
+            bool ok;
+            int ival=val.toInt(&ok);
+            if(ok){
+                args[it.key()]=ival;
+            }else{
+                args[it.key()]=-1;
+            }
+        } else {
+            args[it.key()]=it.value().toInt(-1);
+        }
     }
     return args;
 }
