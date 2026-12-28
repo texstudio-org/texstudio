@@ -302,16 +302,22 @@ The LLM decides which function to use based on the query and the given descripti
 <td><p>Get selected text</p></td>
 </tr>
 <tr class="row-odd"><td><p>get_text</p></td>
-<td><p>Get complete text of current document</p></td>
+<td><p>Get text of current document, either complete or from startLine to endLine (both included)</p></td>
 </tr>
-<tr class="row-even"><td><p>set_cursor</p></td>
+<tr class="row-even"><td><p>replace_text</p></td>
+<td><p>Replace old_text with new_text. Nothing is changed if the number of occurrences differs from expected_count (default 1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>insert</p></td>
+<td><p>Insert new_text before or after anchor_text, which must occur exactly once</p></td>
+</tr>
+<tr class="row-even"><td><p>undo</p></td>
+<td><p>Undo the last editing steps (default 1), including edits made by the user</p></td>
+</tr>
+<tr class="row-odd"><td><p>set_cursor</p></td>
 <td><p>Set cursor to given line, column is optional</p></td>
 </tr>
-<tr class="row-odd"><td><p>get_cursor_position</p></td>
+<tr class="row-even"><td><p>get_cursor_position</p></td>
 <td><p>Get the line number and column number of current cursor. Anchor line and anchor column as well</p></td>
-</tr>
-<tr class="row-even"><td><p>get_line_text</p></td>
-<td><p>Get text of a given line</p></td>
 </tr>
 <tr class="row-odd"><td><p>set_selection</p></td>
 <td><p>Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position</p></td>
@@ -330,6 +336,15 @@ The LLM decides which function to use based on the query and the given descripti
 </tr>
 <tr class="row-even"><td><p>replace_selected_text</p></td>
 <td><p>Replace selected text with given text. If no text is selected, insert given text at current cursor position</p></td>
+</tr>
+<tr class="row-odd"><td><p>replace_range</p></td>
+<td><p>Replace complete lines from start_line through end_line in the current document with new_text. Line numbers are 0-based and inclusive.</p></td>
+</tr>
+<tr class="row-even"><td><p>compile</p></td>
+<td><p>Compile the current LaTeX file, wait until it has finished and return errors and warnings</p></td>
+</tr>
+<tr class="row-odd"><td><p>get_log</p></td>
+<td><p>Get the log of the last LaTeX compilation of the current file</p></td>
 </tr>
 </tbody>
 </table>

@@ -16,6 +16,8 @@
 - don't clear logs on view commands [#3760](https://github.com/texstudio-org/texstudio/issues/3760)
 - fix synctex issue with utf8 filename characters [#4755](https://github.com/texstudio-org/texstudio/issues/4755)
 - provide ai chat interface as dock on right-hand side
+- add ai tool functions, so that LLM can read logs and start compilation
+- improve tool function, so that LLM can edit files more reliably
 - fix crash on macOS when quitting from the Dock while the PDF viewer is open [#4807](https://github.com/texstudio-org/texstudio/issues/4807)
 - fix crash when root document is closed [#4814](https://github.com/texstudio-org/texstudio/issues/4814)
 
