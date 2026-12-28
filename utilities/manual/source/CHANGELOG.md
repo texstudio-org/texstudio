@@ -17,6 +17,7 @@
 - fix synctex issue with utf8 filename characters [#4755](https://github.com/texstudio-org/texstudio/issues/4755)
 - provide ai chat interface as dock on right-hand side
 - fix crash on macOS when quitting from the Dock while the PDF viewer is open [#4807](https://github.com/texstudio-org/texstudio/issues/4807)
+- fix crash when root document is closed [#4814](https://github.com/texstudio-org/texstudio/issues/4814)
 
 ## TeXstudio 4.9.10
 
