@@ -1214,6 +1214,33 @@ QString AIChatAssistant::tfGetSelection(const QString arg) const
     return selectedText;
 }
 /*!
+ * \brief return compilation log for current file
+ * \param arg
+ * \return
+ */
+QString AIChatAssistant::tfGetLog(const QString arg) const
+{
+    QString log;
+    QString fn=txsInstance->documents.getTemporaryCompileFileName();
+    if(fn.isEmpty()){
+        return "Operation failed: no compile file available";
+    }
+    QString foundPathname = txsInstance->findLogFile();
+    if (foundPathname == "") {
+        return "Operation failed: no log file available";;
+    }
+    // read-in log file
+    QFile file(foundPathname);
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream in(&file);
+        log = in.readAll();
+        file.close();
+    } else {
+        return "Operation failed: could not open log file";
+    }
+    return log;
+}
+/*!
  * \brief provide complete text of current document to LLM
  * \param arg
  * \return
@@ -1408,6 +1435,19 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
     }
     return "operation:failed, no editor";
 }
+/*!
+ * \brief compile current file
+ * \param arg
+ * \return
+ */
+QString AIChatAssistant::tfCompileFile(const QString arg) const
+{
+    bool ok=txsInstance->runCommand("txs:///compile");
+    if(!ok){
+        return "operation:failed. Could not compile current file";
+    }
+    return "operation:success. Compiling current file";
+}
 
 /*!
  * \brief return arguments for tool function, e.g. line number for set_cursor
@@ -1455,13 +1495,16 @@ void AIChatAssistant::registerToolFunctions()
     m_toolFunctions<<ToolFunction{"set_cursor","Set cursor to given line","*line:line number to put cursor\ncolumn:column number to put cursor",[this](QString input) { return this->tfSetCursor(input); }};
     m_toolFunctions<<ToolFunction{"get_cursor_position","Get the line number and column number of current cursor. Anchor line and anchor column as well","",[this](QString input) { return this->tfGetCursorPosition(); }};
     m_toolFunctions<<ToolFunction{"get_line_text","Get text of a given line","*line:line number of which text is wanted",[this](QString input) { return this->tfGetLineText(input); }};
-    m_toolFunctions<<ToolFunction{"set_selection","Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position",
+    m_toolFunctions<<ToolFunction{"set_selection","Select text from start to end position. If column is not given assume start of line of starting position, end of line for ending position. First line has number 0, first column has number 0.",
                                     "*startLine:line number to start selection\nstartColumn:start column number for selection\nendLine:line number to end selection\nendColumn:end column number for selection",[this](QString input) { return this->tfSetSelection(input); }};
     m_toolFunctions<<ToolFunction{"get_line_length","Get length of a given line","*line:line number for which line length is wanted",[this](QString input) { return this->tfGetLineLength(input); }};
     m_toolFunctions<<ToolFunction{"get_number_lines","Get number of lines of current document","",[this](QString input) { return this->tfGetNumberLines(input); }};
     m_toolFunctions<<ToolFunction{"find_text","Find text in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor.","*text:search text,withinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input); }};
     m_toolFunctions<<ToolFunction{"find_regexp","Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned","*text:search text that contains a regular expression\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input,true); }};
     m_toolFunctions<<ToolFunction{"replace_selected_text","Replace selected text with given text. If no text is selected, insert given text at current cursor position","*text:text to replace with",[this](QString input) { return this->tfReplaceSelectedText(input); }};
+    // compile and log read
+    m_toolFunctions<<ToolFunction{"compile","Compile the current LaTeX file","",[this](QString input) { return this->tfCompileFile(); }};
+    m_toolFunctions<<ToolFunction{"get_log","Get the log of the last LaTeX compilation of the current file.","",[this](QString input) { return this->tfGetLog(); }};
 }
 /*!
  * \brief load query favourites from file

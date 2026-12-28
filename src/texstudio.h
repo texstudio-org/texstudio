@@ -563,6 +563,7 @@ protected slots:
     void copyCollabLinkToClipboard();
 
 	bool loadLog();
+    QString findLogFile();
 	void onCompileError();
 	void setLogMarksVisible(bool visible);
 	void clearLogEntriesInEditors();

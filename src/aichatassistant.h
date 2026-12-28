@@ -89,7 +89,7 @@ protected:
     QString tfGetListFiles(const QString arg=QString()) const;
     QString tfGetSelection(const QString arg=QString()) const;
     QString tfRunMacro(const QString arg) const; //TODO ?
-    QString tfGetLog(const QString arg=QString()) const; // TODO ? fails only ?
+    QString tfGetLog(const QString arg=QString()) const;
     QString tfGetText(const QString arg=QString()) const;
     QString tfSetCursor(const QString arg) const;
     QString tfSetSelection(const QString arg) const;
@@ -99,6 +99,8 @@ protected:
     QString tfGetNumberLines(const QString arg) const;
     QString tfFindText(const QString arg,bool regExp=false) const;
     QString tfReplaceSelectedText(const QString arg) const;
+
+    QString tfCompileFile(const QString arg=QString()) const;
 
     QMap<QString,int> retrieveToolArguments(const QString &parameter) const;
     QMap<QString,QString> retrieveToolArgumentsString(const QString &parameter) const;
