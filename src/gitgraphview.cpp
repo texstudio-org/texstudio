@@ -242,14 +242,9 @@ void GitGraphView::computeLayout(const QList<GIT::GraphEntry> &entries)
             // Is it a genuine pass-through (same hash in the same slot as before)?
             bool passThrough = (i < lanes.size() && lanes[i] == newLanes[i]);
             if (!passThrough) continue;
-            // Avoid duplicating a segment already created for a parent.
-            bool covered = false;
-            for (const Segment &s : rd.downSegments) {
-                if (s.toLane == i) { covered = true; break; }
-            }
-            if (!covered) {
-                rd.downSegments.append({ i, i, i });
-            }
+            // Needed even if a parent edge of this commit ends in lane i: that
+            // edge starts in lane cl and does not replace the line from above.
+            rd.downSegments.append({ i, i, i });
         }
 
         // --- 4. Update state ---
