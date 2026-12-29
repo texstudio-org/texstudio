@@ -160,6 +160,10 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     m_workingTimer->setInterval(400);
     connect(m_workingTimer,&QTimer::timeout,this,&AIChatAssistant::slotAnimateWorking);
 
+    m_compileTimer=new QTimer(this);
+    m_compileTimer->setInterval(200);
+    connect(m_compileTimer,&QTimer::timeout,this,&AIChatAssistant::slotCheckCompile);
+
     // register AI tool functions
     registerToolFunctions();
 
@@ -232,8 +236,11 @@ void AIChatAssistant::slotSend(bool fromToolCall)
         }
         return;
     }
-    if(m_reply){
-        // if reply is active, stop it
+    if(m_reply || m_compileTimer->isActive()){
+        // if reply or a compilation is awaited, stop waiting
+        if(m_compileTimer->isActive()){
+            addToolResultMessage(m_compileToolCall,"operation:cancelled. The user stopped waiting for the compilation.");
+        }
         abortRequest();
         removeStoppedTurn(ja_messages,tr("Query stopped."));
         updateConversationForChatview();
@@ -668,6 +675,8 @@ void AIChatAssistant::abortRequest()
         m_reply->deleteLater();
         m_reply=nullptr;
     }
+    m_compileTimer->stop(); // the compilation itself keeps running
+    m_pendingToolCalls.clear();
     setWorking(false);
     resetSendButton();
 }
@@ -1181,46 +1190,56 @@ QJsonArray AIChatAssistant::makeFunctionsJsonArray(bool opanAIFormat) const
 void AIChatAssistant::handleToolCall(QJsonObject jo)
 {
     QJsonArray ja_toolCalls=jo["tool_calls"].toArray();
-    // iterate over tool calls and execute them
     for(const QJsonValue &toolCall:ja_toolCalls){
-        QJsonObject jo_toolCall=toolCall.toObject();
-        QString id=jo_toolCall["id"].toString();
-        QJsonObject jo_function=jo_toolCall["function"].toObject();
-        QString name=jo_function["name"].toString();
-        for(ToolFunction tf:m_toolFunctions){
+        m_pendingToolCalls.append(toolCall.toObject());
+    }
+    processPendingToolCalls();
+}
+/*!
+ * \brief execute the pending tool calls in order and send the results to the AI provider
+ * Returns early if a tool call has to wait, slotCheckCompile continues then.
+ */
+void AIChatAssistant::processPendingToolCalls()
+{
+    while(!m_pendingToolCalls.isEmpty()){
+        const QJsonObject jo_toolCall=m_pendingToolCalls.takeFirst();
+        const QJsonObject jo_function=jo_toolCall["function"].toObject();
+        const QString name=jo_function["name"].toString();
+        for(const ToolFunction &tf:std::as_const(m_toolFunctions)){
             if(tf.name!=name) continue;
             qDebug()<<"Tool call:"<<tf.name;
 
-            // get file name of current file and return it to AI provider
-            const QString arg=jo_function["arguments"].toString();
-            QString result=tf.func(arg); // for now, no parameters
-            // generate a tool call message
-            {
-                QJsonObject jo_message;
-                jo_message["role"]="assistant";
-                QJsonArray ja_toolCalls;
-                QJsonObject jo_toolCall{
-                    {"id",id},
-                    {"type","function"},
-                    {"function",jo_function}
-                };
-                ja_toolCalls.append(jo_toolCall);
-                jo_message["tool_calls"]=ja_toolCalls;
-                jo_message["content"]="";
-                ja_messages.append(jo_message);
+            const QString result=tf.func(jo_function["arguments"].toString());
+            addToolCallMessage(jo_toolCall);
+            if(m_compileTimer->isActive()){
+                m_compileToolCall=jo_toolCall;
+                updateConversationForChatview();
+                return;
             }
-            // generate answer message
-            {
-                QJsonObject jo_message;
-                jo_message["role"]="tool";
-                jo_message["tool_call_id"]=id;
-                jo_message["name"]=name;
-                jo_message["content"]=result;
-                ja_messages.append(jo_message);
-            }
+            addToolResultMessage(jo_toolCall,result);
         }
     }
     slotSend(true); // send updated conversation to AI provider
+}
+
+void AIChatAssistant::addToolCallMessage(const QJsonObject &toolCall)
+{
+    const QJsonObject jo_call{
+        {"id",toolCall["id"].toString()},
+        {"type","function"},
+        {"function",toolCall["function"].toObject()}
+    };
+    ja_messages.append(QJsonObject{{"role","assistant"},{"tool_calls",QJsonArray{jo_call}},{"content",""}});
+}
+
+void AIChatAssistant::addToolResultMessage(const QJsonObject &toolCall, const QString &result)
+{
+    ja_messages.append(QJsonObject{
+        {"role","tool"},
+        {"tool_call_id",toolCall["id"].toString()},
+        {"name",toolCall["function"].toObject()["name"].toString()},
+        {"content",result}
+    });
 }
 
 void AIChatAssistant::addMessage(const QString &text, Sender sender)
@@ -1683,16 +1702,86 @@ QString AIChatAssistant::tfReplaceSelectedText(const QString arg) const
 }
 /*!
  * \brief compile current file
+ * Starts the compilation, the tool result is provided by slotCheckCompile when it has finished.
  * \param arg
- * \return
+ * \return error message, empty if the compilation has been started
  */
-QString AIChatAssistant::tfCompileFile(const QString arg) const
+QString AIChatAssistant::tfCompileFile(const QString arg)
 {
-    bool ok=txsInstance->runCommand("txs:///compile");
-    if(!ok){
+    const QDateTime logTime=QFileInfo(txsInstance->findLogFile()).lastModified();
+    if(!txsInstance->runCommand("txs:///compile")){
         return "operation:failed. Could not compile current file";
     }
-    return "operation:success. Compiling current file";
+    m_logTimeBeforeCompile=logTime;
+    m_compileTimer->start();
+    return QString();
+}
+/*!
+ * \brief report the result of the compilation to the AI provider once it has finished
+ * Polling is used as not every aborted build emits a signal.
+ */
+void AIChatAssistant::slotCheckCompile()
+{
+    if(txsInstance->buildManager.busyRunningCommands()) return;
+    m_compileTimer->stop();
+
+    QString result="operation:failed. No log file available";
+    // loadLog shows a message box if there is no file to compile, e.g. all documents have been closed
+    const QString compileFileName=txsInstance->documents.getTemporaryCompileFileName();
+    if(!compileFileName.isEmpty() && txsInstance->loadLog()){
+        LatexLogModel *model=txsInstance->outputView->getLogWidget()->getLogModel();
+        QList<LatexLogEntry> entries;
+        for(int i=0;i<model->count();++i){
+            entries<<model->at(i);
+        }
+        const bool logUpdated=QFileInfo(txsInstance->findLogFile()).lastModified()!=m_logTimeBeforeCompile;
+        result=compileReport(entries,QFileInfo(compileFileName).absolutePath(),logUpdated);
+    }
+    addToolResultMessage(m_compileToolCall,result);
+    updateConversationForChatview();
+    processPendingToolCalls();
+}
+/*!
+ * \brief summarize errors and warnings of a compilation for the LLM, bad boxes are left out
+ * \param entries log entries
+ * \param baseDir file names are given relative to this directory
+ * \param logUpdated false if the compilation has not written the log file
+ */
+QString AIChatAssistant::compileReport(const QList<LatexLogEntry> &entries, const QString &baseDir, bool logUpdated)
+{
+    const int maxEntries=50;
+    QStringList errors,warnings;
+    for(const LatexLogEntry &entry:entries){
+        if(entry.type!=LT_ERROR && entry.type!=LT_WARNING) continue;
+        QString location;
+        if(!entry.file.isEmpty()){
+            location=QDir(baseDir).relativeFilePath(entry.file);
+        }
+        if(entry.oldline>0){
+            // 0-based like the editing tools
+            location+=QString(" line %1").arg(entry.oldline-1);
+        }
+        const bool isError=entry.type==LT_ERROR;
+        (isError ? errors : warnings)<<QString("%1: %2: %3").arg(isError ? "error" : "warning",location.trimmed(),entry.message.simplified());
+    }
+
+    QString status;
+    if(!logUpdated){
+        status="operation:unknown. The log file was not updated by this compilation, the messages may be outdated.";
+    }else if(!errors.isEmpty()){
+        status="operation:failed. Compilation has errors.";
+    }else{
+        status="operation:success. Compilation finished.";
+    }
+    QStringList report{status+QString(" %1 error(s), %2 warning(s)").arg(errors.size()).arg(warnings.size())};
+    const QStringList messages=errors+warnings;
+    if(!messages.isEmpty()){
+        report<<"Line numbers are 0-based."<<messages.mid(0,maxEntries);
+    }
+    if(messages.size()>maxEntries){
+        report<<QString("%1 more message(s) omitted, see get_log.").arg(messages.size()-maxEntries);
+    }
+    return report.join('\n');
 }
 
 /*!
@@ -1768,7 +1857,7 @@ void AIChatAssistant::registerToolFunctions()
     m_toolFunctions<<ToolFunction{"find_regexp","Find regular expression in current document and return first position (line,column,length) after the current cursor position. The result is also selected with the current cursor. Submatches are also returned","*text:search text that contains a regular expression\nwithinCurrentSelection:true is search is limited to current selected text",[this](QString input) { return this->tfFindText(input,true); }};
     m_toolFunctions<<ToolFunction{"replace_selected_text","Replace selected text with given text. If no text is selected, insert given text at current cursor position","*text:text to replace with",[this](QString input) { return this->tfReplaceSelectedText(input); }};
     // compile and log read
-    m_toolFunctions<<ToolFunction{"compile","Compile the current LaTeX file","",[this](QString input) { return this->tfCompileFile(); }};
+    m_toolFunctions<<ToolFunction{"compile","Compile the current LaTeX file, wait until it has finished and return errors and warnings. Line numbers are 0-based.","",[this](QString input) { return this->tfCompileFile(); }};
     m_toolFunctions<<ToolFunction{"get_log","Get the log of the last LaTeX compilation of the current file.","",[this](QString input) { return this->tfGetLog(); }};
 }
 /*!
