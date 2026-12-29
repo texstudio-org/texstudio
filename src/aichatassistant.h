@@ -25,6 +25,9 @@ public:
     void executeQuery();
 
     static QString streamDeltaText(const std::string &eventData);
+    static QJsonObject fromAnthropicContent(const QJsonArray &content);
+    static QJsonArray openAIMessages(const QJsonArray &messages);
+    static QJsonArray anthropicMessages(const QJsonArray &messages);
 
     // tool functions working on a given editor, arg is the JSON argument object of the tool call
     static QString tfGetText(QEditor *ed, const QString &arg);
@@ -72,6 +75,7 @@ protected:
 
     QString m_response;
     QMap<int,QJsonObject> m_streamToolCalls; // tool calls assembled from streamed deltas
+    QMap<int,QJsonObject> m_streamContent; // content blocks assembled from streamed deltas (anthropic format)
     QString m_conversationFileName;
 
     QJsonArray ja_messages;
@@ -90,6 +94,7 @@ protected:
     QJsonArray makeFunctionsJsonArray(bool opanAIFormat=true) const;
     void handleToolCall(QJsonObject jo);
     void collectStreamToolCalls(const std::string &eventData);
+    QJsonArray streamedContent() const;
 
     void addMessage (const QString &text, Sender sender);
     void insertTextAtCursor(const QString &text);
