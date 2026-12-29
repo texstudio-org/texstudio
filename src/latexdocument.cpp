@@ -1127,6 +1127,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
         if((*docStructureIter)->getLineHandle()==dlh){
             delete *docStructureIter;
             docStructureIter=docStructure.erase(docStructureIter);
+            data.updateStructure=true;
         }else{
             break;
         }
