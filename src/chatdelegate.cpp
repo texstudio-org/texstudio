@@ -8,6 +8,7 @@
 #include <QToolTip>
 #include <QStyleOptionButton>
 #include <memory>
+#include "utilsSystem.h"
 
 namespace {
 constexpr int bubbleHorizontalMargin = 10;
@@ -16,7 +17,7 @@ constexpr int bubblePadding = 10;
 constexpr int oppositeSideMargin = 50;
 constexpr int buttonHeight = 24;
 constexpr int buttonSpacing = 4;
-constexpr int buttonWidth = 58;
+constexpr int buttonWidth = 28;
 
 bool isStatusSender(Sender sender)
 {
@@ -77,11 +78,12 @@ ChatLayout layoutFor(const QStyleOptionViewItem &option, const QString &text, Se
     return result;
 }
 
-void drawButton(QPainter *painter, const QRect &rect, const QString &text)
+void drawButton(QPainter *painter, const QRect &rect, const QIcon &icon)
 {
     QStyleOptionButton button;
     button.rect = rect;
-    button.text = text;
+    button.icon = icon;
+    button.iconSize = QSize(16, 16);
     button.state = QStyle::State_Enabled | QStyle::State_Raised;
     QApplication::style()->drawControl(QStyle::CE_PushButton, &button, painter);
 }
@@ -134,8 +136,8 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option,
 
     if (!isStatusSender(sender)) {
         painter->save();
-        drawButton(painter, layout.copyButtonRect, "📋");
-        drawButton(painter, layout.insertButtonRect, "📝");
+        drawButton(painter, layout.copyButtonRect, getRealIcon("edit-copy"));
+        drawButton(painter, layout.insertButtonRect, getRealIcon("download"));
         painter->restore();
     }
 }
