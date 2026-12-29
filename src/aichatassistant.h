@@ -25,6 +25,9 @@ public:
     void executeQuery();
 
     static QString streamDeltaText(const std::string &eventData);
+    static QString toolCallText(const QString &name, const QString &arguments, const QString &result);
+    static void setStreamedAnswer(QJsonArray &messages, const QString &answer);
+    static void removeStoppedTurn(QJsonArray &messages, const QString &stopNote);
     static QJsonObject fromAnthropicContent(const QJsonArray &content);
     static QJsonArray openAIMessages(const QJsonArray &messages);
     static QJsonArray anthropicMessages(const QJsonArray &messages);
@@ -48,6 +51,7 @@ private slots:
     void slotOptions();
     void slotSearch();
     void slotUpdateResults();
+    void slotAnimateWorking();
     void onRequestError(QNetworkReply::NetworkError code);
     void onRequestCompleted(QNetworkReply *nreply);
     void onTreeViewClicked(const QModelIndex &index);
@@ -83,6 +87,9 @@ protected:
     QTimer *m_timer = nullptr;
     llm::SseParser m_sse; // carries partial SSE lines/events between reads
 
+    QTimer *m_workingTimer = nullptr; // active while a query is being processed
+    int m_workingFrame = 0;
+
     ConfigManager *config;
 
     QNetworkAccessManager *networkManager;
@@ -90,6 +97,11 @@ protected:
     void writeToFile(QString filename, QString content);
     QString makeJsonDoc() const;
     void updateConversationForChatview();
+    void setWorking(bool working);
+    QString workingText() const;
+    void abortRequest();
+    void deleteStreamTimer();
+    void resetSendButton();
     void updateStreamedConversation(const QByteArray &data, bool endOfStream);
     QJsonArray makeFunctionsJsonArray(bool opanAIFormat=true) const;
     void handleToolCall(QJsonObject jo);

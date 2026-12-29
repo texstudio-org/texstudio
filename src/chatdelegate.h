@@ -2,7 +2,8 @@
 #define Header_ChatDelegate
 #include <QStyledItemDelegate>
 
-enum class Sender { Me, Them, Error };
+// Tool (executed tool call) and Working (busy indicator) are plain status bubbles without buttons
+enum class Sender { Me, Them, Error, Tool, Working };
 
 struct Message {
     QString text;

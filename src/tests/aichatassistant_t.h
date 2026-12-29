@@ -53,6 +53,40 @@ private slots:
 		QEQUAL(result,text);
 	}
 
+	void toolCallText() {
+		QEQUAL(AIChatAssistant::toolCallText("get_filename", "{}", ""), "🔧 get_filename()");
+		QEQUAL(AIChatAssistant::toolCallText("get_text", "{\"startLine\":1}", "a\nb"), "🔧 get_text({\"startLine\":1}) → a b");
+		const QString longText(200, 'x');
+		QEQUAL(AIChatAssistant::toolCallText("insert", longText, longText),
+		       "🔧 insert(" + longText.left(60) + "…) → " + longText.left(80) + "…");
+	}
+
+	void streamedAnswerAndStop() {
+		const QJsonObject user{{"role","user"},{"content","q"}};
+		const QJsonObject call{{"role","assistant"},{"content",""},{"tool_calls",QJsonArray{QJsonObject{{"id","1"}}}}};
+		const QJsonObject result{{"role","tool"},{"tool_call_id","1"},{"content","r"}};
+
+		QJsonArray messages{user,call,result};
+		AIChatAssistant::setStreamedAnswer(messages,"");
+		QVERIFY(messages.size()==3);
+		AIChatAssistant::setStreamedAnswer(messages,"Hel");
+		AIChatAssistant::setStreamedAnswer(messages,"Hello");
+		QVERIFY(messages.size()==4);
+		QCOMPARE(messages[2].toObject(),result);
+		QEQUAL(messages[3].toObject()["content"].toString(),"Hello");
+
+		// stop after a tool call: keep the call, close the turn
+		AIChatAssistant::removeStoppedTurn(messages,"stopped");
+		QVERIFY(messages.size()==4);
+		QEQUAL(messages[3].toObject()["content"].toString(),"stopped");
+
+		// stop before any tool call: drop partial answer and question
+		messages=QJsonArray{user};
+		AIChatAssistant::setStreamedAnswer(messages,"Hel");
+		AIChatAssistant::removeStoppedTurn(messages,"stopped");
+		QVERIFY(messages.isEmpty());
+	}
+
     void editTools() {
 		QEditor editor(nullptr);
 		editor.setText("one\ntwo two\nthree", false);

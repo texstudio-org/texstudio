@@ -12932,7 +12932,7 @@ void Texstudio::toggleDocks(bool visible)
 #if QT_VERSION >= 0x060900
         if(dw->dockLocation()!=Qt::LeftDockWidgetArea) continue;
 #else
-        if(dw->objectName()!="aiChatDockWidget") continue;
+        if(dw->objectName()=="aiChat") continue;
 #endif
         if(hiddenDocks.contains(dw->objectName())){
             dw->setVisible(false);
@@ -12969,7 +12969,7 @@ void Texstudio::toggleAIDocks(bool visible)
 #if QT_VERSION >= 0x060900
         if(dw->dockLocation()!=Qt::RightDockWidgetArea) continue;
 #else
-        if(dw->objectName()!="aiChatDockWidget") continue;
+        if(dw->objectName()!="aiChat") continue;
 #endif
         if(hiddenDocks.contains(dw->objectName())){
             dw->setVisible(false);
