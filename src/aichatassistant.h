@@ -9,6 +9,7 @@
 #include <QJsonObject>
 #include <QMap>
 #include "chatdelegate.h"
+#include "latexoutputfilter.h"
 #include "llm/llm_stream.hpp"
 
 class QEditor;
@@ -31,6 +32,7 @@ public:
     static QJsonObject fromAnthropicContent(const QJsonArray &content);
     static QJsonArray openAIMessages(const QJsonArray &messages);
     static QJsonArray anthropicMessages(const QJsonArray &messages);
+    static QString compileReport(const QList<LatexLogEntry> &entries, const QString &baseDir, bool logUpdated);
 
     // tool functions working on a given editor, arg is the JSON argument object of the tool call
     static QString tfGetText(QEditor *ed, const QString &arg);
@@ -52,6 +54,7 @@ private slots:
     void slotSearch();
     void slotUpdateResults();
     void slotAnimateWorking();
+    void slotCheckCompile();
     void onRequestError(QNetworkReply::NetworkError code);
     void onRequestCompleted(QNetworkReply *nreply);
     void onTreeViewClicked(const QModelIndex &index);
@@ -90,6 +93,11 @@ protected:
     QTimer *m_workingTimer = nullptr; // active while a query is being processed
     int m_workingFrame = 0;
 
+    QList<QJsonObject> m_pendingToolCalls; // tool calls of the last answer which are not yet executed
+    QTimer *m_compileTimer = nullptr; // active while a tool call waits for the compilation to finish
+    QJsonObject m_compileToolCall;
+    QDateTime m_logTimeBeforeCompile;
+
     ConfigManager *config;
 
     QNetworkAccessManager *networkManager;
@@ -105,6 +113,8 @@ protected:
     void updateStreamedConversation(const QByteArray &data, bool endOfStream);
     QJsonArray makeFunctionsJsonArray(bool opanAIFormat=true) const;
     void handleToolCall(QJsonObject jo);
+    void processPendingToolCalls();
+    void addToolResultMessage(const QJsonObject &toolCall, const QString &result);
     void collectStreamToolCalls(const std::string &eventData);
     QJsonArray streamedContent() const;
 
@@ -124,7 +134,7 @@ protected:
     QString tfFindText(const QString arg,bool regExp=false) const;
     QString tfReplaceSelectedText(const QString arg) const;
 
-    QString tfCompileFile(const QString arg=QString()) const;
+    QString tfCompileFile(const QString arg=QString());
 
     static QMap<QString,int> retrieveToolArguments(const QString &parameter);
     static QMap<QString,QString> retrieveToolArgumentsString(const QString &parameter);
