@@ -156,6 +156,10 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
 
     networkManager = new QNetworkAccessManager();
 
+    m_workingTimer=new QTimer(this);
+    m_workingTimer->setInterval(400);
+    connect(m_workingTimer,&QTimer::timeout,this,&AIChatAssistant::slotAnimateWorking);
+
     // register AI tool functions
     registerToolFunctions();
 
@@ -192,6 +196,7 @@ void AIChatAssistant::setQueryText(const QString &text)
  */
 void AIChatAssistant::clearConversation()
 {
+    abortRequest();
     ja_messages=QJsonArray();
     const QString fileName=QDateTime::currentDateTime().toString("yyyyMMddHHmmss")+"_conversation.json";
     m_conversationFileName=config->configBaseDir+"/ai_conversation/"+fileName;
@@ -220,22 +225,23 @@ void AIChatAssistant::slotSend(bool fromToolCall)
         //disabled
         // TODO
         qDebug()<<"AI provider disabled. Please activate in options.";
+        if(fromToolCall){
+            // disabled while a tool call was pending, nothing will follow
+            setWorking(false);
+            resetSendButton();
+        }
         return;
     }
     if(m_reply){
         // if reply is active, stop it
-        m_reply->abort();
-        if(m_reply)
-            m_reply->deleteLater();
-        m_reply=nullptr;
-        m_actSend->setToolTip(tr("Send Query to AI provider"));
-        m_actSend->setIcon(getRealIcon("document-send"));
-        // remove last message from conversation
-        ja_messages.removeLast();
+        abortRequest();
+        removeStoppedTurn(ja_messages,tr("Query stopped."));
+        updateConversationForChatview();
         return;
     }
     QString question=leEntry->toPlainText();
-    if(question.isEmpty()){
+    // a tool call needs to be answered even if the entry has been cleared meanwhile
+    if(question.isEmpty() && !fromToolCall){
         return;
     }
     if(!networkManager){
@@ -245,7 +251,6 @@ void AIChatAssistant::slotSend(bool fromToolCall)
     // clear previous response
     m_response.clear();
     m_streamToolCalls.clear();
-    chatmodel->clear(); // for now, show contain history
     // add question to treeWidget
     // TODO !
 
@@ -355,7 +360,8 @@ void AIChatAssistant::slotSend(bool fromToolCall)
         request.setRawHeader("Authorization", QString("Bearer %1").arg(config->ai_apikey).toUtf8());
         m_reply = networkManager->post(request,data.toUtf8());
     }
-    connect(networkManager, &QNetworkAccessManager::finished, this, &AIChatAssistant::onRequestCompleted);
+    QNetworkReply *reply=m_reply;
+    connect(reply, &QNetworkReply::finished, this, [this,reply](){ onRequestCompleted(reply); });
 #if QT_VERSION_MAJOR<6
     connect(m_reply, SIGNAL(error(QNetworkReply::NetworkError)), this, SLOT(onRequestError(QNetworkReply::NetworkError)));
 #else
@@ -367,6 +373,9 @@ void AIChatAssistant::slotSend(bool fromToolCall)
     if(m_timer){
         m_timer->start();
     }
+    // show query and busy indicator right away
+    setWorking(true);
+    updateConversationForChatview();
 }
 /*!
  * \brief insert response
@@ -637,18 +646,79 @@ void AIChatAssistant::onRequestError(QNetworkReply::NetworkError code)
     if(m_reply){
         qDebug()<<m_reply->errorString();
 
+        setWorking(false);
         // present error in textBrowser
         addMessage(QString("Error: "+m_reply->errorString()),Sender::Error);
 
-        m_actSend->setToolTip(tr("Send Query to AI provider"));
-        m_actSend->setIcon(getRealIcon("document-send"));
+        resetSendButton();
         m_reply->deleteLater();
     }
     m_reply=nullptr;
+    deleteStreamTimer();
+}
+/*!
+ * \brief stop a running request without any further processing of its reply
+ */
+void AIChatAssistant::abortRequest()
+{
+    deleteStreamTimer();
+    if(m_reply){
+        m_reply->disconnect(this); // abort() emits signals synchronously
+        m_reply->abort();
+        m_reply->deleteLater();
+        m_reply=nullptr;
+    }
+    setWorking(false);
+    resetSendButton();
+}
+
+void AIChatAssistant::deleteStreamTimer()
+{
     if(m_timer){
         m_timer->stop();
         delete m_timer;
         m_timer=nullptr;
+    }
+}
+
+void AIChatAssistant::resetSendButton()
+{
+    m_actSend->setToolTip(tr("Send Query to AI provider"));
+    m_actSend->setIcon(getRealIcon("document-send"));
+}
+/*!
+ * \brief show/hide the animated "is working" item at the end of the chat view
+ */
+void AIChatAssistant::setWorking(bool working)
+{
+    if(working){
+        if(!m_workingTimer->isActive()){
+            m_workingFrame=0;
+            m_workingTimer->start();
+        }
+        return;
+    }
+    m_workingTimer->stop();
+    for(int row=chatmodel->rowCount()-1;row>=0;--row){
+        if(chatmodel->item(row)->data(Qt::UserRole).toInt()==static_cast<int>(Sender::Working)){
+            chatmodel->removeRow(row);
+        }
+    }
+}
+
+QString AIChatAssistant::workingText() const
+{
+    QStringList dots{"○","○","○"};
+    dots[m_workingFrame%dots.size()]="●";
+    return dots.join(' ');
+}
+
+void AIChatAssistant::slotAnimateWorking()
+{
+    ++m_workingFrame;
+    QStandardItem *item=chatmodel->item(chatmodel->rowCount()-1);
+    if(item && item->data(Qt::UserRole).toInt()==static_cast<int>(Sender::Working)){
+        item->setText(workingText());
     }
 }
 /*!
@@ -656,15 +726,10 @@ void AIChatAssistant::onRequestError(QNetworkReply::NetworkError code)
  */
 void AIChatAssistant::onRequestCompleted(QNetworkReply *nreply)
 {
-    if(m_timer){
-        m_timer->stop();
-        delete m_timer;
-        m_timer=nullptr;
-    }
+    deleteStreamTimer();
     if (!nreply || nreply->error() != QNetworkReply::NoError) return;
     QByteArray data=nreply->readAll();
     const bool isStream=nreply->header(QNetworkRequest::ContentTypeHeader).toString().startsWith("text/event-stream");
-    if(data.isEmpty() && !isStream) return; // work-around, seems to happen with mistral during multiple tool calls
     if(isStream){
         // data may be empty as slotUpdateResults has already read everything, still the stream needs to be finished
         updateStreamedConversation(data,true);
@@ -729,8 +794,8 @@ void AIChatAssistant::onRequestCompleted(QNetworkReply *nreply)
     }
     nreply->deleteLater();
     m_reply=nullptr;
-    m_actSend->setToolTip(tr("Send Query to AI provider"));
-    m_actSend->setIcon(getRealIcon("document-send"));
+    setWorking(false);
+    resetSendButton();
     // update record of conversation
     if(config->ai_recordConversation){
         QString conv=makeJsonDoc();
@@ -743,6 +808,7 @@ void AIChatAssistant::onRequestCompleted(QNetworkReply *nreply)
  */
 void AIChatAssistant::onTreeViewClicked(const QModelIndex &index)
 {
+    abortRequest();
     AIQueryStorageModel *model=dynamic_cast<AIQueryStorageModel *>(treeView->model());
     QString filename=model->getFileName(index);
     QFile file(filename);
@@ -851,12 +917,76 @@ void AIChatAssistant::updateConversationForChatview()
         if(role=="user"){
             addMessage(cnt,Sender::Me);
         }else if(role=="assistant"){
-            if(obj["content"].toString().isEmpty()) continue;
-            if(!obj.contains("tool_calls") || obj["tool_calls"].toArray().isEmpty()){
-                // only normal answers
+            if(!cnt.isEmpty()){
                 addMessage(cnt,Sender::Them);
             }
+            const QJsonArray ja_toolCalls=obj["tool_calls"].toArray();
+            for(const QJsonValue &v:ja_toolCalls){
+                const QJsonObject call=v.toObject();
+                // ids may repeat within a conversation, so take the first matching result following the call
+                QString result;
+                for(auto res=it+1;res!=ja_messages.end();++res){
+                    const QJsonObject message=(*res).toObject();
+                    if(message["role"]=="tool" && message["tool_call_id"]==call["id"]){
+                        result=message["content"].toString();
+                        break;
+                    }
+                }
+                const QJsonObject function=call["function"].toObject();
+                addMessage(toolCallText(function["name"].toString(),function["arguments"].toString(),result),Sender::Tool);
+            }
         }
+    }
+    if(m_workingTimer->isActive()){
+        addMessage(workingText(),Sender::Working);
+    }
+}
+/*!
+ * \brief compact one line representation of a tool call
+ */
+QString AIChatAssistant::toolCallText(const QString &name, const QString &arguments, const QString &result)
+{
+    auto shorten=[](const QString &text,int maxLength){
+        const QString line=text.simplified();
+        return line.length()>maxLength ? line.left(maxLength)+"…" : line;
+    };
+    QString args=arguments.trimmed();
+    if(args=="{}") args.clear();
+    QString line=QString("🔧 %1(%2)").arg(name,shorten(args,60));
+    if(!result.isEmpty()){
+        line+=" → "+shorten(result,80);
+    }
+    return line;
+}
+/*!
+ * \brief add or update the answer which is currently being streamed
+ * Only a previous partial answer is replaced, questions and tool calls/results are kept.
+ */
+void AIChatAssistant::setStreamedAnswer(QJsonArray &messages, const QString &answer)
+{
+    if(answer.isEmpty()) return;
+    const QJsonObject last=messages.isEmpty() ? QJsonObject() : messages.last().toObject();
+    if(last["role"]=="assistant" && !last.contains("tool_calls")){
+        messages.removeLast();
+    }
+    messages.append(QJsonObject{{"role","assistant"},{"content",answer}});
+}
+/*!
+ * \brief bring the conversation into a consistent state after the user stopped a query
+ * The unanswered question is removed. Executed tool calls are kept, as they may have changed the document.
+ */
+void AIChatAssistant::removeStoppedTurn(QJsonArray &messages, const QString &stopNote)
+{
+    auto lastMessage=[&messages](){
+        return messages.isEmpty() ? QJsonObject() : messages.last().toObject();
+    };
+    if(lastMessage()["role"]=="assistant" && !lastMessage().contains("tool_calls")){
+        messages.removeLast(); // partially streamed answer
+    }
+    if(lastMessage()["role"]=="user"){
+        messages.removeLast();
+    }else if(lastMessage()["role"]=="tool"){
+        messages.append(QJsonObject{{"role","assistant"},{"content",stopNote}});
     }
 }
 /*!
@@ -878,17 +1008,7 @@ void AIChatAssistant::updateStreamedConversation(const QByteArray &data, bool en
     if(!m_streamToolCalls.isEmpty() && m_response.isEmpty()){
         return; // pure tool call, handled when the stream has finished
     }
-    // check if last message is a question
-    // add a new message to conversation
-    QJsonObject ja_message=ja_messages.last().toObject();
-    if(ja_message["role"]=="user"){
-        ja_message=QJsonObject();
-    }else{
-        ja_messages.removeLast();
-    }
-    ja_message["role"]="assistant";
-    ja_message["content"]=m_response;
-    ja_messages.append(ja_message);
+    setStreamedAnswer(ja_messages,m_response);
     updateConversationForChatview();
 }
 /*!

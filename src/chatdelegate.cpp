@@ -7,6 +7,23 @@
 #include <QToolTip>
 #include <QAbstractTextDocumentLayout>
 
+namespace {
+bool isStatusSender(Sender sender)
+{
+    return sender==Sender::Tool || sender==Sender::Working;
+}
+
+void setDocumentText(QTextDocument &doc, const QString &text, Sender sender)
+{
+    // tool arguments/results must not be interpreted as markdown
+    if(isStatusSender(sender)){
+        doc.setPlainText(text);
+    }else{
+        doc.setMarkdown(text);
+    }
+}
+}
+
 void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     QString text = index.data(Qt::DisplayRole).toString();
@@ -20,7 +37,7 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     // Calculate bubble size based on text
     QRect bubbleRect = option.rect.adjusted(10, 5, -10, -5);
     QTextDocument doc;
-    doc.setMarkdown(text);
+    setDocumentText(doc,text,sender);
     doc.setTextWidth(bubbleRect.width() - margin);
 
     int pos1=index.data(Qt::UserRole+1).toInt();
@@ -39,7 +56,7 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     int height = doc.size().height() + (padding * 2);
 
     bubbleRect.setWidth(width);
-    bubbleRect.setHeight(height+buttonSize+2); // Extra space for "Copy" button
+    bubbleRect.setHeight(isStatusSender(sender) ? height : height+buttonSize+2); // Extra space for "Copy" button
 
     // Positioning: Right for "Me", Left for "Them"
     if (sender == Sender::Me) {
@@ -59,6 +76,10 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
                 painter->setBrush(QColor(0xe9e9eb)); // Light Gray
             }
             painter->setPen(Qt::NoPen);
+        } else if (isStatusSender(sender)) {
+            bubbleRect.moveLeft(option.rect.left()+margin);
+            painter->setBrush(darkMode ? QColor(Qt::gray) : QColor(0xf5f5f5));
+            painter->setPen(Qt::NoPen);
         } else {
             // error
             bubbleRect.moveLeft(option.rect.left());
@@ -76,6 +97,7 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     painter->translate(textRect.topLeft());
     doc.drawContents(painter, QRect(0, 0, textRect.width(), textRect.height()));
     painter->restore();
+    if(isStatusSender(sender)) return;
     painter->save();
     // Draw the "Copy" button
 
@@ -105,14 +127,19 @@ void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
 
 QSize ChatDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
     // Essential to prevent bubbles from overlapping
+    const Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
     QTextDocument doc;
-    doc.setMarkdown(index.data(Qt::DisplayRole).toString());
+    setDocumentText(doc,index.data(Qt::DisplayRole).toString(),sender);
     doc.setTextWidth(option.rect.width() - 2*padding - margin); // Account for margins
     qreal width = doc.idealWidth() + 2*padding;
-    return QSize(width, doc.size().height()+2*padding+40); // Extra space for "Copy" button
+    const int extra = isStatusSender(sender) ? 10 : 40; // Extra space for "Copy" button
+    return QSize(width, doc.size().height()+2*padding+extra);
 }
 
 bool ChatDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index){
+    if (isStatusSender(static_cast<Sender>(index.data(Qt::UserRole).toInt()))) {
+        return true; // no buttons, no selection
+    }
     if (event->type() == QEvent::MouseButtonDblClick) {
         return true; // don't do anything
     }
@@ -189,6 +216,9 @@ bool ChatDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const Q
 
 bool ChatDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &index){
     if (!event || !view) {
+        return false;
+    }
+    if (isStatusSender(static_cast<Sender>(index.data(Qt::UserRole).toInt()))) {
         return false;
     }
 
