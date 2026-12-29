@@ -552,7 +552,9 @@ void AIChatAssistant::slotCopyText()
             QTextCursor cursor(&doc);
             cursor.setPosition(pos1);
             cursor.setPosition(pos2,QTextCursor::KeepAnchor);
-            QApplication::clipboard()->setText(cursor.selectedText());
+            QString txt=cursor.selectedText();
+            txt.replace(QChar::ParagraphSeparator,"\n");
+            QApplication::clipboard()->setText(txt);
         }
     }
 }
