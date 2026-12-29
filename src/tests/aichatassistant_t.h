@@ -122,6 +122,24 @@ private slots:
 		QEQUAL(content(), "one\ntwo two\nthree");
 		QVERIFY(AIChatAssistant::tfUndo(&editor, "").startsWith("operation:failed"));
 	}
+
+	void compileReport() {
+		QList<LatexLogEntry> entries;
+		entries << LatexLogEntry("/doc/main.tex", LT_WARNING, 3, 1, "Reference undefined")
+		        << LatexLogEntry("/doc/main.tex", LT_BADBOX, 4, 2, "Overfull")
+		        << LatexLogEntry("/doc/sub/a.tex", LT_ERROR, 1, 3, "Undefined control sequence");
+		QEQUAL(AIChatAssistant::compileReport(entries, "/doc", true),
+		       "operation:failed. Compilation has errors. 1 error(s), 1 warning(s)\nLine numbers are 0-based.\n"
+		       "error: sub/a.tex line 0: Undefined control sequence\nwarning: main.tex line 2: Reference undefined");
+		QEQUAL(AIChatAssistant::compileReport({}, "/doc", true), "operation:success. Compilation finished. 0 error(s), 0 warning(s)");
+		QVERIFY(AIChatAssistant::compileReport(entries, "/doc", false).startsWith("operation:unknown"));
+
+		entries.clear();
+		for (int i = 0; i < 52; i++) entries << LatexLogEntry("/doc/main.tex", LT_WARNING, 1, i, "w");
+		const QString report = AIChatAssistant::compileReport(entries, "/doc", true);
+		QCOMPARE(report.count("warning: "), 50);
+		QVERIFY(report.endsWith("2 more message(s) omitted, see get_log."));
+	}
 };
 
 #endif // QT_NO_DEBUG
