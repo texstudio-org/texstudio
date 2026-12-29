@@ -8,6 +8,7 @@
 #include <QToolTip>
 #include <QStyleOptionButton>
 #include <memory>
+#include <qmath.h>
 #include "utilsSystem.h"
 
 namespace {
