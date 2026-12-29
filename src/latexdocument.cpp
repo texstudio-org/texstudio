@@ -223,11 +223,10 @@ void LatexDocument::initClearStructure()
         line(i).setFlag(QDocumentLine::argumentsParsed,false);
     }
 
-
-    emit structureUpdated();
-
     qDeleteAll(docStructure);
     docStructure.clear();
+
+    emit structureUpdated();
 }
 /*! rebuild structure view completely
  *  /note very expensive call

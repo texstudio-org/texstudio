@@ -13123,6 +13123,11 @@ void Texstudio::updateTOCs(){
     if(mDisableTOCupdates) return; // skip TOC update during multi file load /session restore
     updateTOC();
     updateStructureLocally();
+    // the update may come from a document in the background, e.g. after an external change
+    LatexDocument *doc = qobject_cast<LatexDocument *>(sender());
+    if(doc && doc != documents.getCurrentDocument() && documents.documents.contains(doc) && !configManager.structureShowSingleDoc){
+        updateStructureLocally(false, doc);
+    }
 }
 
 /*!
