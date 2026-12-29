@@ -1,294 +1,265 @@
 #include "chatdelegate.h"
+#include <QAbstractTextDocumentLayout>
 #include <QApplication>
 #include <QClipboard>
 #include <QPainter>
-#include <QTextDocument>
 #include <QTextCursor>
+#include <QTextDocument>
 #include <QToolTip>
-#include <QAbstractTextDocumentLayout>
+#include <QStyleOptionButton>
+#include <memory>
 
 namespace {
+constexpr int bubbleHorizontalMargin = 10;
+constexpr int bubbleVerticalMargin = 5;
+constexpr int bubblePadding = 10;
+constexpr int oppositeSideMargin = 50;
+constexpr int buttonHeight = 24;
+constexpr int buttonSpacing = 4;
+constexpr int buttonWidth = 58;
+
 bool isStatusSender(Sender sender)
 {
-    return sender==Sender::Tool || sender==Sender::Working;
+    return sender == Sender::Tool || sender == Sender::Working;
 }
 
 void setDocumentText(QTextDocument &doc, const QString &text, Sender sender)
 {
-    // tool arguments/results must not be interpreted as markdown
-    if(isStatusSender(sender)){
+    // Tool arguments/results must not be interpreted as markdown.
+    if (isStatusSender(sender)) {
         doc.setPlainText(text);
-    }else{
+    } else {
         doc.setMarkdown(text);
     }
 }
+
+struct ChatLayout {
+    QRect bubbleRect;
+    QRect textRect;
+    QRect copyButtonRect;
+    QRect insertButtonRect;
+    std::unique_ptr<QTextDocument> document;
+};
+
+ChatLayout layoutFor(const QStyleOptionViewItem &option, const QString &text, Sender sender)
+{
+    ChatLayout result;
+    result.document = std::make_unique<QTextDocument>();
+    result.bubbleRect = option.rect.adjusted(
+        bubbleHorizontalMargin, bubbleVerticalMargin,
+        -bubbleHorizontalMargin, -bubbleVerticalMargin);
+    setDocumentText(*result.document, text, sender);
+    result.document->setTextWidth(qMax(0, result.bubbleRect.width()
+                                          - oppositeSideMargin - 2 * bubblePadding));
+
+    const int buttonAreaHeight = buttonHeight + buttonSpacing;
+    const int contentWidth = qCeil(result.document->idealWidth()) + 2 * bubblePadding;
+    const int minimumButtonWidth = 2 * bubblePadding + 2 * buttonWidth + buttonSpacing;
+    const int bubbleWidth = qMin(
+        result.bubbleRect.width(),
+        qMax(contentWidth, isStatusSender(sender) ? 0 : minimumButtonWidth));
+    const int contentHeight = qCeil(result.document->size().height()) + 2 * bubblePadding;
+    result.bubbleRect.setWidth(bubbleWidth);
+    result.bubbleRect.setHeight(contentHeight
+                                + (isStatusSender(sender) ? 0 : buttonAreaHeight));
+    result.bubbleRect.moveLeft(sender == Sender::Me || sender == Sender::Error
+                                   ? option.rect.left()
+                                   : option.rect.left() + oppositeSideMargin);
+
+    result.textRect = result.bubbleRect.adjusted(
+        bubblePadding, bubblePadding, -bubblePadding, -bubblePadding);
+    if (!isStatusSender(sender)) {
+        const int buttonTop = result.bubbleRect.bottom() - bubblePadding - buttonHeight;
+        result.copyButtonRect = QRect(
+            result.bubbleRect.left() + bubblePadding, buttonTop, buttonWidth, buttonHeight);
+        result.insertButtonRect = result.copyButtonRect.translated(buttonWidth + buttonSpacing, 0);
+    }
+    return result;
 }
 
-void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+void drawButton(QPainter *painter, const QRect &rect, const QString &text)
 {
-    QString text = index.data(Qt::DisplayRole).toString();
-    Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
+    QStyleOptionButton button;
+    button.rect = rect;
+    button.text = text;
+    button.state = QStyle::State_Enabled | QStyle::State_Raised;
+    QApplication::style()->drawControl(QStyle::CE_PushButton, &button, painter);
+}
+}
+
+void ChatDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option,
+                         const QModelIndex &index) const
+{
+    const QString text = index.data(Qt::DisplayRole).toString();
+    const Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
+    ChatLayout layout = layoutFor(option, text, sender);
 
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing);
 
-    const int buttonSize = 20;
-
-    // Calculate bubble size based on text
-    QRect bubbleRect = option.rect.adjusted(10, 5, -10, -5);
-    QTextDocument doc;
-    setDocumentText(doc,text,sender);
-    doc.setTextWidth(bubbleRect.width() - margin);
-
-    int pos1=index.data(Qt::UserRole+1).toInt();
-    int pos2=index.data(Qt::UserRole+2).toInt();
-    if(pos1>-1 && pos2>0){
-        QTextCursor cursor(&doc);
+    const int pos1 = index.data(Qt::UserRole + 1).toInt();
+    const int pos2 = index.data(Qt::UserRole + 2).toInt();
+    if (pos1 > -1 && pos2 > 0) {
+        QTextCursor cursor(layout.document.get());
         cursor.setPosition(pos1);
-        cursor.setPosition(pos2,QTextCursor::KeepAnchor);
+        cursor.setPosition(pos2, QTextCursor::KeepAnchor);
         QTextCharFormat selectFormat = cursor.charFormat();
         selectFormat.setBackground(Qt::blue);
         selectFormat.setForeground(Qt::white);
-        cursor.setCharFormat(selectFormat); // set format for selection
+        cursor.setCharFormat(selectFormat);
     }
 
-    int width = doc.idealWidth() + (padding * 2);
-    int height = doc.size().height() + (padding * 2);
-
-    bubbleRect.setWidth(width);
-    bubbleRect.setHeight(isStatusSender(sender) ? height : height+buttonSize+2); // Extra space for "Copy" button
-
-    // Positioning: Right for "Me", Left for "Them"
     if (sender == Sender::Me) {
-        bubbleRect.moveLeft(option.rect.left());
-        if(darkMode){
-            painter->setBrush(QColor(0x0078fe)); // iMessage Blue
-        }else{
-            painter->setBrush(QColor(0xe1f5fe)); // iMessage Blue
-        }
+        painter->setBrush(darkMode ? QColor(0x0078fe) : QColor(0xe1f5fe));
+        painter->setPen(Qt::NoPen);
+    } else if (sender == Sender::Them) {
+        painter->setBrush(darkMode ? Qt::darkGray : QColor(0xe9e9eb));
+        painter->setPen(Qt::NoPen);
+    } else if (isStatusSender(sender)) {
+        painter->setBrush(darkMode ? QColor(Qt::gray) : QColor(0xf5f5f5));
         painter->setPen(Qt::NoPen);
     } else {
-        if (sender == Sender::Them) {
-            bubbleRect.moveLeft(option.rect.left()+margin);
-            if(darkMode){
-                painter->setBrush(Qt::darkGray); // Dark Gray (work-around as text color does not change)
-            }else{
-                painter->setBrush(QColor(0xe9e9eb)); // Light Gray
-            }
-            painter->setPen(Qt::NoPen);
-        } else if (isStatusSender(sender)) {
-            bubbleRect.moveLeft(option.rect.left()+margin);
-            painter->setBrush(darkMode ? QColor(Qt::gray) : QColor(0xf5f5f5));
-            painter->setPen(Qt::NoPen);
-        } else {
-            // error
-            bubbleRect.moveLeft(option.rect.left());
-            painter->setBrush(QColor(Qt::red)); // Light Red
-            painter->setPen(Qt::NoPen);
-        }
+        painter->setBrush(QColor(Qt::red));
+        painter->setPen(Qt::NoPen);
     }
 
-    // Draw the Bubble
-    painter->drawRoundedRect(bubbleRect, 15, 15);
-
-    // Draw the Text
+    painter->drawRoundedRect(layout.bubbleRect, 15, 15);
     painter->setPen(sender == Sender::Me ? Qt::white : Qt::black);
-    QRect textRect = bubbleRect.adjusted(padding, padding, -padding, -padding);
-    painter->translate(textRect.topLeft());
-    doc.drawContents(painter, QRect(0, 0, textRect.width(), textRect.height()));
-    painter->restore();
-    if(isStatusSender(sender)) return;
     painter->save();
-    // Draw the "Copy" button
-
-    QRect copyButtonRect;
-    copyButtonRect = QRect(
-        bubbleRect.left()+padding,
-        bubbleRect.bottom() - buttonSize-2,
-        buttonSize,
-        buttonSize
-        );
-
-    // Draw button background
-    painter->setBrush(QColor("#d3d3d3"));
-    painter->drawRoundedRect(copyButtonRect, 3, 3);
-
-    // Draw "Copy" icon (or text)
-    painter->setPen(Qt::black);
-    painter->drawText(copyButtonRect, Qt::AlignCenter, "📋");
-    // Draw "Insert" button
-    //painter->setBrush(m_isInsertButtonHovered && (index == m_hoveredIndex) ? QColor("#a0a0a0") : QColor("#d3d3d3"));
-    copyButtonRect.translate(buttonSize,0);
-    painter->drawRoundedRect(copyButtonRect, 3, 3);
-    painter->drawText(copyButtonRect, Qt::AlignCenter, "📝");
-
+    painter->translate(layout.textRect.topLeft());
+    layout.document->drawContents(
+        painter, QRect(0, 0, layout.textRect.width(), layout.textRect.height()));
     painter->restore();
+    painter->restore();
+
+    if (!isStatusSender(sender)) {
+        painter->save();
+        drawButton(painter, layout.copyButtonRect, "📋");
+        drawButton(painter, layout.insertButtonRect, "📝");
+        painter->restore();
+    }
 }
 
-QSize ChatDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
-    // Essential to prevent bubbles from overlapping
+QSize ChatDelegate::sizeHint(const QStyleOptionViewItem &option,
+                             const QModelIndex &index) const
+{
     const Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-    QTextDocument doc;
-    setDocumentText(doc,index.data(Qt::DisplayRole).toString(),sender);
-    doc.setTextWidth(option.rect.width() - 2*padding - margin); // Account for margins
-    qreal width = doc.idealWidth() + 2*padding;
-    const int extra = isStatusSender(sender) ? 10 : 40; // Extra space for "Copy" button
-    return QSize(width, doc.size().height()+2*padding+extra);
+    const ChatLayout layout = layoutFor(
+        option, index.data(Qt::DisplayRole).toString(), sender);
+    return QSize(option.rect.width(), layout.bubbleRect.height() + bubbleVerticalMargin);
 }
 
-bool ChatDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index){
-    if (isStatusSender(static_cast<Sender>(index.data(Qt::UserRole).toInt()))) {
-        return true; // no buttons, no selection
+bool ChatDelegate::editorEvent(QEvent *event, QAbstractItemModel *model,
+                               const QStyleOptionViewItem &option,
+                               const QModelIndex &index)
+{
+    const Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
+    if (isStatusSender(sender)) {
+        return true;
     }
     if (event->type() == QEvent::MouseButtonDblClick) {
-        return true; // don't do anything
+        return true;
     }
+
+    const ChatLayout layout = layoutFor(
+        option, index.data(Qt::DisplayRole).toString(), sender);
+
     if (event->type() == QEvent::MouseButtonPress) {
-        QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
+        auto *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->button() == Qt::LeftButton) {
-            Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-            QPoint pt=mouseEvent->pos();
-            int pos=getPositionFromClick(index,option.rect,pt,sender);
+            if (layout.copyButtonRect.contains(mouseEvent->pos())
+                || layout.insertButtonRect.contains(mouseEvent->pos())) {
+                return true;
+            }
+            const int pos = getPositionFromClick(index, option.rect, mouseEvent->pos(), sender);
             resetCursorInAllRows(model);
-            model->setData(index,pos,Qt::UserRole+1); // Store cursor position in UserRole+1
-            model->setData(index,-1,Qt::UserRole+2); // reset anchor in UserRole+2
+            model->setData(index, pos, Qt::UserRole + 1);
+            model->setData(index, -1, Qt::UserRole + 2);
             return true;
         }
-    }
-    if (event->type() == QEvent::MouseMove) {
-        QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
+    } else if (event->type() == QEvent::MouseMove) {
+        auto *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->buttons() & Qt::LeftButton) {
-            Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-            QPoint pt=mouseEvent->pos();
-            int pos=getPositionFromClick(index,option.rect,pt,sender);
-            model->setData(index,pos,Qt::UserRole+2); // Store anchor position in UserRole+2
+            if (layout.copyButtonRect.contains(mouseEvent->pos())
+                || layout.insertButtonRect.contains(mouseEvent->pos())) {
+                return true;
+            }
+            const int pos = getPositionFromClick(index, option.rect, mouseEvent->pos(), sender);
+            model->setData(index, pos, Qt::UserRole + 2);
             return true;
         }
-    }
-    if (event->type() == QEvent::MouseButtonRelease) {
-        QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
+    } else if (event->type() == QEvent::MouseButtonRelease) {
+        auto *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->button() == Qt::LeftButton) {
-            // Calculate button rect (same logic as in paint)
-            Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-            QRect bubbleRect = option.rect.adjusted(10, 5, -10, -5);
-            int buttonSize = 20;
-            QRect copyButtonRect;
-            if (sender == Sender::Me) {
-                copyButtonRect = QRect(
-                    bubbleRect.left(),
-                    bubbleRect.bottom() - buttonSize - 2 - padding,
-                    buttonSize,
-                    buttonSize
-                    );
-            } else {
-                copyButtonRect = QRect(
-                    bubbleRect.left()+margin,
-                    bubbleRect.bottom() - buttonSize - 2 - padding,
-                    buttonSize,
-                    buttonSize
-                    );
-            }
-            QRect insertButtonRect=copyButtonRect.translated(buttonSize,0);
-            // Check if click is inside the button
-            if (copyButtonRect.contains(mouseEvent->pos())) {
+            if (layout.copyButtonRect.contains(mouseEvent->pos())) {
                 QApplication::clipboard()->setText(index.data(Qt::DisplayRole).toString());
-                model->setData(index,-1,Qt::UserRole+1);
+                model->setData(index, -1, Qt::UserRole + 1);
                 return true;
             }
-            if (insertButtonRect.contains(mouseEvent->pos())) {
-                emit insertTextClicked(index); // Emit the signal
-                model->setData(index,-1,Qt::UserRole+1);
+            if (layout.insertButtonRect.contains(mouseEvent->pos())) {
+                emit insertTextClicked(index);
+                model->setData(index, -1, Qt::UserRole + 1);
                 return true;
             }
-            // check for selection
-            int pos=model->data(index,Qt::UserRole+1).toInt();
-            if(pos>-1){
-                // selection logic
-                Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-                QPoint pt=mouseEvent->pos();
-                int pos=getPositionFromClick(index,option.rect,pt,sender);
-                model->setData(index,pos,Qt::UserRole+2); // Store cursor position in UserRole+1
+
+            const int start = model->data(index, Qt::UserRole + 1).toInt();
+            if (start > -1) {
+                const int end = getPositionFromClick(
+                    index, option.rect, mouseEvent->pos(), sender);
+                model->setData(index, end, Qt::UserRole + 2);
             }
         }
     }
     return QStyledItemDelegate::editorEvent(event, model, option, index);
 }
 
-bool ChatDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &index){
+bool ChatDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view,
+                             const QStyleOptionViewItem &option,
+                             const QModelIndex &index)
+{
     if (!event || !view) {
         return false;
     }
-    if (isStatusSender(static_cast<Sender>(index.data(Qt::UserRole).toInt()))) {
+    const Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
+    if (isStatusSender(sender)) {
         return false;
     }
 
     if (event->type() == QEvent::ToolTip) {
-        // Calculate button rect (same logic as in paint and editorEvent)
-        Sender sender = static_cast<Sender>(index.data(Qt::UserRole).toInt());
-        QRect bubbleRect = option.rect.adjusted(10, 5, -10, -5);
-        int buttonSize = 20;
-        QRect copyButtonRect;
-        if (sender == Sender::Me) {
-            copyButtonRect = QRect(
-                bubbleRect.left(),
-                bubbleRect.bottom() - buttonSize - 2 - padding,
-                buttonSize,
-                buttonSize
-                );
-        } else {
-            copyButtonRect = QRect(
-                bubbleRect.left()+margin,
-                bubbleRect.bottom() - buttonSize - 2 - padding,
-                buttonSize,
-                buttonSize
-                );
-        }
-
-        // Check if the mouse is over the button
-        if (copyButtonRect.contains(event->pos())) {
-            QToolTip::showText(event->globalPos(), "Copy content to clipboard");
+        const ChatLayout layout = layoutFor(
+            option, index.data(Qt::DisplayRole).toString(), sender);
+        if (layout.copyButtonRect.contains(event->pos())) {
+            QToolTip::showText(event->globalPos(), tr("Copy content to clipboard"));
             return true;
         }
-        QRect insertButtonRect=copyButtonRect.translated(buttonSize,0);
-        if (insertButtonRect.contains(event->pos())) {
-            QToolTip::showText(event->globalPos(), "Insert content into document");
+        if (layout.insertButtonRect.contains(event->pos())) {
+            QToolTip::showText(event->globalPos(), tr("Insert content into document"));
             return true;
         }
     }
-
     return QStyledItemDelegate::helpEvent(event, view, option, index);
 }
 
-int ChatDelegate::getPositionFromClick(const QModelIndex &index, const QRect rect,const QPoint &clickPos,const Sender sender) const
+int ChatDelegate::getPositionFromClick(const QModelIndex &index, const QRect rect,
+                                       const QPoint &clickPos, const Sender sender) const
 {
-    QRect bubbleRect = rect.adjusted(10, 5, -10, -5);
-    if (sender == Sender::Them) {
-        bubbleRect.moveLeft(rect.left()+margin);
-    }else{
-        bubbleRect.moveLeft(rect.left());
-    }
-    QRect textRect = bubbleRect.adjusted(padding, padding, -padding, -padding);
-
-    QPoint offset=textRect.topLeft();
-    const QString text=index.data(Qt::DisplayRole).toString();
-    QTextDocument doc;
-    doc.setMarkdown(text);
-    doc.setTextWidth(bubbleRect.width() - margin);
-    auto layout = doc.documentLayout();
-    QPoint pt=clickPos-offset;
-    int pos = layout->hitTest(pt, Qt::FuzzyHit);
-    return pos;
+    QStyleOptionViewItem option;
+    option.rect = rect;
+    const ChatLayout layout = layoutFor(
+        option, index.data(Qt::DisplayRole).toString(), sender);
+    const QPoint point = clickPos - layout.textRect.topLeft();
+    return layout.document->documentLayout()->hitTest(point, Qt::FuzzyHit);
 }
+
 /*!
  * \brief reset stored cursor positions in all indexes
  * \param model
  */
 void ChatDelegate::resetCursorInAllRows(QAbstractItemModel *model)
 {
-    // iterate through all rows and reset cursor position
     for (int row = 0; row < model->rowCount(); ++row) {
-        QModelIndex idx = model->index(row, 0);
-        model->setData(idx,-1,Qt::UserRole+1); // reset cursor position
-        model->setData(idx,-1,Qt::UserRole+2); // reset anchor position
+        const QModelIndex idx = model->index(row, 0);
+        model->setData(idx, -1, Qt::UserRole + 1);
+        model->setData(idx, -1, Qt::UserRole + 2);
     }
 }
