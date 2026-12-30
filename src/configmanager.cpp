@@ -825,6 +825,7 @@ ConfigManager::~ConfigManager()
 	delete webPublishDialogConfig;
 	delete insertGraphicsConfig;
     delete grammarCheckerConfig;
+    delete pdfDocumentConfig;
 	delete persistentConfig;
 	delete terminalConfig;
 	globalConfigManager = nullptr;
