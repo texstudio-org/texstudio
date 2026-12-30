@@ -57,6 +57,7 @@ void TexStudioTest::checkIncludes(){
     conf->cacheDocuments=false;
 
     QList<LatexEditorView *> edViews;
+    bool subfileTest=files.contains(QString(TESTDATADIR)+"/subfile_level1.tex");
     for(const QString &fn:files){
         LatexEditorView *edView=txs->load(fn);
         if(!edView){
@@ -64,6 +65,19 @@ void TexStudioTest::checkIncludes(){
             return;
         }
         edViews<<edView;
+        // check getListOfDocs
+        QList<LatexDocument *> docs=edView->getDocument()->getListOfDocs();
+        LatexDocument *rootDoc=edView->getDocument()->getRootDocument();
+        QEQUAL(docs.contains(rootDoc),true);
+        QList<LatexDocument *> childdocs=rootDoc->getListOfDocs(nullptr,true);
+        QEQUAL(childdocs.contains(rootDoc) && !subfileTest,false);
+        // check that all docs are present in both lists expcept rootDoc
+        QEQUAL(childdocs.size()==(docs.size()-1) || subfileTest,true);
+        for(LatexDocument *doc:docs){
+            if(doc!=rootDoc)
+                QEQUAL(childdocs.contains(doc),true);
+        }
+
     }
     for(const LatexEditorView* edView:edViews){
         LatexDocument *doc=edView->getDocument();
@@ -143,8 +157,21 @@ void TexStudioTest::checkIncludesCached(){
     conf->cacheDocuments=true;
 
     LatexEditorView *edView=nullptr;
+    bool subfileTest=files.contains(QString(TESTDATADIR)+"/subfile_level1.tex");
     for(const QString &fn:files){
         edView=txs->load(fn);
+        // check getListOfDocs
+        QList<LatexDocument *> docs=edView->getDocument()->getListOfDocs();
+        LatexDocument *rootDoc=edView->getDocument()->getRootDocument();
+        QEQUAL(docs.contains(rootDoc),true);
+        QList<LatexDocument *> childdocs=rootDoc->getListOfDocs(nullptr,true);
+        QEQUAL(childdocs.contains(rootDoc) && !subfileTest,false);
+        // check that all docs are present in both lists expcept rootDoc
+        QEQUAL(childdocs.size()==(docs.size()-1) || subfileTest,true);
+        for(LatexDocument *doc:docs){
+            if(doc!=rootDoc)
+                QEQUAL(childdocs.contains(doc),true);
+        }
     }
     if(!edView){
         qDebug()<<"test file not found ! Skip !";
