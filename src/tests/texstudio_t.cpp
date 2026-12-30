@@ -488,3 +488,371 @@ void TexStudioTest::dockMenuOpensSidePanel()
     Q_UNUSED(hiddenAfterOneClick)
 #endif
 }
+
+namespace {
+
+/*!
+ * \brief isolated set of documents on disk
+ * Closes the documents opened by a test and restores the changed settings.
+ */
+class TestProject
+{
+public:
+    TestProject(Texstudio *txs, LatexDocuments &documents, Editors *editors, bool cache = false)
+        : m_txs(txs), m_documents(documents), m_editors(editors),
+          m_oldDocuments(documents.getDocuments()), m_oldEditor(editors->currentEditor())
+    {
+        m_conf = dynamic_cast<ConfigManager *>(ConfigManagerInterface::getInstance());
+        m_oldCache = m_conf->cacheDocuments;
+        m_oldAutoLoad = m_conf->autoLoadChildren;
+        m_oldSingleDoc = m_conf->structureShowSingleDoc;
+        m_oldCachingFolder = m_documents.getCachingFolder();
+        m_conf->cacheDocuments = cache;
+        m_conf->autoLoadChildren = true;
+        m_conf->structureShowSingleDoc = false;
+        m_documents.setCachingFolder(m_dir.filePath("cache"));
+    }
+    ~TestProject()
+    {
+        closeNewDocuments();
+        m_conf->cacheDocuments = m_oldCache;
+        m_conf->autoLoadChildren = m_oldAutoLoad;
+        m_conf->structureShowSingleDoc = m_oldSingleDoc;
+        m_documents.setCachingFolder(m_oldCachingFolder);
+    }
+    QString path(const QString &name) const { return m_dir.filePath(name + ".tex"); }
+    void write(const QString &name, const QString &content)
+    {
+        QFile file(path(name));
+        if (file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            file.write(content.toUtf8());
+    }
+    void writeRoot(const QString &name, const QStringList &inputs)
+    {
+        QString content = "\\documentclass{article}\n\\begin{document}\n";
+        for (const QString &input : inputs)
+            content += "\\input{" + input + "}\n";
+        write(name, content + "\\end{document}\n");
+    }
+    //! root documents root1..rootN with a private part ownN and two parts shared by all of them
+    void writeSharedProjects(int count)
+    {
+        for (int i = 1; i <= count; ++i) {
+            const QString nr = QString::number(i);
+            writeRoot("root" + nr, {"own" + nr, "sharedA", "sharedB"});
+            write("own" + nr, "See \\ref{a}.\n");
+        }
+        write("sharedA", "\\section{A}\\label{a}\n");
+        write("sharedB", "Text.\n");
+    }
+    LatexEditorView *load(const QString &name) { return m_txs->load(path(name)); }
+
+private:
+    //! remove all documents which were not open before, without save dialogs
+    void closeNewDocuments()
+    {
+        if (m_oldEditor)
+            m_editors->setCurrentEditor(m_oldEditor);
+        QList<LatexDocument *> newDocuments;
+        for (LatexDocument *doc : m_documents.getDocuments()) {
+            if (!m_oldDocuments.contains(doc))
+                newDocuments << doc;
+        }
+        for (LatexDocument *doc : std::as_const(newDocuments)) {
+            if (m_documents.documents.contains(doc))
+                emit m_documents.aboutToDeleteDocument(doc);
+        }
+        for (LatexDocument *doc : std::as_const(newDocuments)) {
+            m_documents.documents.removeAll(doc);
+            m_documents.hiddenDocuments.removeAll(doc);
+            // hidden documents keep their editor, which still watches the file
+            delete doc->getEditorView();
+            delete doc;
+        }
+    }
+
+    Texstudio *m_txs;
+    LatexDocuments &m_documents;
+    Editors *m_editors;
+    const QList<LatexDocument *> m_oldDocuments;
+    LatexEditorView *const m_oldEditor;
+    ConfigManager *m_conf;
+    QTemporaryDir m_dir;
+    QString m_oldCachingFolder;
+    bool m_oldCache, m_oldAutoLoad, m_oldSingleDoc;
+};
+
+void discardInNextMessageBox()
+{
+    QTimer::singleShot(50, qApp, []() {
+        for (QWidget *widget : QApplication::topLevelWidgets()) {
+            QMessageBox *box = qobject_cast<QMessageBox *>(widget);
+            if (box && box->isVisible())
+                box->button(QMessageBox::Discard)->click();
+        }
+    });
+}
+
+} // namespace
+
+#define TEST_PROJECT(name, ...) \
+    TestProject name(txs, txs->documents, txs->editors, ##__VA_ARGS__)
+
+/*!
+ * \brief describe all references to deleted documents
+ * Only compares pointers, deleted documents are never accessed.
+ */
+QString TexStudioTest::staleReferences()
+{
+    const QList<LatexDocument *> docs = txsInstance->documents.getDocuments();
+    QStringList result;
+    for (LatexDocument *doc : docs) {
+        const QString name = doc->getFileInfo().fileName();
+        if (doc->masterDocument && !docs.contains(doc->masterDocument))
+            result << name + ": masterDocument";
+        for (LatexDocument *child : std::as_const(doc->childDocs)) {
+            if (!docs.contains(child))
+                result << name + ": childDocs";
+        }
+        for (LatexDocument *elem : std::as_const(doc->lp->projectDocuments)) {
+            if (!docs.contains(elem))
+                result << name + ": projectDocuments";
+        }
+    }
+    result.removeDuplicates();
+    return result.join(", ");
+}
+
+#define VERIFY_NO_STALE_REFERENCES() \
+    do { \
+        const QString stale = staleReferences(); \
+        QVERIFY2(stale.isEmpty(), qPrintable("reference to deleted document in " + stale)); \
+    } while (false)
+
+/*!
+ * \brief collect the texts of all structure view items which refer to deleted entries
+ * and the titles of all shown sections
+ */
+void TexStudioTest::checkStructureView(QStringList &staleItems, QStringList &sectionTitles)
+{
+    QSet<StructureEntry *> entries;
+    for (LatexDocument *doc : txsInstance->documents.getDocuments()) {
+        for (StructureEntry *entry : doc->docStructure)
+            entries.insert(entry);
+    }
+    QTreeWidgetItemIterator it(txsInstance->structureTreeWidget);
+    for (; *it; ++it) {
+        if (!(*it)->parent())
+            continue; // document items
+        StructureEntry *entry = (*it)->data(0, Qt::UserRole).value<StructureEntry *>();
+        if (!entry)
+            continue;
+        if (!entries.contains(entry))
+            staleItems << (*it)->text(0);
+        else if (entry->type == StructureEntry::SE_SECTION && !entry->document->getFileName().isEmpty())
+            sectionTitles << (*it)->text(0);
+    }
+}
+
+void TexStudioTest::staleMasterAfterIncludeRemoved_data()
+{
+    QTest::addColumn<bool>("secondRoot");
+
+    QTest::newRow("single root") << false;
+    QTest::newRow("part included by second root") << true;
+}
+
+/*!
+ * \brief remove an include, close the root and edit the formerly included file, see #4814
+ */
+void TexStudioTest::staleMasterAfterIncludeRemoved()
+{
+    QFETCH(bool, secondRoot);
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    project.writeRoot("root", {"part"});
+    project.writeRoot("other", {"part"});
+    project.write("part", "Some text.\n");
+
+    LatexEditorView *part = project.load("part");
+    LatexEditorView *other = secondRoot ? project.load("other") : nullptr;
+    LatexEditorView *root = project.load("root");
+    QVERIFY(part && root && (!secondRoot || other));
+
+    QDocumentCursor cursor = root->editor->document()->cursor(2, 0);
+    cursor.movePosition(1, QDocumentCursor::EndOfLine, QDocumentCursor::KeepAnchor);
+    cursor.removeSelectedText();
+    txs->fileSave();
+    txs->fileClose();
+    VERIFY_NO_STALE_REFERENCES();
+    if (secondRoot) {
+        txs->editors->setCurrentEditor(other);
+        txs->fileClose();
+        VERIFY_NO_STALE_REFERENCES();
+    }
+
+    part->editor->setCursor(part->editor->document()->cursor(0, 0));
+    part->editor->insertText("\\label{a}");
+    QVERIFY(part->document->getRootDocument());
+    VERIFY_NO_STALE_REFERENCES();
+}
+
+/*!
+ * \brief close a root with discard and open a part of another project, see #4817
+ */
+void TexStudioTest::staleCacheAfterDiscard()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    project.writeSharedProjects(3);
+
+    QVERIFY(project.load("root1"));
+    QVERIFY(project.load("root2"));
+    LatexEditorView *root3 = project.load("root3");
+    QVERIFY(root3);
+    // fill the cached lists
+    for (LatexDocument *doc : txs->documents.getDocuments())
+        doc->getListOfDocs();
+
+    root3->editor->setCursor(root3->editor->document()->cursor(3, 0));
+    root3->editor->insertText("x");
+    discardInNextMessageBox();
+    txs->fileClose();
+    QVERIFY2(!txs->documents.findDocumentFromName(project.path("root3")), "root3 should be closed");
+    VERIFY_NO_STALE_REFERENCES();
+
+    QVERIFY(project.load("own2"));
+    VERIFY_NO_STALE_REFERENCES();
+}
+
+/*!
+ * \brief structure view must not keep removed sections, see #4821
+ */
+void TexStudioTest::structureViewAfterCommenting()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    QString content = "\\documentclass{article}\n\\begin{document}\n";
+    for (int i = 1; i <= 5; ++i)
+        content += QString("\\section{Section %1}\n").arg(i);
+    project.write("many", content + "\\end{document}\n");
+
+    const QVariant oldVisible = txs->structureDockWidget->property("isVisible");
+    txs->structureDockWidget->setProperty("isVisible", true);
+    LatexEditorView *many = project.load("many");
+    QVERIFY(many);
+    QStringList staleItems, titles;
+    checkStructureView(staleItems, titles);
+    const int titlesBefore = titles.size();
+
+    many->editor->selectAll();
+    many->editor->toggleCommentSelection();
+    titles.clear();
+    checkStructureView(staleItems, titles);
+    txs->structureDockWidget->setProperty("isVisible", oldVisible);
+
+    QCOMPARE(titlesBefore, 5);
+    QVERIFY2(staleItems.isEmpty(), qPrintable("outdated items: " + staleItems.join(", ")));
+    QCOMPARE(titles.size(), 0);
+}
+
+/*!
+ * \brief structure view of a background document must be updated after a reload, see #4822
+ */
+void TexStudioTest::structureViewAfterExternalChange()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    project.write("many", "\\section{Section 1}\n\\section{Section 2}\n");
+    project.write("other", "Text.\n");
+
+    const QVariant oldVisible = txs->structureDockWidget->property("isVisible");
+    txs->structureDockWidget->setProperty("isVisible", true);
+    LatexEditorView *many = project.load("many");
+    LatexEditorView *other = project.load("other");
+    QVERIFY(many && other);
+    QCOMPARE(txs->documents.getCurrentDocument(), other->document);
+
+    project.write("many", "\\section{Changed 1}\n\\section{Changed 2}\n");
+    many->editor->reload();
+    QStringList staleItems, titles;
+    checkStructureView(staleItems, titles);
+    txs->structureDockWidget->setProperty("isVisible", oldVisible);
+
+    QVERIFY2(staleItems.isEmpty(), qPrintable("outdated items: " + staleItems.join(", ")));
+    QCOMPARE(titles, QStringList({"Changed 1", "Changed 2"}));
+}
+
+/*!
+ * \brief close two roots sharing files while a part of the first one stays open, see #4825
+ */
+void TexStudioTest::closeRootsOfProjectsWithSharedFiles()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    project.writeSharedProjects(2);
+
+    LatexEditorView *root1 = project.load("root1");
+    LatexEditorView *own1 = project.load("own1");
+    LatexEditorView *root2 = project.load("root2");
+    QVERIFY(root1 && own1 && root2);
+
+    txs->editors->setCurrentEditor(root1);
+    txs->fileClose();
+    VERIFY_NO_STALE_REFERENCES();
+    txs->editors->setCurrentEditor(root2);
+    txs->fileClose();
+    VERIFY_NO_STALE_REFERENCES();
+
+    own1->editor->setCursor(own1->editor->document()->cursor(0, 0));
+    own1->editor->insertText("more \\ref{b} text ");
+    VERIFY_NO_STALE_REFERENCES();
+}
+
+void TexStudioTest::openCachedSharedFile_data()
+{
+    QTest::addColumn<bool>("closeRoot");
+
+    QTest::newRow("close second root") << true;
+    QTest::newRow("edit second root") << false;
+}
+
+/*!
+ * \brief open a shared file which was loaded from the cache, see #4826
+ */
+void TexStudioTest::openCachedSharedFile()
+{
+    QFETCH(bool, closeRoot);
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project, true);
+    project.writeSharedProjects(2);
+
+    // fill the cache
+    QVERIFY(project.load("root1"));
+    QVERIFY(project.load("root2"));
+    for (const QString &name : {QString("root1"), QString("root2")}) {
+        txs->editors->setCurrentEditor(project.load(name));
+        txs->fileClose();
+    }
+
+    LatexEditorView *root1 = project.load("root1");
+    LatexEditorView *root2 = project.load("root2");
+    QVERIFY(root1 && root2);
+    LatexDocument *cached = txs->documents.findDocumentFromName(project.path("sharedA"));
+    QVERIFY2(cached && cached->isIncompleteInMemory(), "shared file should be loaded from cache");
+
+    LatexEditorView *shared = project.load("sharedA");
+    QVERIFY(shared);
+    VERIFY_NO_STALE_REFERENCES();
+    QVERIFY(root1->document->childDocs.contains(shared->document));
+    QVERIFY(root2->document->childDocs.contains(shared->document));
+
+    txs->editors->setCurrentEditor(root2);
+    if (closeRoot) {
+        txs->fileClose();
+    } else {
+        root2->editor->setCursor(root2->editor->document()->cursor(0, 0));
+        root2->editor->insertText("\\label{q}");
+    }
+    VERIFY_NO_STALE_REFERENCES();
+}
