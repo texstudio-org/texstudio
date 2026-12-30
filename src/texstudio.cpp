@@ -2364,7 +2364,7 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
         if(presetParentDoc){
             presetParentDoc->removeChild(doc);
             // in case of shared doc, remove from documents as children
-            foreach(LatexDocument *elem,documents.documents){
+            foreach(LatexDocument *elem,documents.getDocuments()){
                 if(elem==presetParentDoc) continue;
                 if(elem->containsChild(doc)){
                     elem->removeChild(doc);
