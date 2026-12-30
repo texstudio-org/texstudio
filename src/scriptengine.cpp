@@ -65,8 +65,10 @@ void qScriptValueToDocumentCursor(const QJSValue &value, QDocumentCursor &qobjec
 template <typename Tp> QJSValue qScriptValueFromQList(QJSEngine *engine, QList<Tp> const &list)
 {
 	QJSValue result = engine->newArray(list.size());
-	for (int i = 0; i < list.size(); i++)
+    for (int i = 0; i < list.size(); i++){
 		result.setProperty(i,  engine->newQObject(list[i])); //engine->newVariant(QVariant::fromValue<Tp>(list[i])));
+        QQmlEngine::setObjectOwnership(list[i], QQmlEngine::CppOwnership);
+    }
 	return result;
 }
 
@@ -306,6 +308,7 @@ void scriptengine::run(const bool quiet)
 	engine->globalObject().setProperty("documentManager", engine->newQObject(&app->documents));
 	QQmlEngine::setObjectOwnership(&app->documents, QQmlEngine::CppOwnership);
 	engine->globalObject().setProperty("documents", qScriptValueFromQList(engine, app->documents.documents));
+
 #ifndef NO_POPPLER_PREVIEW
 	engine->globalObject().setProperty("pdfs", qScriptValueFromQList(engine, PDFDocument::documentList()));
 #endif
