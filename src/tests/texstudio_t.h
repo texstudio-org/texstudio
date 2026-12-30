@@ -21,10 +21,20 @@ private slots:
     void docksToBeRaisedOfBothPanels();
     void dockMenuOpensSidePanel_data();
     void dockMenuOpensSidePanel();
+    void staleMasterAfterIncludeRemoved_data();
+    void staleMasterAfterIncludeRemoved();
+    void staleCacheAfterDiscard();
+    void structureViewAfterCommenting();
+    void structureViewAfterExternalChange();
+    void closeRootsOfProjectsWithSharedFiles();
+    void openCachedSharedFile_data();
+    void openCachedSharedFile();
 
 private:
     bool allTests;
     LatexCompleter::CompletionFlags gatherCompletionFlags();
+    static QString staleReferences();
+    static void checkStructureView(QStringList &staleItems, QStringList &sectionTitles);
 };
 
 #endif // TEXSTUDIOTEST_H
