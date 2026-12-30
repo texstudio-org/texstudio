@@ -67,22 +67,22 @@ void SymbolWidget::setupData(SymbolListModel *model)
 		symbolListModel->load(category);
 	}
 
-	favoritesProxyModel = new BooleanFilterProxyModel;
+    favoritesProxyModel = new BooleanFilterProxyModel(this);
 	favoritesProxyModel->setSourceModel(symbolListModel);
 	favoritesProxyModel->setFilterRole(SymbolListModel::FavoriteRole);
 	connect(symbolListModel, SIGNAL(favoritesChanged()), favoritesProxyModel, SLOT(invalidate()));
 
-	mostUsedProxyModel = new MostUsedProxyModel;
+    mostUsedProxyModel = new MostUsedProxyModel(this);
 	mostUsedProxyModel->setSourceModel(symbolListModel);
 	mostUsedProxyModel->setSortRole(SymbolListModel::UsageCountRole);
     mostUsedProxyModel->sort(0, Qt::DescendingOrder);
 
-	categoryFilterProxyModel = new QSortFilterProxyModel;
+    categoryFilterProxyModel = new QSortFilterProxyModel(this);
 	categoryFilterProxyModel->setSourceModel(symbolListModel);
 	categoryFilterProxyModel->setFilterRole(SymbolListModel::CategoryRole);
 	categoryFilterProxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
 
-	commandFilterProxyModel = new QSortFilterProxyModel;
+    commandFilterProxyModel = new QSortFilterProxyModel(this);
 	commandFilterProxyModel->setSourceModel(categoryFilterProxyModel);
 	commandFilterProxyModel->setFilterRole(SymbolListModel::CommandRole);
 	commandFilterProxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
@@ -152,12 +152,12 @@ void SymbolWidget::setupSearchArea(QVBoxLayout *vLayout)
 	categoryFilterButton->setMinimumWidth(width);
 	hLayout->addWidget(categoryFilterButton);
 
-    QAction *actAllCategories = new QAction(tr("All"),nullptr);  // does not need data
+    QAction *actAllCategories = new QAction(tr("All"),this);  // does not need data
 	connect(actAllCategories, SIGNAL(triggered()), this, SLOT(setCategoryFilterFromAction()));
 	categoryFilterButton->addAction(actAllCategories);
 	bool isFirst = true;
 	foreach (const QString &category, categories) {
-        QAction *act = new QAction(categoryNames[category],nullptr);
+        QAction *act = new QAction(categoryNames[category],this);
 		categoryFilterButton->addAction(act);
 		act->setData(category);
 		connect(act, SIGNAL(triggered()), this, SLOT(setCategoryFilterFromAction()));

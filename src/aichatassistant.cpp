@@ -15,7 +15,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     config=dynamic_cast<ConfigManager *>(ConfigManagerInterface::getInstance());
 
     m_btSearch=new QToolButton();
-    m_actSearch=new QAction();
+    m_actSearch=new QAction(this);
     m_actSearch->setIcon(getRealIcon("edit-find"));
     m_actSearch->setToolTip(tr("Search in previous conversations"));
     connect(m_actSearch,&QAction::triggered,this,&AIChatAssistant::slotSearch);
@@ -74,14 +74,14 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     connect(actAccept, &QAction::triggered,this,&AIChatAssistant::slotSend);
     actAccept->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Return));
     leEntry->addAction(actAccept);
-    m_actSend=new QAction();
+    m_actSend=new QAction(this);
     m_actSend->setIcon(getRealIcon("document-send"));
     m_actSend->setToolTip(tr("Send Query to AI provider (ctrl+enter)"));
     connect(m_actSend,&QAction::triggered,this,&AIChatAssistant::slotSend);
     m_btSend=new QToolButton();
     m_btSend->setDefaultAction(m_actSend);
 
-    m_actInsert=new QAction();
+    m_actInsert=new QAction(this);
     m_actInsert->setIcon(getRealIcon("download"));
     m_actInsert->setToolTip(tr("Insert response"));
     connect(m_actInsert,&QAction::triggered,this,&AIChatAssistant::slotInsert);
@@ -93,7 +93,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     connect(actFavorite,&QAction::triggered,this,&AIChatAssistant::slotAddFavourite);
     auto *btFavorite=new QToolButton();
     btFavorite->setDefaultAction(actFavorite);
-    m_actOptions=new QAction();
+    m_actOptions=new QAction(this);
     m_actOptions->setIcon(getRealIcon("configure"));
     m_actOptions->setToolTip(tr("Options"));
     connect(m_actOptions,&QAction::triggered,this,&AIChatAssistant::slotOptions);
@@ -114,7 +114,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     wdgt->setLayout(hlayout);
 
     m_newChatMenu=new QMenu();
-    m_actShow=new QAction(tr("&Show/Hide previous conversations"));
+    m_actShow=new QAction(tr("&Show/Hide previous conversations"),this);
     connect(m_actShow,&QAction::triggered,[=](){
         wdgtTree->setVisible(!wdgtTree->isVisible());
     });
@@ -154,7 +154,7 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
 
     resize(config->ai_width,config->ai_height);
 
-    networkManager = new QNetworkAccessManager();
+    networkManager = new QNetworkAccessManager(this);
 
     m_workingTimer=new QTimer(this);
     m_workingTimer->setInterval(400);

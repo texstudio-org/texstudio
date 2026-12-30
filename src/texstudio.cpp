@@ -786,7 +786,7 @@ void Texstudio::setupDockWidgets()
         //fileView->setRootIndex(fileExplorerModel->index(rootDir));
         fileView->setDragEnabled(true);
         fileView->setDragDropMode(QAbstractItemView::DragOnly);
-        QAction *act=new QAction();
+        QAction *act=new QAction(this);
         act->setText(tr("Insert filename"));
         connect(act,&QAction::triggered,this,&Texstudio::insertFromExplorer);
         fileView->addAction(act);
