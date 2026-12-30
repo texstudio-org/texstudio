@@ -2281,6 +2281,20 @@ void LatexDocuments::deleteDocument(LatexDocument *document, bool hidden, bool p
                 if (elem->containsChild(document)) {
                     elem->removeChild(document);
                 }
+                if(lstOfDocs.contains(elem)) continue;
+                // check if remaing documents have child reference to about to be deleted documents, i.e. shared child document
+                // if yes, don't delete
+                auto local_lstOfDocs=lstOfDocs;
+                foreach (LatexDocument *doc, local_lstOfDocs) {
+                    if(elem->containsChild(doc)){
+                        lstOfDocs.removeAll(doc);
+                        doc->setMasterDocument(elem,false);
+                        // handle all children, must not be deleted
+                        foreach (LatexDocument *child, doc->getListOfDocs(nullptr,true)) {
+                            lstOfDocs.removeAll(child);
+                        }
+                    }
+                }
             }
             foreach (LatexDocument *elem, lstOfDocs) {
                 if (elem->isHidden()) {
