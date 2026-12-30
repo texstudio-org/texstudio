@@ -2708,7 +2708,7 @@ void LatexDocuments::removeDocs(QStringList removeIncludes)
             QList<LatexDocument*>children=dc->getListOfDocs(nullptr,true);
             if(dc->isHidden()){
                 // check if child documents are still open, if yes -> don't delete
-                bool childIsOpen=std::any_of(children.begin(),children.end(),[this](LatexDocument *child){
+                childIsOpen=std::any_of(children.begin(),children.end(),[this](LatexDocument *child){
                     return !child->isHidden();
                 });
             }
