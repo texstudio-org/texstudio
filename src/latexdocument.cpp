@@ -1999,8 +1999,10 @@ QList<LatexDocument *>LatexDocument::getListOfDocs(QSet<LatexDocument *> *visite
 		if (!visitedDocs) {
 			visitedDocs = new QSet<LatexDocument *>();
 			deleteVisitedDocs = true;
-            listOfDocs << master;
-            visitedDocs->insert(master);
+            if(!onlyChildDocs){
+                listOfDocs << master;
+                visitedDocs->insert(master);
+            }
 		}
         foreach (LatexDocument *elem, childDocs) { // check children
 			if (visitedDocs && !visitedDocs->contains(elem)) {
@@ -2011,8 +2013,11 @@ QList<LatexDocument *>LatexDocument::getListOfDocs(QSet<LatexDocument *> *visite
 		}
         if (masterDocument && !onlyChildDocs) { //check masters
 			master = masterDocument;
-			if (!visitedDocs->contains(master))
+            if (!visitedDocs->contains(master)){
+                listOfDocs << master;
+                visitedDocs->insert(master);
 				listOfDocs << master->getListOfDocs(visitedDocs);
+            }
 		}
 	}
     if (deleteVisitedDocs){
