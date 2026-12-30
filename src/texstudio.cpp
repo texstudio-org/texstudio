@@ -2355,6 +2355,7 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
         if (doc) existingView = doc->getEditorView();
     }
     LatexDocument *presetParentDoc=nullptr;
+    QList<LatexDocument *>presetParentDocs; // list of additional parent docs to remove the hidden doc from, in case of shared doc
     LatexDocument *docToDelete=nullptr;
     if(doc && doc->isIncompleteInMemory()){
         delete existingView;
@@ -2362,6 +2363,14 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
         presetParentDoc=doc->getMasterDocument();
         if(presetParentDoc){
             presetParentDoc->removeChild(doc);
+            // in case of shared doc, remove from documents as children
+            foreach(LatexDocument *elem,documents.documents){
+                if(elem==presetParentDoc) continue;
+                if(elem->containsChild(doc)){
+                    elem->removeChild(doc);
+                    presetParentDocs<<elem;
+                }
+            }
         }
         //documents.deleteDocument(doc,true);
         documents.hiddenDocuments.removeAll(doc);
@@ -2451,6 +2460,11 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
         presetParentDoc->addChild(doc);
         doc->setMasterDocument(presetParentDoc,false);
         doc->setLtxCommands(presetParentDoc->lp);
+        // add to additional parent docs as well
+        // only one parent can be set
+        foreach(LatexDocument *elem,presetParentDocs){
+            elem->addChild(doc);
+        }
     }
 
     configureNewEditorView(edit);
