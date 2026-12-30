@@ -329,7 +329,7 @@ void CodeSnippet::insertAt(QEditor *editor, QDocumentCursor *cursor, Placeholder
         FileChooser sfDlg(nullptr, QApplication::tr("Select a File"));
         sfDlg.setFilter(match.captured(1));
 		LatexDocument *doc = qobject_cast<LatexDocument *>(cursor->document());
-		QString path = doc->parent->getCompileFileName();
+		QString path = doc->documents->getCompileFileName();
 		path = getPathfromFilename(path);
 		QString directory;
 		if (path.isEmpty()) directory = QDir::homePath();

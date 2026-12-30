@@ -162,7 +162,7 @@ void SearchQuery::run(LatexDocument *doc)
 		docs << doc;
 		break;
 	case GlobalScope:
-		docs << doc->parent->getDocuments();
+		docs << doc->documents->getDocuments();
 		break;
 	case ProjectScope:
 		docs << doc->getListOfDocs();

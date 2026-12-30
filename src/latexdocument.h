@@ -133,7 +133,7 @@ public:
     void clearAppendix();
 	StructureEntry *findSectionForLine(int currentLine);
 
-	LatexDocuments *parent;
+    LatexDocuments *documents;
 
 	void setTemporaryFileName(const QString &fileName);
 	Q_INVOKABLE QString getTemporaryFileName() const;

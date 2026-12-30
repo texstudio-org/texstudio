@@ -37,7 +37,7 @@ LatexDocument::LatexDocument(QObject *parent): QDocument(parent), rememberAutoRe
 	mUserCommandList.clear();
 	mMentionedBibTeXFiles.clear();
 	masterDocument = nullptr;
-	this->parent = nullptr;
+    this->documents = nullptr;
 
 	unclosedEnv.id = -1;
 	syntaxChecking = true;
@@ -105,7 +105,7 @@ QString LatexDocument::getFileName() const
 
 bool LatexDocument::isHidden()
 {
-	return parent->hiddenDocuments.contains(this);
+    return documents->hiddenDocuments.contains(this);
 }
 
 QFileInfo LatexDocument::getFileInfo() const
@@ -302,8 +302,8 @@ void LatexDocument::patchStructureRemoval(QDocumentLineHandle *dlh, int hint,int
         QStringList removeIncludes = mIncludedFilesList.values(dlh);
         removeIncludes.append(mImportedFilesList.values(dlh));
         if (mIncludedFilesList.remove(dlh) > 0 || mImportedFilesList.remove(dlh)>0) {
-            parent->removeDocs(removeIncludes);
-            parent->updateMasterSlaveRelations(this);
+            documents->removeDocs(removeIncludes);
+            documents->updateMasterSlaveRelations(this);
         }
 
 
@@ -666,7 +666,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
         Token tkCmd;
         TokenList args;
         QString cmd;
-        int cmdStart = Parsing::findCommandWithArgsFromTL(tl, tkCmd, args, j, parent->showCommentedElementsInStructure);
+        int cmdStart = Parsing::findCommandWithArgsFromTL(tl, tkCmd, args, j, documents->showCommentedElementsInStructure);
         if (cmdStart < 0) break;
         cmdStart=tkCmd.start; // from here, cmdStart is line column position of command
         cmd = curLine.mid(tkCmd.start, tkCmd.length);
@@ -902,7 +902,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
                     // optional argument points to actual root
                     // this is used to load that document
                     QString fname = findFileName(firstOptArg);
-                    LatexDocument *dc = parent->findDocumentFromName(fname);
+                    LatexDocument *dc = documents->findDocumentFromName(fname);
                     if (!dc) {
                         if(!fname.isEmpty()){
                             data.lstFilesToLoad << fname;
@@ -974,7 +974,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
         if (lp->possibleCommands["%include"].contains(cmd) ) {
             QString fn=Parsing::getArg(args, Token::file);
             StructureEntry *newInclude = new StructureEntry(this, StructureEntry::SE_INCLUDE);
-            newInclude->level = parent && !parent->indentIncludesInStructure ? 0 : lp->structureDepth() - 1;
+            newInclude->level = documents && !documents->indentIncludesInStructure ? 0 : lp->structureDepth() - 1;
             fn = removeQuote(fn);
             newInclude->title = fn;
             QString name=fn;
@@ -995,7 +995,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
             bool includeWasNotPresent = (data.removedIncludes.removeAll(fname) == 0); // don't update syntax if include was removed and reinstated
             data.updateSyntaxCheck |= includeWasNotPresent;
             mIncludedFilesList.insert(line(currentLineNr).handle(), fname);
-            LatexDocument *dc = parent->findDocumentFromName(fname);
+            LatexDocument *dc = documents->findDocumentFromName(fname);
             if (dc) {
                 childDocs.insert(dc);
                 if(!dc->masterDocument){
@@ -1020,7 +1020,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
 
         if (lp->possibleCommands["%import"].contains(cmd) && !isDefinitionArgument(firstArg)) {
             StructureEntry *newInclude = new StructureEntry(this, StructureEntry::SE_INCLUDE);
-            newInclude->level = parent && !parent->indentIncludesInStructure ? 0 : lp->structureDepth() - 1;
+            newInclude->level = documents && !documents->indentIncludesInStructure ? 0 : lp->structureDepth() - 1;
             newInclude->setContext(StructureEntry::Import);
             QDir dir(firstArg);
             QFileInfo fi(dir, Parsing::getArg(args, dlh, 1, ArgumentList::Mandatory,true,currentLineNr));
@@ -1029,7 +1029,7 @@ void LatexDocument::interpretCommandArguments(QDocumentLineHandle *dlh, const in
             QString fname = findFileName(file);
             data.updateSyntaxCheck = (data.removedIncludes.removeAll(fname) == 0); // don't update syntax if include was removed and reinstated
             mImportedFilesList.insert(line(currentLineNr).handle(), fname);
-            LatexDocument *dc = parent->findDocumentFromName(fname);
+            LatexDocument *dc = documents->findDocumentFromName(fname);
             if (dc) {
                 childDocs.insert(dc);
                 dc->setMasterDocument(this, recheckLabels && data.updateSyntaxCheck);
@@ -1213,7 +1213,7 @@ void LatexDocument::handleRescanDocuments(HandledData changedCommands){
         // includes changed
         if(!changedCommands.lstFilesToLoad.isEmpty()){
             // lex2 & argument parsing, syntax check
-            std::pair<bool,bool> result=parent->addDocsToLoad(changedCommands.lstFilesToLoad,this);
+            std::pair<bool,bool> result=documents->addDocsToLoad(changedCommands.lstFilesToLoad,this);
             bool newPackagesFound=result.first;
             bool newUserComamndsFound=result.second;
             changedCommands.lstFilesToLoad.clear();
@@ -1227,7 +1227,7 @@ void LatexDocument::handleRescanDocuments(HandledData changedCommands){
         }
         if(!changedCommands.removedIncludes.isEmpty() || !changedCommands.addedIncludes.isEmpty()){
             // argument parsing & syntax check
-            parent->removeDocs(changedCommands.removedIncludes);
+            documents->removeDocs(changedCommands.removedIncludes);
             if(!changedCommands.addedIncludes.isEmpty()){
                 recheckRefsLabels();
                 // check if new packages were added in included files
@@ -1310,7 +1310,7 @@ void LatexDocument::handleRescanDocuments(HandledData changedCommands){
         emit updateBibTeXFiles();
     // force update on citation overlays
     if (changedCommands.bibItemsChanged || changedCommands.bibTeXFilesNeedsUpdate) {
-        parent->updateBibFiles(changedCommands.bibTeXFilesNeedsUpdate);
+        documents->updateBibFiles(changedCommands.bibTeXFilesNeedsUpdate);
         // needs probably done asynchronously as bibteFiles needs to be loaded first ...
         foreach (LatexDocument *elem, getListOfDocs()) {
             if (elem->edView)
@@ -1705,7 +1705,7 @@ QString LatexDocument::findFileFromBibId(const QString &bibId)
 	QStringList collected_mentionedBibTeXFiles;
 	foreach (const LatexDocument *doc, getListOfDocs())
 		collected_mentionedBibTeXFiles << doc->listOfMentionedBibTeXFiles();
-	const QMap<QString, BibTeXFileInfo> &bibtexfiles = parent->bibTeXFiles;
+    const QMap<QString, BibTeXFileInfo> &bibtexfiles = documents->bibTeXFiles;
 	foreach (const QString &file, collected_mentionedBibTeXFiles)
 		if (bibtexfiles.value(file).ids.contains(bibId))
 			return file;
@@ -1992,8 +1992,8 @@ QList<LatexDocument *>LatexDocument::getListOfDocs(QSet<LatexDocument *> *visite
     }
 	QList<LatexDocument *>listOfDocs;
 	bool deleteVisitedDocs = false;
-	if (parent->masterDocument) {
-		listOfDocs = parent->getDocuments();
+    if (documents->masterDocument) {
+        listOfDocs = documents->getDocuments();
 	} else {
 		LatexDocument *master = this;
 		if (!visitedDocs) {
@@ -2192,7 +2192,7 @@ void LatexDocuments::addDocument(LatexDocument *document, bool hidden)
         hiddenDocuments.removeAll(document); // make sure to avoid duplicates
 	}
 	connect(document, SIGNAL(updateBibTeXFiles()), SLOT(bibTeXFilesNeedUpdate()));
-	document->parent = this;
+    document->documents = this;
 	if (masterDocument) {
 		// repaint all docs
 		foreach (const LatexDocument *doc, documents) {
@@ -2736,7 +2736,7 @@ std::pair<bool,bool> LatexDocuments::addDocsToLoad(QStringList filenames, LatexD
             LatexDocument *doc = findDocumentFromName(fn);
             if(doc==nullptr){
                 doc=new LatexDocument();
-                doc->parent=this;
+                doc->documents=this;
                 doc->setFileName(fn);
                 addDocument(doc,true);
                 if(!doc->restoreCachedData(getCachingFolder(),fn)){
@@ -2892,12 +2892,12 @@ void LatexDocument::parseMagicComment(const QString &name, const QString &val, S
 	} else if ((lowerName == "texroot") || (lowerName == "root")) {
 		QString fname = findFileName(val);
         if(!fname.isEmpty()){
-            LatexDocument *dc = parent->findDocumentFromName(fname);
+            LatexDocument *dc = documents->findDocumentFromName(fname);
             if (dc) {
                 dc->childDocs.insert(this);
                 setMasterDocument(dc);
             } else {
-                parent->addDocsToLoad(QStringList(fname),this,true);
+                documents->addDocsToLoad(QStringList(fname),this,true);
             }
             se->valid = true;
         } else {
@@ -3092,9 +3092,9 @@ void LatexDocuments::updateMasterSlaveRelations(LatexDocument *doc, bool recheck
 const LatexDocument *LatexDocument::getRootDocument(QSet<const LatexDocument *> *visitedDocs,bool breakAtSubfileRoot) const
 {
 	// special handling if explicit master is set
-    if(!parent) return nullptr;
-	if (parent && parent->masterDocument)
-		return parent->masterDocument;
+    if(!documents) return nullptr;
+    if (documents && documents->masterDocument)
+        return documents->masterDocument;
     const LatexDocument *result = this;
     if(breakAtSubfileRoot && m_isSubfileRoot){
         return result;
@@ -3108,7 +3108,7 @@ const LatexDocument *LatexDocument::getRootDocument(QSet<const LatexDocument *> 
 	if (masterDocument && !visitedDocs->contains(masterDocument))
 		result = masterDocument->getRootDocument(visitedDocs);
     if (result && result->getFileName().endsWith("bib")){
-        for(const LatexDocument *d : parent->documents) {
+        for(const LatexDocument *d : documents->documents) {
 			QMultiHash<QDocumentLineHandle *, FileNamePair>::const_iterator it = d->mentionedBibTeXFiles().constBegin();
 			QMultiHash<QDocumentLineHandle *, FileNamePair>::const_iterator itend = d->mentionedBibTeXFiles().constEnd();
 			for (; it != itend; ++it) {
@@ -3252,15 +3252,15 @@ void LatexDocument::gatherCompletionFiles(QStringList &files, QStringList &loade
     foreach (const QString &elem, files) {
         if (loadedFiles.contains(elem))
             continue;
-        if (parent->cachedPackages.contains(elem)) {
-            zw = parent->cachedPackages.value(elem);
+        if (documents->cachedPackages.contains(elem)) {
+            zw = documents->cachedPackages.value(elem);
         } else {
             // check if package is actually not depending on options
             QString fileName = LatexPackage::keyToCwlFilename(elem);
             QStringList options = LatexPackage::keyToOptions(elem);
             bool found=false;
-            if(parent->cachedPackages.contains(fileName) ){
-                zw = parent->cachedPackages.value(fileName);
+            if(documents->cachedPackages.contains(fileName) ){
+                zw = documents->cachedPackages.value(fileName);
                 found=!zw.containsOptionalSections;
             }
             if(!found){
@@ -3273,11 +3273,11 @@ void LatexDocument::gatherCompletionFiles(QStringList &files, QStringList &loade
                 zw = loadCwlFile(fileName, completerConfig, options);
                 if (!zw.notFound) {
                     fileName= zw.containsOptionalSections ? elem : fileName;
-                    parent->cachedPackages.insert(fileName, zw); // cache package
+                    documents->cachedPackages.insert(fileName, zw); // cache package
                 } else {
                     LatexPackage zw;
                     zw.packageName = fileName;
-                    parent->cachedPackages.insert(fileName, zw); // cache package as empty/not found package
+                    documents->cachedPackages.insert(fileName, zw); // cache package as empty/not found package
                 }
             }
         }
@@ -3543,7 +3543,7 @@ void LatexDocument::updateLtxCommands(bool updateAll,bool updatePackages)
             elem->reCheckSyntax();
 		}
 		// check if other document have this doc as child as well (reused doc...)
-		LatexDocuments *docs = parent;
+        LatexDocuments *docs = documents;
 		QList<LatexDocument *>lstOfAllDocs = docs->getDocuments();
 		foreach (LatexDocument *elem, lstOfAllDocs) {
 			if (listOfDocs.contains(elem))
@@ -4005,7 +4005,7 @@ bool LatexDocument::restoreCachedData(const QString &folder,const QString fileNa
     }
     if(!mIncludedFilesList.isEmpty()){
         QStringList files=mIncludedFilesList.values();
-        parent->addDocsToLoad(files,this);
+        documents->addDocsToLoad(files,this);
     }
     ja=dd.value("usercommands").toArray();
     const bool addedUserCommands=ja.size()>0;

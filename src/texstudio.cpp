@@ -4513,7 +4513,7 @@ void Texstudio::editGotoDefinition(QDocumentCursor c)
 		if (tk.type == Token::beginEnv || tk.type == Token::env) {
 			command = "\\begin{" + command + "}";
 		}
-		QString package = doc->parent->findPackageByCommand(command);
+        QString package = documents.findPackageByCommand(command);
 		package.chop(4);
 		// skip builtin packages (we cannot goto the \usepackage in this case)
 		if (package == "tex" || package == "latex-document")
@@ -5985,8 +5985,8 @@ void Texstudio::quickGraphics(const QString &graphicsFile)
 	}
 
 	QFileInfo docInfo = currentEditorView()->document->getFileInfo();
-	graphicsDlg->setTexFile(docInfo);
-    graphicsDlg->setMasterTexFile(QFileInfo(currentEditorView()->document->parent->getCompileFileName()));
+    graphicsDlg->setTexFile(docInfo);
+    graphicsDlg->setMasterTexFile(QFileInfo(documents.getCompileFileName()));
 	if (!graphicsFile.isNull()) graphicsDlg->setGraphicsFile(graphicsFile);
 
 	if (graphicsDlg->exec()) {
@@ -7734,7 +7734,7 @@ void Texstudio::texdocHelp()
 	QStringList packages;
 	if (currentEditorView()) {
 		selection = currentEditorView()->editor->cursor().selectedText();
-		foreach (const QString &key, currentEditorView()->document->parent->cachedPackages.keys()) {
+        foreach (const QString &key, documents.cachedPackages.keys()) {
 			packages << LatexPackage::keyToPackageName(key);
 		}
 

@@ -617,7 +617,7 @@ bool DefaultInputBinding::contextMenuEvent(QContextMenuEvent *event, QEditor *ed
 			QString command = ctxCommand;
 			if (ctxCommand == "\\begin" || ctxCommand == "\\end")
 				command = ctxCommand + "{" + Parsing::getArg(tl.mid(i + 1), dlh, 0, ArgumentList::Mandatory) + "}";
-			QString package = edView->document->parent->findPackageByCommand(command);
+            QString package = edView->document->documents->findPackageByCommand(command);
 			package.chop(4);
 			if (!package.isEmpty()) {
 				QAction *act = new QAction(LatexEditorView::tr("Open package documentation"), contextMenu);
@@ -630,7 +630,7 @@ bool DefaultInputBinding::contextMenuEvent(QContextMenuEvent *event, QEditor *ed
 		// help for "known" environments
 		if (tk.type == Token::beginEnv || tk.type == Token::env) {
 			QString command = "\\begin{" + tk.getText() + "}";
-			QString package = edView->document->parent->findPackageByCommand(command);
+            QString package = edView->document->documents->findPackageByCommand(command);
 			package.chop(4);
 			if (!package.isEmpty()) {
 				QAction *act = new QAction(LatexEditorView::tr("Open package documentation"), contextMenu);
@@ -2879,7 +2879,7 @@ void LatexEditorView::mouseHovered(QPoint pos)
                         int l = mLine->document()->indexOf(mLine);
                         LatexDocument *doc = qobject_cast<LatexDocument *> (editor->document());
                         if (mLine->document() != editor->document()) {
-                            doc = document->parent->findDocument(mLine->document());
+                            doc = document->documents->findDocument(mLine->document());
                             if (doc) mText = tr("<p style='white-space:pre'><b>Filename: %1</b>\n").arg(doc->getFileName());
                         }
                         if (doc)
@@ -2963,7 +2963,7 @@ void LatexEditorView::mouseHovered(QPoint pos)
 					int l = mLine->document()->indexOf(mLine);
 					LatexDocument *doc = qobject_cast<LatexDocument *> (editor->document());
 					if (mLine->document() != editor->document()) {
-						doc = document->parent->findDocument(mLine->document());
+                        doc = document->documents->findDocument(mLine->document());
 						if (doc) tooltip = tr("<p style='white-space:pre'><b>Filename: %1</b>\n").arg(doc->getFileName());
 					}
 					if (doc)
@@ -3008,7 +3008,7 @@ void LatexEditorView::mouseHovered(QPoint pos)
             if (target) {
                 int l = target->document()->indexOf(target);
                 if (target->document() != editor->document()) {
-                    doc = document->parent->findDocument(target->document());
+                    doc = document->documents->findDocument(target->document());
                     if (doc) mText = tr("<p style='white-space:pre'><b>Filename: %1</b>\n").arg(doc->getFileName());
                 }
                 if (doc)
