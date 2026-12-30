@@ -2516,10 +2516,7 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
             doc->addChild(childDoc);
             childDoc->setMasterDocument(doc,false);
         }
-        if(docs.empty()){
-            // if no child, invalidate cache explicitely
-            doc->lp->projectDocuments.clear();
-        }
+        documents.clearProjectDocumentsCaches();
     }
 
     if(!configManager.autoLoadChildren){

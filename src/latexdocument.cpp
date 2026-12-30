@@ -2383,7 +2383,7 @@ void LatexDocuments::deleteAllDocuments()
 */
 void LatexDocuments::clearProjectDocumentsCaches()
 {
-    foreach(LatexDocument *doc,documents) {
+    foreach(LatexDocument *doc,getDocuments()) {
         if (doc->lp){
             doc->lp->projectDocuments.clear();
         }
