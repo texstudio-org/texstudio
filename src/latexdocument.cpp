@@ -2368,6 +2368,8 @@ void LatexDocuments::deleteAllDocuments()
     }
     foreach(LatexDocument *document, hiddenDocuments) {
         document->saveCachingData(m_cachingFolder);
+        LatexEditorView *view = document->getEditorView();
+        delete view;
         delete document;
     }
 
