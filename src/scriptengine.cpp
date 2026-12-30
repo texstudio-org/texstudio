@@ -156,6 +156,21 @@ QJSValue getSetStrValue(QJSEngine */*engine*/)
 	return QJSValue();
 }
 
+QJSValue scriptMethodProxy(QJSEngine *engine, const QJSValue &scriptObject, const QString &methodName)
+{
+	static const QLatin1String proxyFactory(
+		"(function(object, name) {"
+		"	return function() {"
+		"		return object[name].apply(object, arguments);"
+		"	};"
+		"})"
+	);
+	QJSValue factory = engine->evaluate(proxyFactory);
+	QJSValueList arguments;
+	arguments << scriptObject << engine->toScriptValue(methodName);
+	return factory.call(arguments);
+}
+
 scriptengine::scriptengine(QObject *parent) : QObject(parent), triggerId(-1), m_editor(nullptr), m_allowWrite(false)
 {
 	engine = new QJSEngine(this);
@@ -269,13 +284,13 @@ void scriptengine::run(const bool quiet)
 		QQmlEngine::setObjectOwnership(this, QQmlEngine::CppOwnership);
 		QQmlEngine::setObjectOwnership(m_editor, QQmlEngine::CppOwnership);
 		editorValue.setProperty("cutBuffer", m_editor->cutBuffer);
-		editorValue.setProperty("insertSnippet", scriptJS.property("insertSnippet"));
-        editorValue.setProperty("getLineTokens", scriptJS.property("getLineTokens"));
-		editorValue.setProperty("replaceSelectedText", scriptJS.property("replaceSelectedText"));
-		editorValue.setProperty("search", scriptJS.property("searchFunction"));
-		editorValue.setProperty("replace", scriptJS.property("replaceFunction"));
-		editorValue.setProperty("save", scriptJS.property("save"));
-		editorValue.setProperty("saveCopy", scriptJS.property("saveCopy"));
+		editorValue.setProperty("insertSnippet", scriptMethodProxy(engine, scriptJS, "insertSnippet"));
+        editorValue.setProperty("getLineTokens", scriptMethodProxy(engine, scriptJS, "getLineTokens"));
+		editorValue.setProperty("replaceSelectedText", scriptMethodProxy(engine, scriptJS, "replaceSelectedText"));
+		editorValue.setProperty("search", scriptMethodProxy(engine, scriptJS, "searchFunction"));
+		editorValue.setProperty("replace", scriptMethodProxy(engine, scriptJS, "replaceFunction"));
+		editorValue.setProperty("save", scriptMethodProxy(engine, scriptJS, "save"));
+		editorValue.setProperty("saveCopy", scriptMethodProxy(engine, scriptJS, "saveCopy"));
 		engine->globalObject().setProperty("editor", editorValue);
 
 		cursorValue = engine->newQObject(&c);
