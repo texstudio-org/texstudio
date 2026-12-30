@@ -3798,28 +3798,8 @@ void QEditor::inputMethodEvent(QInputMethodEvent* e)
 		return;
 	}
 	*/
-//#ifdef Q_OS_MAC
     QString preEdit=e->preeditString();
-    if( !preEdit.isEmpty()){
-        int i=-1;
-        m_cursor.beginEditBlock();
-        if(preEditSet){
-            i=preEditColumnNumber;
-            m_cursor.movePosition(preEditLength,QDocumentCursor::Left,QDocumentCursor::KeepAnchor);
-        }else{
-            i=qMin(m_cursor.columnNumber(), m_cursor.anchorColumnNumber());
-        }
-        m_cursor.insertText(preEdit);
-        m_cursor.line().addOverlay(QFormatRange(i,preEdit.length(),m_preEditFormat));
-        m_cursor.endEditBlock();
-        preEditSet=true;
-        preEditColumnNumber=i;
-        preEditLength=preEdit.length();
-        preEditLineNumber=m_cursor.lineNumber();
-        updateMicroFocus();
-    }
-//#endif
-
+    // commit first, then (re)set the new preedit text, as IMEs may send both in one event
     if ( e->commitString().size() ) {
 		m_cursor.beginEditBlock();
         if(preEditSet){
@@ -3854,6 +3834,25 @@ void QEditor::inputMethodEvent(QInputMethodEvent* e)
 
 		m_cursor.endEditBlock();
 	}
+
+    if( !preEdit.isEmpty()){
+        int i=-1;
+        m_cursor.beginEditBlock();
+        if(preEditSet){
+            i=preEditColumnNumber;
+            m_cursor.movePosition(preEditLength,QDocumentCursor::Left,QDocumentCursor::KeepAnchor);
+        }else{
+            i=qMin(m_cursor.columnNumber(), m_cursor.anchorColumnNumber());
+        }
+        m_cursor.insertText(preEdit);
+        m_cursor.line().addOverlay(QFormatRange(i,preEdit.length(),m_preEditFormat));
+        m_cursor.endEditBlock();
+        preEditSet=true;
+        preEditColumnNumber=i;
+        preEditLength=preEdit.length();
+        preEditLineNumber=m_cursor.lineNumber();
+        updateMicroFocus();
+    }
 
     if( preEdit.isEmpty() && e->commitString().isEmpty() && preEditSet) {
         m_cursor.beginEditBlock();
