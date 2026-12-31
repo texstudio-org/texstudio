@@ -1944,12 +1944,9 @@ void LatexDocument::setMasterDocument(LatexDocument *doc, bool recheck)
     masterDocument = doc;
     if(doc && lp != doc->lp){
         // set lp in newly included document
-        if(lp){
-            lp->projectDocuments.clear(); // clear old cache
-        }
         lp=doc->lp;
     }
-    lp->projectDocuments.clear(); // clear cache
+    documents->clearProjectDocumentsCaches(); // clear cache
     if (recheck) {
         QList<LatexDocument *>listOfDocs = getListOfDocs();
 
@@ -1986,9 +1983,10 @@ LatexDocument *LatexDocument::getMasterDocument() const
 
 QList<LatexDocument *>LatexDocument::getListOfDocs(QSet<LatexDocument *> *visitedDocs,bool onlyChildDocs)
 {
-    if(visitedDocs==nullptr && !lp->projectDocuments.isEmpty() && !onlyChildDocs){
+    if(visitedDocs==nullptr && !lp->projectDocuments.expired() && !onlyChildDocs){
         // return cached list of documents if available
-        return lp->projectDocuments;
+        auto lst_ptr=lp->projectDocuments.lock();
+        return *lst_ptr;
     }
 	QList<LatexDocument *>listOfDocs;
 	bool deleteVisitedDocs = false;
@@ -2025,7 +2023,13 @@ QList<LatexDocument *>LatexDocument::getListOfDocs(QSet<LatexDocument *> *visite
 		delete visitedDocs;
         // save cache
         if(!onlyChildDocs){
-            lp->projectDocuments=listOfDocs;
+            auto lst_ptr=lp->projectDocuments.lock();
+            if(!lst_ptr){
+                lst_ptr=std::make_shared<QList<LatexDocument*> >();
+                lp->projectDocuments=lst_ptr;
+                documents->addCachedDocumentList(lst_ptr);
+            }
+            *lst_ptr=listOfDocs;
         }
     }
 	return listOfDocs;
@@ -2265,7 +2269,7 @@ void LatexDocuments::deleteDocument(LatexDocument *document, bool hidden, bool p
         }
         if (hidden) {
             hiddenDocuments.removeAll(document);
-            if (document->lp) document->lp->projectDocuments.clear(); // clear stale cache
+            clearProjectDocumentsCaches(); // clear stale cache
             return;
         }
         if (n > 1 && !document->getFileName().isEmpty()) { // at least one related document will be open after removal
@@ -2333,7 +2337,7 @@ void LatexDocuments::deleteDocument(LatexDocument *document, bool hidden, bool p
     } else {
         if (hidden) {
             hiddenDocuments.removeAll(document);
-            if (document->lp) document->lp->projectDocuments.clear(); // clear stale cache
+            clearProjectDocumentsCaches(); // clear stale cache
             return;
         }
         document->setFileName(document->getFileName());
@@ -2385,11 +2389,7 @@ void LatexDocuments::deleteAllDocuments()
 */
 void LatexDocuments::clearProjectDocumentsCaches()
 {
-    foreach(LatexDocument *doc,getDocuments()) {
-        if (doc->lp){
-            doc->lp->projectDocuments.clear();
-        }
-    }
+    m_cacheDocumentList.clear();
 }
 
 
@@ -2409,12 +2409,7 @@ void LatexDocuments::setMasterDocument(LatexDocument *document)
 {
 	if (document == masterDocument) return;
     // clear cache
-    if(document){
-        document->lp->projectDocuments.clear();
-    }
-    if(masterDocument){
-        masterDocument->lp->projectDocuments.clear();
-    }
+    clearProjectDocumentsCaches();
 	if (masterDocument != nullptr && masterDocument->getEditorView() == nullptr) {
         QString fn = masterDocument->getFileName();
 		LatexDocument *doc = masterDocument;
@@ -3527,6 +3522,14 @@ void LatexDocuments::requestQNFAupdate()
 {
 	emit updateQNFA();
 }
+/*!
+ * \brief put shared pointer into list
+ * \param lst_ptr
+ */
+void LatexDocuments::addCachedDocumentList(std::shared_ptr<QList<LatexDocument *> > lst_ptr)
+{
+    m_cacheDocumentList.append(lst_ptr);
+}
 
 QString LatexDocuments::findPackageByCommand(const QString command)
 {
@@ -3617,7 +3620,7 @@ void LatexDocument::setLtxCommands(QSharedPointer<LatexParser> cmds)
 {
     synChecker.setLtxCommands(cmds);
     if(lp && lp!=cmds){
-        lp->projectDocuments.clear(); // clear old cache
+        documents->clearProjectDocumentsCaches(); // clear old cache
     }
 	lp = cmds;
 

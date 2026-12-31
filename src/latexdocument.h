@@ -418,6 +418,7 @@ public:
 	QString findPackageByCommand(const QString command);
 	void requestQNFAupdate();
 
+    void addCachedDocumentList(std::shared_ptr<QList<LatexDocument*> >lst_ptr);
 signals:
 	void masterDocumentChanged(LatexDocument *masterDocument);
 	void aboutToDeleteDocument(LatexDocument *document);
@@ -435,6 +436,7 @@ public slots:
 private:
 	bool m_patchEnabled;
     QString m_cachingFolder;
+    QList<std::shared_ptr<QList<LatexDocument*> > > m_cacheDocumentList;
 };
 
 #endif // LATEXDOCUMENT_H

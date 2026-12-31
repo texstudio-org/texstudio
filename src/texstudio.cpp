@@ -2450,6 +2450,7 @@ LatexEditorView *Texstudio::load(const QString &f , bool asProject, bool recheck
     bool bibTeXmodified = documents.bibTeXFilesModified;
 
     doc = new LatexDocument(this);
+    doc->documents=&documents;
     doc->setCenterDocumentInEditor(configManager.editorConfig->centerDocumentInEditor);
     doc->enableSyntaxCheck(configManager.editorConfig->inlineSyntaxChecking && configManager.editorConfig->realtimeChecking);
     LatexEditorView *edit = new LatexEditorView(nullptr, configManager.editorConfig, doc);

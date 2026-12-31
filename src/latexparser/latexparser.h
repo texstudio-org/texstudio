@@ -48,7 +48,7 @@ public:
 	QMap<int, QString> mapSpecialArgs;
     enum ArgumentType { singleArgument, commaSeparated, multiElement };
     QMap<int, ArgumentType> mapSpecialArgumentTypes; ///< map special argument numbers to argument types
-    QList<LatexDocument*> projectDocuments; ///< list of documents in the project, used for all document related parsing, e.g. for finding labels, references, citations, etc.
+    std::weak_ptr<QList<LatexDocument*> > projectDocuments; ///< list of documents in the project, used for all document related parsing, e.g. for finding labels, references, citations, etc.
     QSet<QString> sectionCommands; ///< commands for section. Cached for quick access.
 
 	CommandDescriptionHash commandDefs; ///< command definitions
