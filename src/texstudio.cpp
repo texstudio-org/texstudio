@@ -9187,11 +9187,12 @@ void Texstudio::gotoLine(QTreeWidgetItem *item, int)
             // going to hidden doc
             // relevant for hidden master document
             bool unmodified=se->document->isClean();
+            const int cachedLine=se->getCachedLineNumber(); // a cached document is replaced on opening, se is deleted then
             LatexEditorView *edView = openExternalFile(se->document->getFileName(),"tex",se->document);
             if (edView) {
                 if(unmodified)
                     edView->document->setClean(); // work-around, unclear where that state is reset during load
-                int ln= jumpToCachedDocument ? se->getCachedLineNumber() : se->getRealLineNumber();
+                int ln= jumpToCachedDocument ? cachedLine : se->getRealLineNumber();
                 gotoLine(ln, 0, edView);
             }
         }
