@@ -793,7 +793,9 @@ void TexStudioTest::structureViewAfterExternalChange()
 
     QVERIFY2(staleItems.isEmpty(), qPrintable("outdated items: " + staleItems.join(", ")));
     // remove previous titles from other open documents
-    titles.remove(0,previousTitles);
+    for(int i=0;i<previousTitles;++i){
+        titles.removeFirst();
+    }
     QCOMPARE(titles, QStringList({"Changed 1", "Changed 2"}));
 }
 
