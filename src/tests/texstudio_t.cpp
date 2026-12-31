@@ -856,3 +856,53 @@ void TexStudioTest::openCachedSharedFile()
     }
     VERIFY_NO_STALE_REFERENCES();
 }
+
+/*!
+ * \brief comment out the include of a file which is used by another open root as well
+ */
+void TexStudioTest::commentOutSharedInclude()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project);
+    project.writeSharedProjects(2);
+
+    LatexEditorView *root1 = project.load("root1");
+    QVERIFY(root1);
+    QVERIFY(project.load("root2"));
+    QVERIFY(project.load("own1"));
+
+    txs->editors->setCurrentEditor(root1);
+    root1->editor->setCursor(root1->editor->document()->cursor(4, 0));
+    root1->editor->insertText("%");
+    VERIFY_NO_STALE_REFERENCES();
+}
+
+/*!
+ * \brief close a part of a hidden root after a shared file was loaded from the cache, see #4827
+ */
+void TexStudioTest::closePartAfterOpeningCachedSharedFile()
+{
+    Texstudio *txs = txsInstance;
+    TEST_PROJECT(project, true);
+    project.writeSharedProjects(2);
+
+    // fill the cache
+    QVERIFY(project.load("root1"));
+    QVERIFY(project.load("root2"));
+    for (const QString &name : {QString("root1"), QString("root2")}) {
+        txs->editors->setCurrentEditor(project.load(name));
+        txs->fileClose();
+    }
+
+    QVERIFY(project.load("root1"));
+    LatexEditorView *root2 = project.load("root2");
+    LatexEditorView *own2 = project.load("own2");
+    QVERIFY(root2 && own2);
+    txs->editors->setCurrentEditor(root2);
+    txs->fileClose();
+    QVERIFY(project.load("sharedA"));
+    VERIFY_NO_STALE_REFERENCES();
+    txs->editors->setCurrentEditor(own2);
+    txs->fileClose();
+    VERIFY_NO_STALE_REFERENCES();
+}

@@ -29,6 +29,8 @@ private slots:
     void closeRootsOfProjectsWithSharedFiles();
     void openCachedSharedFile_data();
     void openCachedSharedFile();
+    void commentOutSharedInclude();
+    void closePartAfterOpeningCachedSharedFile();
 
 private:
     bool allTests;
