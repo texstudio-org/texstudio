@@ -29,6 +29,9 @@ public:
     static QString toolCallText(const QString &name, const QString &arguments, const QString &result);
     static void setStreamedAnswer(QJsonArray &messages, const QString &answer);
     static void removeStoppedTurn(QJsonArray &messages, const QString &stopNote);
+    static QJsonObject fromAnthropicContent(const QJsonArray &content);
+    static QJsonArray openAIMessages(const QJsonArray &messages);
+    static QJsonArray anthropicMessages(const QJsonArray &messages);
     static QString compileReport(const QList<LatexLogEntry> &entries, const QString &baseDir, bool logUpdated);
 
     // tool functions working on a given editor, arg is the JSON argument object of the tool call
@@ -79,6 +82,7 @@ protected:
 
     QString m_response;
     QMap<int,QJsonObject> m_streamToolCalls; // tool calls assembled from streamed deltas
+    QMap<int,QJsonObject> m_streamContent; // content blocks assembled from streamed deltas (anthropic format)
     QString m_conversationFileName;
 
     QJsonArray ja_messages;
@@ -110,9 +114,9 @@ protected:
     QJsonArray makeFunctionsJsonArray(bool opanAIFormat=true) const;
     void handleToolCall(QJsonObject jo);
     void processPendingToolCalls();
-    void addToolCallMessage(const QJsonObject &toolCall);
     void addToolResultMessage(const QJsonObject &toolCall, const QString &result);
     void collectStreamToolCalls(const std::string &eventData);
+    QJsonArray streamedContent() const;
 
     void addMessage (const QString &text, Sender sender);
     void insertTextAtCursor(const QString &text);
