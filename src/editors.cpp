@@ -65,6 +65,11 @@ void Editors::addTabWidget(TxsTabWidget *w)
     connect(w, SIGNAL(closeEditorRequested(LatexEditorView*)), SLOT(requestCloseEditor(LatexEditorView*)));
 	connect(w, SIGNAL(tabBarContextMenuRequested(QPoint)), SLOT(tabBarContextMenu(QPoint)));
     connect(w, SIGNAL(tabMoved(int,int)), SIGNAL(editorsReordered()));
+	connect(w, &TxsTabWidget::editorDropped, this, [this, w](LatexEditorView *edView, int index) {
+		if (!containsEditor(edView)) return;
+		moveToTabGroup(edView, w, index);
+		emit visibleEditorsChanged();
+	});
 }
 
 void Editors::addEditor(LatexEditorView *edView, bool asCurrent)
