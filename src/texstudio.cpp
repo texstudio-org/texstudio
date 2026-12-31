@@ -13250,7 +13250,7 @@ void Texstudio::updateCurrentPosInStructure(StructureEntry *old, StructureEntry 
     for(int i=0;i<structureTreeWidget->topLevelItemCount();++i){
         QTreeWidgetItem* item=structureTreeWidget->topLevelItem(i);
         LatexDocument *doc = static_cast<LatexDocument*>(item->data(0,Qt::UserRole).value<void*>());
-        if(old && old->document!=documents.getCurrentDocument()){
+		if(old && doc!=documents.getCurrentDocument()){
             // remove cursor mark from structureView of not current document (after document switch)
             updateCurrentPosInTOCHelper(item,old);
             if(root)
