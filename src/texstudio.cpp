@@ -13067,7 +13067,7 @@ void Texstudio::updateDockVisibility(bool visible)
     QDockWidget *dock = qobject_cast<QDockWidget *>(sender());
     if (dock) {
         dock->setProperty("isVisible",visible);
-        if(dock->objectName()=="structure" && visible) updateStructureLocally(); // force update when it becomes visible
+        if(dock->objectName()=="structure" && visible) updateStructureLocally(!configManager.structureShowSingleDoc); // force update when it becomes visible
         if(dock->objectName()=="TOC" && visible) updateTOC(); // force update when it becomes visible
         if(dock->objectName()=="git" && visible){
             LatexDocument *doc=documents.getCurrentDocument();
