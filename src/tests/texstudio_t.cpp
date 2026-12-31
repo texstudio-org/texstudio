@@ -614,9 +614,12 @@ QString TexStudioTest::staleReferences()
             if (!docs.contains(child))
                 result << name + ": childDocs";
         }
-        for (LatexDocument *elem : std::as_const(doc->lp->projectDocuments)) {
-            if (!docs.contains(elem))
-                result << name + ": projectDocuments";
+        auto lst_ptr=doc->lp->projectDocuments.lock();
+        if(lst_ptr){
+            for (LatexDocument *elem : std::as_const(*lst_ptr)) {
+                if (!docs.contains(elem))
+                    result << name + ": projectDocuments";
+            }
         }
     }
     result.removeDuplicates();
@@ -739,11 +742,16 @@ void TexStudioTest::structureViewAfterCommenting()
 
     const QVariant oldVisible = txs->structureDockWidget->property("isVisible");
     txs->structureDockWidget->setProperty("isVisible", true);
-    LatexEditorView *many = project.load("many");
-    QVERIFY(many);
     QStringList staleItems, titles;
     checkStructureView(staleItems, titles);
-    const int titlesBefore = titles.size();
+    const int titlesBeforeTest = titles.size(); // open documents outside of tests
+
+    LatexEditorView *many = project.load("many");
+    QVERIFY(many);
+    titles.clear();
+    staleItems.clear();
+    checkStructureView(staleItems, titles);
+    const int titlesBefore = titles.size()-titlesBeforeTest;
 
     many->editor->selectAll();
     many->editor->toggleCommentSelection();
@@ -753,7 +761,7 @@ void TexStudioTest::structureViewAfterCommenting()
 
     QCOMPARE(titlesBefore, 5);
     QVERIFY2(staleItems.isEmpty(), qPrintable("outdated items: " + staleItems.join(", ")));
-    QCOMPARE(titles.size(), 0);
+    QCOMPARE(titles.size()-titlesBeforeTest, 0);
 }
 
 /*!
@@ -768,6 +776,9 @@ void TexStudioTest::structureViewAfterExternalChange()
 
     const QVariant oldVisible = txs->structureDockWidget->property("isVisible");
     txs->structureDockWidget->setProperty("isVisible", true);
+    QStringList staleItems, titles;
+    checkStructureView(staleItems, titles);
+    const int previousTitles=titles.size();
     LatexEditorView *many = project.load("many");
     LatexEditorView *other = project.load("other");
     QVERIFY(many && other);
@@ -775,11 +786,14 @@ void TexStudioTest::structureViewAfterExternalChange()
 
     project.write("many", "\\section{Changed 1}\n\\section{Changed 2}\n");
     many->editor->reload();
-    QStringList staleItems, titles;
+    titles.clear();
+    staleItems.clear();
     checkStructureView(staleItems, titles);
     txs->structureDockWidget->setProperty("isVisible", oldVisible);
 
     QVERIFY2(staleItems.isEmpty(), qPrintable("outdated items: " + staleItems.join(", ")));
+    // remove previous titles from other open documents
+    titles.remove(0,previousTitles);
     QCOMPARE(titles, QStringList({"Changed 1", "Changed 2"}));
 }
 
