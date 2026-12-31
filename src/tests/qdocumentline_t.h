@@ -17,8 +17,9 @@ private:
 	QDocument* doc;
 
 	bool savedFixedPitch;
-	int savedSpaceWidth, savedLeftPadding;
-	bool savedWorkAroundFPM, savedWorkAroundFSCD, savedWorkAroundFQTL;
+    qreal savedSpaceWidth, savedLeftPadding;
+    int savedWidth;
+    bool savedWorkAroundFPM, savedWorkAroundFSCD, savedWorkAroundFQTL, saveHardLineWrap;
 private slots:
 	void initTestCase();
 	void cleanupTestCase();

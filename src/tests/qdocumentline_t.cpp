@@ -34,23 +34,27 @@ void QDocumentLineTest::initTestCase(){
 	savedWorkAroundFPM = doc->hasWorkAround(QDocument::DisableFixedPitchMode);
 	savedWorkAroundFSCD = doc->hasWorkAround(QDocument::ForceSingleCharacterDrawing);
 	savedWorkAroundFQTL = doc->hasWorkAround(QDocument::ForceQTextLayout);
+    savedWidth=doc->widthConstraint();
+    saveHardLineWrap=doc->impl()->hardLineWrap();
 	
-	doc->impl()->setHardLineWrap(false);
+    doc->impl()->setHardLineWrap(false);
 	doc->setWorkAround(QDocument::DisableFixedPitchMode, false);
 	doc->setWorkAround(QDocument::ForceSingleCharacterDrawing, false);
 	doc->setWorkAround(QDocument::ForceQTextLayout, false);
-	QDocumentPrivate::m_fixedPitch = true;
-	QDocumentPrivate::m_leftPadding = 0;
-	QDocumentPrivate::m_spaceWidth = 5;
+    QDocumentPrivate::m_fixedPitch = true;
+    QDocumentPrivate::m_leftPadding = 0;
+    QDocumentPrivate::m_spaceWidth = 5;
 }
 
 void QDocumentLineTest::cleanupTestCase(){
-	QDocumentPrivate::m_fixedPitch = savedFixedPitch;
-	QDocumentPrivate::m_spaceWidth = savedSpaceWidth;
-	QDocumentPrivate::m_leftPadding = savedLeftPadding;
+    QDocumentPrivate::m_fixedPitch = savedFixedPitch;
+    QDocumentPrivate::m_leftPadding = savedLeftPadding;
+    QDocumentPrivate::m_spaceWidth = savedSpaceWidth;
 	doc->setWorkAround(QDocument::DisableFixedPitchMode, savedWorkAroundFPM);
 	doc->setWorkAround(QDocument::ForceSingleCharacterDrawing, savedWorkAroundFSCD);
 	doc->setWorkAround(QDocument::ForceQTextLayout, savedWorkAroundFQTL);
+    doc->setWidthConstraint(savedWidth);
+    doc->impl()->setHardLineWrap(saveHardLineWrap);
 }
 
 typedef QPair<int, int> IntPair;
@@ -90,7 +94,7 @@ void QDocumentLineTest::updateWrap(){
 
 	QString temp=line; temp.replace("|","");
 	doc->setText(temp+"\n\n\n",false);
-	doc->setWidthConstraint(width);
+    doc->setWidthConstraint(width);
 
 	QString fExp, fGot;
 	QList<int> frontiers;
@@ -107,7 +111,7 @@ void QDocumentLineTest::updateWrap(){
 	QList<QDocumentLineHandle*> handles;
 	for (int i=0;i<doc->lines();i++)
 		handles << doc->line(i).handle();
-	doc->applyHardLineWrap(handles);
+    doc->applyHardLineWrap(handles);
 	
 	QStringList hlw = line.split('|');
 	QString indent; 
