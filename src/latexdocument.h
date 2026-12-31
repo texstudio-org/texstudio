@@ -413,7 +413,7 @@ public:
 
 	QHash<QString, LatexPackage> cachedPackages;
     std::pair<bool,bool> addDocsToLoad(QStringList filenames, LatexDocument *parentDocument, bool isHigherLevel=false);
-	void removeDocs(QStringList removeIncludes);
+    void removeDocs(QStringList removeIncludes,LatexDocument* parentDocument=nullptr);
 	void hideDocInEditor(LatexEditorView *edView);
 	QString findPackageByCommand(const QString command);
 	void requestQNFAupdate();

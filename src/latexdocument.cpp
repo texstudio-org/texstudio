@@ -302,7 +302,7 @@ void LatexDocument::patchStructureRemoval(QDocumentLineHandle *dlh, int hint,int
         QStringList removeIncludes = mIncludedFilesList.values(dlh);
         removeIncludes.append(mImportedFilesList.values(dlh));
         if (mIncludedFilesList.remove(dlh) > 0 || mImportedFilesList.remove(dlh)>0) {
-            documents->removeDocs(removeIncludes);
+            documents->removeDocs(removeIncludes,this);
             documents->updateMasterSlaveRelations(this);
         }
 
@@ -1227,7 +1227,7 @@ void LatexDocument::handleRescanDocuments(HandledData changedCommands){
         }
         if(!changedCommands.removedIncludes.isEmpty() || !changedCommands.addedIncludes.isEmpty()){
             // argument parsing & syntax check
-            documents->removeDocs(changedCommands.removedIncludes);
+            documents->removeDocs(changedCommands.removedIncludes,this);
             if(!changedCommands.addedIncludes.isEmpty()){
                 recheckRefsLabels();
                 // check if new packages were added in included files
@@ -2690,14 +2690,24 @@ void LatexDocuments::updateBibFiles(bool updateFiles)
 	}*/
 }
 
-void LatexDocuments::removeDocs(QStringList removeIncludes)
+void LatexDocuments::removeDocs(QStringList removeIncludes,LatexDocument* parentDocument)
 {
     QSet<LatexDocument*> lstRecheckLabels;
 	foreach (QString fname, removeIncludes) {
 		LatexDocument *dc = findDocumentFromName(fname);
+        bool sharedDocument=false;
 		if (dc) {
 			foreach (LatexDocument *elem, getDocuments()) {
 				if (elem->containsChild(dc)) {
+                    if(parentDocument && elem!=parentDocument){
+                        // shared doc, special treatment, i.e. do not actually delete
+                        sharedDocument=true;
+                        if(parentDocument == dc->getMasterDocument()){
+                            // reset masterDocument to a still valid one
+                            dc->setMasterDocument(elem,false);
+                        }
+                        continue;
+                    }
 					elem->removeChild(dc);
                     if(!dc->labelItems().isEmpty()){
                         elem->recheckRefsLabels();
@@ -2708,13 +2718,13 @@ void LatexDocuments::removeDocs(QStringList removeIncludes)
         if (dc) {
             bool childIsOpen=true; // if dc is not hidden, reset masterDocument
             QList<LatexDocument*>children=dc->getListOfDocs(nullptr,true);
-            if(dc->isHidden()){
+            if(!sharedDocument && dc->isHidden()){
                 // check if child documents are still open, if yes -> don't delete
                 childIsOpen=std::any_of(children.begin(),children.end(),[this](LatexDocument *child){
                     return !child->isHidden();
                 });
             }
-            if(!childIsOpen){
+            if(!childIsOpen && !sharedDocument){
                 QStringList toremove = dc->includedFiles();
                 dc->setMasterDocument(nullptr,false);
                 hiddenDocuments.removeAll(dc);
