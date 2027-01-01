@@ -5752,8 +5752,7 @@ void Texstudio::insertFromAction()
 			completer->close();
 		execMacro(Macro::fromTypedTag(action->data().toString()), MacroExecContext(), true);
 		generateMirror();
-		outputView->setMessage(CodeSnippet(action->whatsThis(), false).lines.join("\n"));
-    }
+	}
 }
 
 void Texstudio::insertTextFromAction()
