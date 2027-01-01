@@ -66,7 +66,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="249"/>
         <source>Query stopped.</source>
-        <translation type="unfinished"/>
+        <translation>Запрос остановлен.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="384"/>
@@ -907,12 +907,12 @@ Please change your configuration and define command lists only at &apos;Options 
     <message>
         <location filename="../src/chatdelegate.cpp" line="235"/>
         <source>Copy content to clipboard</source>
-        <translation type="unfinished"/>
+        <translation>Копировать содержимое в буфер обмена</translation>
     </message>
     <message>
         <location filename="../src/chatdelegate.cpp" line="239"/>
         <source>Insert content into document</source>
-        <translation type="unfinished"/>
+        <translation>Вставить содержимое в документ</translation>
     </message>
 </context>
 <context>
@@ -3119,7 +3119,7 @@ Note: Changing this setting will only affect documents that are opened afterward
     <message>
         <location filename="../src/configdialog.ui" line="4333"/>
         <source>Canvas Color:</source>
-        <translation type="unfinished"/>
+        <translation>Цвет холста:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4397"/>
@@ -3139,7 +3139,7 @@ Note: Changing this setting will only affect documents that are opened afterward
     <message>
         <location filename="../src/configdialog.ui" line="4750"/>
         <source>Background color between pages. Specify as a hexadecimal RGB value (e.g., #A0A0A0). Clearing the value restores the default behavior.</source>
-        <translation type="unfinished"/>
+        <translation>Цвет фона между страницами. Задайте как шестнадцатиричное RGB-значение (например #A0B3CD). Удаление значения восстанавливает поведение по умолчанию.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="4831"/>
@@ -9728,7 +9728,7 @@ You can use \1 to \9 in the replace text to insert a submatch.</source>
         <location filename="../src/spellerutility.cpp" line="275"/>
         <location filename="../src/spellerutility.cpp" line="281"/>
         <source>Dictionary import failed: Could not copy %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка импорта словаря: не удалось скопировать %1 в %2.</translation>
     </message>
 </context>
 <context>

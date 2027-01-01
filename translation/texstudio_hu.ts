@@ -66,7 +66,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="249"/>
         <source>Query stopped.</source>
-        <translation type="unfinished"/>
+        <translation>Lekérdezés leállítva.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="384"/>
@@ -908,12 +908,12 @@ Módosítsa a beállításait és csak a „Beállítások -&gt; TeXstudio beál
     <message>
         <location filename="../src/chatdelegate.cpp" line="235"/>
         <source>Copy content to clipboard</source>
-        <translation type="unfinished"/>
+        <translation>Tartalom másolása a vágólapra</translation>
     </message>
     <message>
         <location filename="../src/chatdelegate.cpp" line="239"/>
         <source>Insert content into document</source>
-        <translation type="unfinished"/>
+        <translation>Tartalom beszúrása a dokumentumba</translation>
     </message>
 </context>
 <context>
@@ -9705,7 +9705,7 @@ A \1-től \9-ig terjedő kifejezések szövegrészeket helyettesíthetnek.</tran
         <location filename="../src/spellerutility.cpp" line="275"/>
         <location filename="../src/spellerutility.cpp" line="281"/>
         <source>Dictionary import failed: Could not copy %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>A szótár importálása sikertelen: Nem sikerült a(z) %1 másolása a(z) %2 helyre.</translation>
     </message>
 </context>
 <context>
