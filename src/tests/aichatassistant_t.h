@@ -126,6 +126,24 @@ private slots:
 		QVERIFY(AIChatAssistant::tfUndo(&editor, "").startsWith("operation:failed"));
 	}
 
+	void invalidSplitterRatio() {
+		ConfigManager *config=dynamic_cast<ConfigManager *>(ConfigManagerInterface::getInstance());
+		QVERIFY(config);
+		const qreal oldSplitter=config->ai_splitter;
+		config->ai_splitter=qQNaN(); // as stored by older versions
+		{
+			AIChatAssistant assistant;
+		}
+		// never shown, so the splitter has no sizes to store
+		QVERIFY(qIsNaN(config->ai_splitter));
+		config->ai_splitter=0.4;
+		{
+			AIChatAssistant assistant;
+		}
+		QVERIFY(!qIsNaN(config->ai_splitter));
+		config->ai_splitter=oldSplitter;
+	}
+
 	void compileReport() {
 		QList<LatexLogEntry> entries;
 		entries << LatexLogEntry("/doc/main.tex", LT_WARNING, 3, 1, "Reference undefined")

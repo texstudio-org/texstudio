@@ -64,7 +64,8 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     wdgtTree->hide();
 
     // Set the stretch factors (30:70 ratio)
-    int ratio=qRound(config->ai_splitter*100);
+    // NaN may have been stored in the settings by older versions
+    int ratio=qIsNaN(config->ai_splitter) ? 30 : qRound(config->ai_splitter*100);
     hlBrowser->setStretchFactor(0, ratio);  // 30% for wdgtTree
     hlBrowser->setStretchFactor(1, 100-ratio);  // 70% for chatView
 
@@ -179,7 +180,8 @@ AIChatAssistant::~AIChatAssistant()
     config->ai_width=width();
     config->ai_height=height();
     QList<int> sizes=hlBrowser->sizes();
-    config->ai_splitter=sizes[0]/(double)(sizes[0]+sizes[1]);
+    if(sizes[0]+sizes[1]>0) // both are 0 if the splitter was never laid out
+        config->ai_splitter=sizes[0]/(double)(sizes[0]+sizes[1]);
     if (networkManager) {
         networkManager->deleteLater();
         networkManager=nullptr;

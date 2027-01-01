@@ -36,7 +36,8 @@ void LatexEditorViewTest::displayNameForUI()
     QFETCH(QString, otherFile);
     QFETCH(bool, hidden);
     QFETCH(QString, expected);
-    LatexEditorViewConfig config = *edView->getConfig();
+    // must be a reference: the view's global input binding keeps the config pointer
+    LatexEditorViewConfig &config = *edView->getConfig();
     LatexDocuments documents;
     LatexDocument other;
     const QDir base(QDir::temp().absoluteFilePath("txs-display-names"));
@@ -63,7 +64,7 @@ void LatexEditorViewTest::displayNameForUI()
 
 void LatexEditorViewTest::displayNameForUIChanges()
 {
-    LatexEditorViewConfig config = *edView->getConfig();
+    LatexEditorViewConfig &config = *edView->getConfig();
     LatexDocuments documents;
     LatexDocument other;
     const QDir base(QDir::temp().absoluteFilePath("txs-display-names"));
@@ -125,7 +126,7 @@ void LatexEditorViewTest::displayNameForUIChanges()
 
 void LatexEditorViewTest::displayNameForUISplitEditors()
 {
-    LatexEditorViewConfig config = *edView->getConfig();
+    LatexEditorViewConfig &config = *edView->getConfig();
     LatexDocuments documents;
     LatexDocument doc, other;
     documents.addDocument(&doc);
