@@ -66,7 +66,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="249"/>
         <source>Query stopped.</source>
-        <translation type="unfinished"/>
+        <translation>Запит зупинено.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="384"/>
@@ -907,12 +907,12 @@ Please change your configuration and define command lists only at &apos;Options 
     <message>
         <location filename="../src/chatdelegate.cpp" line="235"/>
         <source>Copy content to clipboard</source>
-        <translation type="unfinished"/>
+        <translation>Копіювати вміст до буфера обміну</translation>
     </message>
     <message>
         <location filename="../src/chatdelegate.cpp" line="239"/>
         <source>Insert content into document</source>
-        <translation type="unfinished"/>
+        <translation>Вставити вміст у документ</translation>
     </message>
 </context>
 <context>
@@ -9727,7 +9727,7 @@ r* буде шукати будь-яке число r, r+ рівне rr*, a? р�
         <location filename="../src/spellerutility.cpp" line="275"/>
         <location filename="../src/spellerutility.cpp" line="281"/>
         <source>Dictionary import failed: Could not copy %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>Імпорт словника провалився: неможливо скопіювати %1 до %2</translation>
     </message>
 </context>
 <context>

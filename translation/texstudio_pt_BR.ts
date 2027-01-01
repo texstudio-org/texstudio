@@ -66,7 +66,7 @@
     <message>
         <location filename="../src/aichatassistant.cpp" line="249"/>
         <source>Query stopped.</source>
-        <translation type="unfinished"/>
+        <translation>A consulta parou.</translation>
     </message>
     <message>
         <location filename="../src/aichatassistant.cpp" line="384"/>
@@ -907,12 +907,12 @@ Por favor, mude sua configuração e defina listas de comandos somente em &apos;
     <message>
         <location filename="../src/chatdelegate.cpp" line="235"/>
         <source>Copy content to clipboard</source>
-        <translation type="unfinished"/>
+        <translation>Copiar conteúdo para a memória</translation>
     </message>
     <message>
         <location filename="../src/chatdelegate.cpp" line="239"/>
         <source>Insert content into document</source>
-        <translation type="unfinished"/>
+        <translation>Inserir conteúdo no documento</translation>
     </message>
 </context>
 <context>
@@ -9724,7 +9724,7 @@ Você pode usar \1 a \9 no texto para gerar um refinamento.</translation>
         <location filename="../src/spellerutility.cpp" line="275"/>
         <location filename="../src/spellerutility.cpp" line="281"/>
         <source>Dictionary import failed: Could not copy %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>Falha ao importar o dicionário: impossível copiar %1 para %2</translation>
     </message>
 </context>
 <context>
