@@ -707,7 +707,7 @@ ConfigManager::ConfigManager(QObject *parent): QObject (parent),
     registerOption("AIchat/KnownModels",&ai_knownModels,QStringList(),nullptr);
     registerOption("AIchat/SystemPrompt",&ai_systemPrompt,"You are an assistant in a latex editor. You generate valid latex code inside an existing documents. You don't explain your result.");
     registerOption("AIchat/Temperature",&ai_temperature,"-");
-    registerOption("AIchat/maxTokens",&ai_maxTokens,1024);
+    registerOption("AIchat/maxTokens",&ai_maxTokens,8192);
     registerOption("AIchat/RecordConversation",&ai_recordConversation,true,&pseudoDialog->cbAIRecordConversation);
     registerOption("AIchat/StreamResults",&ai_streamResults,false);
     registerOption("AIchat/UseFunctions",&ai_useFunctions,true,&pseudoDialog->cbAIUseTools);

@@ -614,6 +614,14 @@ void AIChatAssistant::slotOptions()
     hl->addWidget(lblTemp);
     hl->addWidget(leTemp);
     ly->addLayout(hl);
+    auto *sbMaxTokens=new QSpinBox();
+    sbMaxTokens->setRange(1,10000000);
+    sbMaxTokens->setValue(config->ai_maxTokens);
+    auto *lblMaxTokens=new QLabel(tr("Max tokens"));
+    auto *hlMaxTokens=new QHBoxLayout();
+    hlMaxTokens->addWidget(lblMaxTokens);
+    hlMaxTokens->addWidget(sbMaxTokens);
+    ly->addLayout(hlMaxTokens);
     auto *cbStream=new QCheckBox(tr("Stream results"));
     cbStream->setChecked(config->ai_streamResults);
     ly->addWidget(cbStream);
@@ -626,6 +634,7 @@ void AIChatAssistant::slotOptions()
             config->ai_systemPrompt=leSystemPrompt->toPlainText();
         if(config->ai_provider!=3)
             config->ai_temperature=leTemp->text();
+        config->ai_maxTokens=sbMaxTokens->value();
         config->ai_streamResults=cbStream->isChecked();
         dlg.close();
     });
