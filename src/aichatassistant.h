@@ -104,6 +104,7 @@ protected:
 
     QNetworkAccessManager *networkManager;
     QNetworkReply *m_reply = nullptr;
+    void generateNewConversationName();
     void writeToFile(QString filename, QString content);
     QString makeJsonDoc() const;
     void updateConversationForChatview();

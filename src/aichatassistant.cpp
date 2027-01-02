@@ -206,15 +206,12 @@ void AIChatAssistant::clearConversation()
 {
     abortRequest();
     ja_messages=QJsonArray();
-    const QString fileName=QDateTime::currentDateTime().toString("yyyyMMddHHmmss")+"_conversation.json";
-    m_conversationFileName=config->configBaseDir+"/ai_conversation/"+fileName;
     // clear result widget
     chatmodel->clear();
     // clear textedit
     leEntry->clear();
     // append new filename to list of conversations
-    AIQueryStorageModel *model=dynamic_cast<AIQueryStorageModel *>(treeView->model());
-    model->addFileName(fileName);
+    generateNewConversationName();
 }
 /*!
  * \brief execute query from outer level
@@ -229,6 +226,10 @@ void AIChatAssistant::executeQuery()
  */
 void AIChatAssistant::slotSend(bool fromToolCall)
 {
+    // start new conversation if not yet set
+    if(m_conversationFileName.isEmpty()){
+        generateNewConversationName();
+    }
     if(config->ai_provider==0){
         //disabled
         // TODO
@@ -931,6 +932,17 @@ bool AIChatAssistant::eventFilter(QObject *obj, QEvent *event)
     }
 
     return QWidget::eventFilter(obj, event);
+}
+/*!
+ * \brief generate a new conversation file name
+ */
+void AIChatAssistant::generateNewConversationName()
+{
+    const QString fileName=QDateTime::currentDateTime().toString("yyyyMMddHHmmss")+"_conversation.json";
+    m_conversationFileName=config->configBaseDir+"/ai_conversation/"+fileName;
+
+    AIQueryStorageModel *model=dynamic_cast<AIQueryStorageModel *>(treeView->model());
+    model->addFileName(fileName);
 }
 /*!
  * \brief write content to file
