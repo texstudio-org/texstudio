@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/12/11 for v16.40.0
+# Matthew Bertucci 2026/12/23 for v16.41.0
 
 #include:iftex
 
@@ -3135,6 +3135,7 @@ tubi
 tui
 tumblr
 turbo
+turbopack
 turborepo
 turbosquid
 turkishairlines

@@ -1,5 +1,5 @@
 # enumext package
-# Matthew Bertucci 2026/11/29 for v2.7
+# Matthew Bertucci 2026/12/21 for v2.8
 
 #include:multicol
 
@@ -26,6 +26,7 @@
 \setenumextmeta*{key name%specialDef}{keyvals}#s#%enumextmetakey
 
 \AddEnumextCounter{counter style}{widest label}
+\AddEnumextCounter[list of values]{counter style}{widest label}
 
 \resetenumext{counter}
 \resetenumext[level]{counter}

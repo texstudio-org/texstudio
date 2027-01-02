@@ -1,5 +1,5 @@
 # univie-ling-expose class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.11
 
 #include:class-scrartcl
 #include:array
@@ -286,13 +286,17 @@ apamaxprtauth=%<number%>
 \weblink{URL}[date]#U
 \SetURLDate{date}
 \urldate{date}
+\motto{text}
+\motto[source%text]{text}
+\mottosourceformat{arg}#*
 
-\footnumwidth#*
+\footnumwidth#S
 \lecsemshort#S
 \lecsemverb#S
 \origtableofcontents#S
-\maxfn#*
-\urlprefix#*
+\maxfn#S
+\urlprefix#S
+\SemTag{arg1}{arg2}#S
 
 # from T1 option of fontenc
 \DH#n

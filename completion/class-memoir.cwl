@@ -1,16 +1,21 @@
-# updated 2026/11/29 for v3.8.5
+# updated 2027/01/02 for v3.9.3
 
-#include:iftex
 #include:array
+#include:booktabs
+#include:changepage
 #include:dcolumn
 #include:delarray
-#include:tabularx
-#include:booktabs
 #include:etoolbox
-#include:xpatch
+#include:ifmtarg
+#include:iftex
 #include:nameref
-#include:verbatim
+#include:needspace
+#include:newfile
+#include:nextpage
 #include:shortvrb
+#include:tabularx
+#include:verbatim
+#include:xpatch
 
 #keyvals:\documentclass/memoir#c
 10pt
@@ -104,7 +109,6 @@ twoside
 \addperiod{text}#*
 \addtonotes{text}#*
 \addtopsmarks{pagestyle%keyvals}{prepend}{append}#*
-\addtostream{stream}{text}#*
 \afterbookskip#*
 \afterchapskip#*
 \afterchapternum#*
@@ -159,8 +163,6 @@ twoside
 \beforesubparaskip#*
 \beforesubsecskip#*
 \beforesubsubsecskip#*
-\begin{adjustwidth*}{left%l}{right%l}
-\begin{adjustwidth}{left%l}{right%l}
 \begin{altverse}
 \begin{appendices}
 \begin{bibitemlist}
@@ -213,7 +215,6 @@ twoside
 \begin{verbatimoutput}{file}#V
 \begin{vminipage}
 \begin{vplace}
-\begin{writeverbatim}{stream}#V
 \begintheglossaryhook#*
 \bibintoc#*
 \bibitemsep#*
@@ -462,8 +463,6 @@ twoside
 \changeglossref{thecounter}#*
 \changeglossref[file]{thecounter}#*
 \changemarks#*
-\changepage{textheight}{textwidth}{evensidemargin}{oddsidemargin}{columnsep}{topmargin}{headheight}{headsep}{footskip}#*
-\changetext{textheight}{textwidth}{evensidemargin}{oddsidemargin}{columnsep}#*
 \changetocdepth{integer}#*
 \chapindent#*
 \chapnamefont#*
@@ -530,7 +529,6 @@ nearest
 #endkeyvals
 \checkarrayindex{array name}{index}#*
 \checkifinteger{number}#*
-\checkoddpage#*
 \checkthelayout#*
 \checkthelayout[algorithm%keyvals]#*
 #keyvals:\checkthelayout
@@ -543,14 +541,8 @@ nearest
 \clearforchapter#*
 \clearmark{mark}#*
 \clearplainmark{mark}#*
-\cleartoevenpage#*
-\cleartoevenpage[text]#*
-\cleartooddpage#*
-\cleartooddpage[text]#*
 \cleartorecto#*
 \cleartoverso#*
-\closeinputstream{stream}#*
-\closeoutputstream{stream}#*
 \cmd{cmd}#*
 \cmdprint{cmd}#*
 \colorchapnum#*
@@ -569,7 +561,6 @@ nearest
 \contsubtop[short text%text]{text}
 \contsubtop[short text%text][subtitle%text]{text}
 \copypagestyle{copy%specialDef}{original%keyvals}#*s#%pagestyle
-\cplabel#*
 \createmark{sec}{marks%keyvals}{show}{prefix}{postfix}#*
 \createplainmark{type}{marks%keyvals}{text}#*
 #keyvals:\createmark,\createplainmark
@@ -591,14 +582,11 @@ right
 \DoubleSpacing*#*
 \dropchapter{length}#*
 \droptitle#*
-\easypagecheck#*
 \emptythanks#*
 \EmulatedPackage{package}#*
 \EmulatedPackage{package}[date]#*
 \EmulatedPackageWithOptions{options}{package}#*
 \EmulatedPackageWithOptions{options}{package}[date]#*
-\end{adjustwidth*}
-\end{adjustwidth}
 \end{altverse}
 \end{appendices}
 \end{bibitemlist}
@@ -644,7 +632,6 @@ right
 \end{verbatimoutput}
 \end{vminipage}
 \end{vplace}
-\end{writeverbatim}
 \endMakeFramed#*
 \ensureonecol#*
 \epigraph{text}{source}
@@ -833,9 +820,6 @@ right
 \ifnotnumtonameallcaps#S
 \notnumtonameallcapstrue#S
 \notnumtonameallcapsfalse#S
-\ifoddpage#*
-\oddpagetrue#S
-\oddpagefalse#S
 \ifonecolglossary#S
 \onecolglossarytrue#S
 \onecolglossaryfalse#S
@@ -886,9 +870,6 @@ right
 \starpatterntrue#S
 \starpatternfalse#S
 \IfStreamOpen{stream}{true}{false}#*
-\ifstrictpagecheck#*
-\strictpagechecktrue#S
-\strictpagecheckfalse#S
 \ignorenoidxfile#*
 \iiirdstring#*
 \iindstring#*
@@ -1084,10 +1065,6 @@ none
 \midsloppy#*
 \miniscule#*
 \minusname#*
-\movetoevenpage#*
-\movetoevenpage[text]#*
-\movetooddpage#*
-\movetooddpage[text]#*
 \mpjustification#*
 \msdoublespacing#*
 \mssinglespacing#*
@@ -1098,9 +1075,6 @@ none
 \namenumberand#*
 \namenumbercomma#*
 \nametest{string1}{string2}#*
-\Needspace{length}#*
-\Needspace*{length}#*
-\needspace{length}#*
 \newarray{array name}{low}{high}#*
 \newcomment{envname}#*N
 \newfixedcaption{cmd}{float}#*d
@@ -1108,7 +1082,6 @@ none
 \newfloat{envname}{ext}{capname}#*N
 \newfloat[within]{envname}{ext}{capname}#*N
 \newfootnoteseries{series}#*
-\newinputstream{stream}#*
 \newleadpage*[pagestyle%keyvals]{cmd}{title}#*d
 \newleadpage*{cmd}{title}#*d
 \newleadpage[pagestyle%keyvals]{cmd}{title}#*d
@@ -1116,8 +1089,6 @@ none
 \newlistentry{counter}{ext}{level-1}#*
 \newlistentry[within]{counter}{ext}{level-1}#*
 \newlistof{csname}{ext}{name}#*
-\newoutputstream{stream}#*
-\newpmemlabel{arg1}{arg2}#*
 \newsubfloat{float}#*
 \nNamec#*
 \nNamei#*
@@ -1211,9 +1182,7 @@ none
 \OnehalfSpacing*#*
 \onelineskip
 \openany#*
-\openinputfile{file}{stream}#*
 \openleft#*
-\openoutputfile{file}{stream}#*
 \openright#*
 \ordinal{number}#*
 \OrdinalToName{number}#*
@@ -1307,8 +1276,6 @@ none
 \plainfootnotes#*
 \plainfootstyle{series}#*
 \PlainPoemTitle#*
-\pmemlabel{label}#*
-\pmemlabelref{key}#*
 \pmname#*
 \pnchap#*
 \pnschap#*
@@ -1396,12 +1363,8 @@ none
 \raggedyright#*
 \raggedyright[space%l]#*
 \ragrparindent#*
-\readaline{stream}#*
 \readboxedverbatim{stream}#*
 \readboxedverbatim*{stream}#*
-\readstream{stream}#*
-\readverbatim{stream}#*
-\readverbatim*{stream}#*
 \refixpagelayout#*
 \registrationColour{mark}#*
 \renewfixedcaption{cmd}{float}#*
@@ -1644,7 +1607,6 @@ none
 \stocksmallroyalvo#*
 \stockstatement#*
 \stocksuperroyalvo#*
-\strictpagecheck#*
 \stringtoarray{array name}{string}#*
 \subbottom{text}
 \subbottom[short text%text]{text}

@@ -1,7 +1,5 @@
 # ccicons package
-# Matthew Bertucci 8/22/2021 for v1.6
-
-#include:xkeyval
+# Matthew Bertucci 2026/12/21 for v1.7.1
 
 #keyvals:\usepackage/ccicons#c
 scale=%<factor%>

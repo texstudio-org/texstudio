@@ -1,7 +1,7 @@
 # xeCJK package
 # Darcy Hu <hot123tea123@gmail.com> 2016
 #modified zepinglee 30 Jan 2021
-# updated 27 July 2026 for v3.10.4
+# updated 22 December 2026 for v3.11
 
 #include:xetex
 #include:xtemplate
@@ -73,7 +73,7 @@ experiment/punct-measure-fix#true,false
 experiment/boundary-register={%<settings%>}
 #
 Verb=#true,false,env,env+
-LoadFandol#true,false
+LoadYinshui#true,false
 #endkeyvals
 
 # key completion does not work in final arg so alternative syntax used below

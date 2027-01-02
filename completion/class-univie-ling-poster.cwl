@@ -1,5 +1,5 @@
 # univie-ling-poster class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.10
 
 #include:class-beamer
 #include:etoolbox

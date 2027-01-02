@@ -1,15 +1,16 @@
 # tablefootnote package
-# Matthew Bertucci 11/29/2021 for v1.1c
+# Matthew Bertucci 12/22/2026 for v2.0a
 
 #include:ltxcmds
-#include:letltxmacro
-#include:xifthen
-#include:etoolbox
+
+#keyvals:\usepackage/tablefootnote#c
+check
+#endkeyvals
 
 \tablefootnote{text}
 \tablefootnote[number]{text}
+\tfnprintnotes
 
-\swtablemakefntext{text}#*
 \tablemakefntext{text}#S
-\tfnendorigsidewaystable#S
-\tfnorigsidewaystable#S
+\thetfnref#S
+\thetfnorignumber#S

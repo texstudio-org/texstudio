@@ -1,7 +1,7 @@
 # ctex package
 # Darcy Hu <hot123tea123@gmail.com> 2016
 #modified zepinglee 30 Jan 2021
-# updated 03 December 2026 for v2.6.6
+# updated 21 December 2026 for v2.6.8
 
 #include:zhnumber
 
@@ -41,7 +41,7 @@ engine=%<engine%>
 
 # package or \ctexset keys
 #keyvals:\ctexset,\usepackage/ctex#c
-fontset=#adobe,fandol,founder,hanyi,mac,macnew,macold,ubuntu,windows,none
+fontset=#adobe,fandol,founder,hanyi,mac,macnew,macold,ubuntu,windows,yinshui,none
 #
 # Sec. 5.3
 punct=#quanjiao,banjiao,kaiming,CCT,plain
