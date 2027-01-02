@@ -124,8 +124,8 @@ noprint#true,false
 \PlainTeX
 \meta{arg}
 \OnlyDescription
-\MaybeStop{finale code}
-\StopEventually{finale code}#*
+\MaybeStop{finale code%text}
+\StopEventually{finale code%text}#*
 \Finale
 \AlsoImplementation
 \changes{version}{date}{text}

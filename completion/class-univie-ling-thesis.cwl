@@ -1,5 +1,5 @@
 # univie-ling-thesis class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.11
 
 #include:class-scrreprt
 #include:array
@@ -7,7 +7,7 @@
 #include:fontenc
 # loads T1 option of fontenc
 #include:mathpazo
-#include:sourcesanspro
+#include:sourcesans
 #include:sourcecodepro
 #include:url
 #include:geometry
@@ -302,6 +302,9 @@ apamaxprtauth=%<number%>
 \weblink{URL}[date]#U
 \SetURLDate{date}
 \urldate{date}
+\motto{text}
+\motto[source%text]{text}
+\mottosourceformat{arg}#*
 
 #keyvals:\thesistype
 magister
@@ -317,6 +320,7 @@ diss
 \maxfn#S
 \origtableofcontents#S
 \urlprefix#S
+\SemTag{arg1}{arg2}#S
 
 # from T1 option of fontenc
 \DH#n

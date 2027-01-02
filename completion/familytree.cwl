@@ -1,5 +1,5 @@
 # familytree package
-# Matthew Bertucci 2022/06/29 for v3.1
+# Matthew Bertucci 2026/12/22 for v3.3
 
 #include:relsize
 
@@ -50,6 +50,11 @@
 \matrilineal
 \ftmatrilineal#*
 
+\continued{text}
+\continued[label]{text}#l
+\ftcontinued{text}#*
+\ftcontinued[label]{text}#*l
+
 \nameboxcfg{space from child mark}{font}{space to maleline}{maleline length}
 \ftnameboxcfg{space from child mark}{font}{space to maleline}{maleline length}#*
 \cmarkboxcfg{space between two lines}{line length}
@@ -58,6 +63,8 @@
 \fttitleboxcfg{indent}{font}{linestretch}{vspace to individual name}
 \optboxcfg{vspace to individual name}{indent}{font}{linestretch}
 \ftoptboxcfg{vspace to individual name}{indent}{font}{linestretch}#*
+\namecenterref{reference text%text}
+\ftnamecenterref{reference text%text}#*
 
 ## Sibling Box (ft-sibling.dtx) ##
 \sblngdef{new box name}{list of individual boxes}
@@ -84,6 +91,14 @@
 \ftpcdef{new box name}{parent box name}{child box name}#*
 \gensdef{new box name}{parent box name}{list of connection pairs}
 \ftgensdef{new box name}{parent box name}{list of connection pairs}#*
+\ifftgensspread#*
+\ftgensspreadfalse
+\ftgensspreadtrue
+\ifftgensalign#*
+\ftgensalignfalse
+\ftgensaligntrue
+\gensheading{new box name}{root box name}{label list%plain}
+\ftgensheading{new box name}{root box name}{label list%plain}#*
 
 ## Marriage Box (ft-marriage.dtx) ##
 \mrrgdef{new box name}{spouse list A}{oneself}{spouse list B}

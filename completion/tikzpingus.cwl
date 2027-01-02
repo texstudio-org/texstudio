@@ -1,5 +1,5 @@
 # tikzpingus package
-# Matthew Bertucci 2026/03/04 for v1.4
+# Matthew Bertucci 2026/12/24 for v1.5
 
 #include:etoolbox
 #include:tikz
@@ -25,6 +25,11 @@ manual-layers
 \pingudefaultsappend{options%keyvals}
 
 #keyvals:\pingu#c,\pingudefaults#c,\pingudefaultsappend#c
+anchor=%<anchor or point%>
+right of=%<name:distance%>
+left of=%<name:distance%>
+above of=%<name:distance%>
+below of=%<name:distance%>
 random from={{%<keyvals1%>}{%<keyvals2%>}%<...%>}
 name=%<text%>
 scale=%<factor%>
@@ -138,7 +143,7 @@ hairs color=#%color
 hairstyle=#none,normal,!random
 hairstyle none=#%color
 hairstyle normal=#%color
-bill=#none,normal,foreground,flat,open,angry,!random
+bill=#none,normal,foreground,flat,open,smile,pointed,angry,!random
 bill color=#%color
 bill above#true,false
 bill none=#%color
@@ -146,6 +151,8 @@ bill normal=#%color
 bill foreground=#%color
 bill flat=#%color
 bill open=#%color
+bill smile=#%color
+bill pointed=#%color
 bill angry=#%color
 :line
 :fill
@@ -185,6 +192,7 @@ cup=#%color
 cup straw=#%color
 cup steam=#%color
 cup steam shift=##L
+cup steam opacity=%<factor%>
 medal
 medal=#%color
 medal band=#%color
@@ -197,6 +205,20 @@ silver medal
 silver medal=%<text%>
 bronze medal
 bronze medal=%<text%>
+rectmedal
+rectmedal=#%color
+rectmedal band=#%color
+rectmedal shade=#%color
+rectmedal width=##L
+rectmedal height=##L
+rectmedal shade width=##L
+rectmedal text=%<text%>
+gold rectmedal
+gold rectmedal=%<text%>
+silver rectmedal
+silver rectmedal=%<text%>
+bronze rectmedal
+bronze rectmedal=%<text%>
 eye patch left
 eye patch left=#%color
 eye patch right
@@ -287,6 +309,7 @@ rook shade=#%color
 halo
 halo=#%color
 halo raise=##L
+halo position={%<angle%>:(%<x,y%>){%<scale%>}}
 halo glow#true,false
 halo above#true,false
 strawhat
@@ -447,6 +470,10 @@ on horse
 on horse=#%color
 on horse flip#true,false
 on horse donkey#true,false
+on horse reindeer#true,false
+on horse antlers=#%color
+on horse fur=#%color
+on horse reindeer nose=#%color
 on horse has base#true,false
 on horse has bounding box#true,false
 on horse draw=#%color
@@ -567,6 +594,172 @@ blush
 blush=#%color
 blush second=#%color
 blush opacity=%<factor%>
+marks
+marks=#%color
+marks shape=#air,water,earth,fire,lightning
+marks cheeks
+marks cheeks=#%color
+marks glow=#%color
+marks head#true,false
+marks wings#true,false
+marks opacity=%<factor%>
+marks scale=%<factor%>
+marks lines#true,false
+marks lines color=#%color
+marks lines width=##L
+water arch
+water arch=#%color
+water arch height=##L
+water arch glow
+water arch glow=#%color
+water arch stream=#%color
+water arch foam=#%color
+water arch drops=#%color
+water arch width=##L
+water arch spread=##L
+water arch opacity=%<factor%>
+water arch behind#true,false
+water curl
+water curl=#%color
+water curl glow
+water curl glow=#%color
+water curl flip#true,false
+water curl stream=#%color
+water curl foam=#%color
+water curl size=%<factor%>
+water curl raise=##L
+water curl opacity=%<factor%>
+fire aura
+fire aura=#%color
+fire aura glow
+fire aura glow=#%color
+fire aura second=#%color
+fire aura third=#%color
+fire aura sparks=#%color
+fire aura size=%<factor%>
+fire aura height=%<factor%>
+fire aura raise=##L
+fire aura opacity=%<factor%>
+fire aura flip#true,false
+water aura
+water aura=#%color
+water aura glow
+water aura glow=#%color
+water aura second=#%color
+water aura third=#%color
+water aura sparks=#%color
+water aura size=%<factor%>
+water aura height=%<factor%>
+water aura raise=##L
+water aura opacity=%<factor%>
+water aura flip#true,false
+fire floor
+fire floor=#%color
+fire floor glow
+fire floor glow=#%color
+fire floor second=#%color
+fire floor third=#%color
+fire floor sparks=#%color
+fire floor size=%<factor%>
+fire floor height=%<factor%>
+fire floor raise=##L
+fire floor opacity=%<factor%>
+fire floor flip#true,false
+water floor
+water floor=#%color
+water floor glow
+water floor glow=#%color
+water floor second=#%color
+water floor third=#%color
+water floor sparks=#%color
+water floor size=%<factor%>
+water floor height=%<factor%>
+water floor raise=##L
+water floor opacity=%<factor%>
+water floor flip#true,false
+air floor
+air floor=#%color
+air floor glow
+air floor glow=#%color
+air floor second=#%color
+air floor third=#%color
+air floor sparks=#%color
+air floor size=%<factor%>
+air floor height=%<factor%>
+air floor raise=##L
+air floor opacity=%<factor%>
+air floor flip#true,false
+earth floor
+earth floor=#%color
+earth floor glow
+earth floor glow=#%color
+earth floor moss=#%color
+earth floor second=#%color
+earth floor third=#%color
+earth floor sparks=#%color
+earth floor size=%<factor%>
+earth floor height=%<factor%>
+earth floor raise=##L
+earth floor opacity=%<factor%>
+earth floor flip#true,false
+earth moss=#%color
+earth aura
+earth aura=#%color
+earth aura glow
+earth aura glow=#%color
+earth aura moss=#%color
+earth aura second=#%color
+earth aura third=#%color
+earth aura sparks=#%color
+earth aura size=%<factor%>
+earth aura height=%<factor%>
+earth aura raise=##L
+earth aura opacity=%<factor%>
+earth aura flip#true,false
+lightning aura
+lightning aura=#%color
+lightning aura glow
+lightning aura glow=#%color
+lightning aura second=#%color
+lightning aura third=#%color
+lightning aura sparks=#%color
+lightning aura size=%<factor%>
+lightning aura height=%<factor%>
+lightning aura raise=##L
+lightning aura opacity=%<factor%>
+lightning aura flip#true,false
+wind swirl
+wind swirl=#%color
+wind swirl flip#true,false
+wind swirl glow
+wind swirl glow=#%color
+wind swirl leaves
+wind swirl leaves=#%color
+wind swirl second=#%color
+wind swirl back=#%color
+wind swirl size=%<factor%>
+wind swirl height=%<factor%>
+wind swirl raise=##L
+wind swirl opacity=%<factor%>
+beads
+beads=#%color
+beads pendant
+beads pendant=#%color
+beads second=#%color
+beads size=##L
+beads drop=##L
+topknot
+topknot=#%color
+topknot pin
+topknot pin=#%color
+topknot ribbon ends
+topknot ribbon ends=#%color
+topknot emblem
+topknot emblem=#%color
+topknot emblem shape=#air,water,earth,fire,lightning
+topknot position={%<angle%>:(%<x,y%>){%<scale%>}}
+topknot ribbon=#%color
+topknot shine=#%color
 banner=%<text%>
 banner band=#%color
 banner text color=#%color
@@ -592,6 +785,178 @@ lollipop right
 lollipop right=#%color
 lollipop right handle=#%color
 lollipop right second=#%color
+ice cream left
+ice cream left=#%color
+ice cream left second=#%color
+ice cream left cherry
+ice cream left cherry=#%color
+ice cream left cone=#%color
+ice cream left waffle=#%color
+ice cream right
+ice cream right=#%color
+ice cream right second=#%color
+ice cream right cherry
+ice cream right cherry=#%color
+ice cream right cone=#%color
+ice cream right waffle=#%color
+fire left
+fire left=#%color
+fire left size=%<factor%>
+fire left amount=%<number%>
+fire left glow color=#%color
+fire left position={%<angle%>:(%<x,y%>){%<scale%>}}
+fire left middle=#%color
+fire left core=#%color
+fire left sparks=#%color
+fire left glow=%<factor%>
+fire right
+fire right=#%color
+fire right size=%<factor%>
+fire right amount=%<number%>
+fire right glow color=#%color
+fire right position={%<angle%>:(%<x,y%>){%<scale%>}}
+fire right middle=#%color
+fire right core=#%color
+fire right sparks=#%color
+fire right glow=%<factor%>
+water left
+water left=#%color
+water left shape=#stream,ball
+water left size=%<factor%>
+water left amount=%<number%>
+water left glow color=#%color
+water left position={%<angle%>:(%<x,y%>){%<scale%>}}
+water left stream=#%color
+water left foam=#%color
+water left drops=#%color
+water left glow=%<factor%>
+water right
+water right=#%color
+water right shape=#stream,ball
+water right size=%<factor%>
+water right amount=%<number%>
+water right glow color=#%color
+water right position={%<angle%>:(%<x,y%>){%<scale%>}}
+water right stream=#%color
+water right foam=#%color
+water right drops=#%color
+water right glow=%<factor%>
+earth left
+earth left=#%color
+earth left moss=#%color
+earth left size=%<factor%>
+earth left amount=%<number%>
+earth left glow color=#%color
+earth left position={%<angle%>:(%<x,y%>){%<scale%>}}
+earth left light=#%color
+earth left shade=#%color
+earth left pebbles=#%color
+earth left glow=%<factor%>
+earth right
+earth right=#%color
+earth right moss=#%color
+earth right size=%<factor%>
+earth right amount=%<number%>
+earth right glow color=#%color
+earth right position={%<angle%>:(%<x,y%>){%<scale%>}}
+earth right light=#%color
+earth right shade=#%color
+earth right pebbles=#%color
+earth right glow=%<factor%>
+air left
+air left=#%color
+air left size=%<factor%>
+air left amount=%<number%>
+air left glow color=#%color
+air left position={%<angle%>:(%<x,y%>){%<scale%>}}
+air left second=#%color
+air left puffs=#%color
+air left glow=%<factor%>
+air right
+air right=#%color
+air right size=%<factor%>
+air right amount=%<number%>
+air right glow color=#%color
+air right position={%<angle%>:(%<x,y%>){%<scale%>}}
+air right second=#%color
+air right puffs=#%color
+air right glow=%<factor%>
+lightning left
+lightning left=#%color
+lightning left size=%<factor%>
+lightning left amount=%<number%>
+lightning left glow color=#%color
+lightning left position={%<angle%>:(%<x,y%>){%<scale%>}}
+lightning left core=#%color
+lightning left forks=#%color
+lightning left sparks=#%color
+lightning left glow=%<factor%>
+lightning right
+lightning right=#%color
+lightning right size=%<factor%>
+lightning right amount=%<number%>
+lightning right glow color=#%color
+lightning right position={%<angle%>:(%<x,y%>){%<scale%>}}
+lightning right core=#%color
+lightning right forks=#%color
+lightning right sparks=#%color
+lightning right glow=%<factor%>
+ring staff left
+ring staff left=#%color
+ring staff left gem
+ring staff left gem=#%color
+ring staff left rings=#%color
+ring staff left grip=#%color
+ring staff left length=##L
+ring staff left raise=##L
+ring staff right
+ring staff right=#%color
+ring staff right gem
+ring staff right gem=#%color
+ring staff right rings=#%color
+ring staff right grip=#%color
+ring staff right length=##L
+ring staff right raise=##L
+fan left
+fan left=#%color
+fan left spread=%<degrees%>
+fan left folds=#%color
+fan left rim=#%color
+fan left ribs=#%color
+fan left radius=##L
+fan left angle=%<degrees%>
+fan right
+fan right=#%color
+fan right spread=%<degrees%>
+fan right folds=#%color
+fan right rim=#%color
+fan right ribs=#%color
+fan right radius=##L
+fan right angle=%<degrees%>
+trail left
+trail left=#%color
+trail left motion=#swing,up,down,left,right
+trail left glow
+trail left glow=#%color
+trail left flip#true,false
+trail left amount=%<number%>
+trail left length=%<degrees%>
+trail left width=##L
+trail left gap=##L
+trail left radius=##L
+trail left opacity=%<factor%>
+trail right
+trail right=#%color
+trail right motion=#swing,up,down,left,right
+trail right glow
+trail right glow=#%color
+trail right flip#true,false
+trail right amount=%<number%>
+trail right length=%<degrees%>
+trail right width=##L
+trail right gap=##L
+trail right radius=##L
+trail right opacity=%<factor%>
 fish left
 fish left=#%color
 fish left scales=#%color
@@ -946,6 +1311,10 @@ horse left
 horse left=#%color
 horse left flip#true,false
 horse left donkey#true,false
+horse left reindeer#true,false
+horse left antlers=#%color
+horse left fur=#%color
+horse left reindeer nose=#%color
 horse left has base#true,false
 horse left draw=#%color
 horse left mane=#%color
@@ -976,6 +1345,10 @@ horse right
 horse right=#%color
 horse right flip#true,false
 horse right donkey#true,false
+horse right reindeer#true,false
+horse right antlers=#%color
+horse right fur=#%color
+horse right reindeer nose=#%color
 horse right has base#true,false
 horse right draw=#%color
 horse right mane=#%color
@@ -1004,11 +1377,12 @@ horse right yshift=##L
 horse right on base
 cloak
 cloak=#%color
-cloak cap=#%color
-cloak wings color=#%color
-cloak bottom color=#%color
-cloak front color=#%color
-cloak padding=##L
+cloak collar=#%color
+cloak lining=#%color
+cloak sleeves=#%color
+cloak hem=#%color
+cloak spread=##L
+cloak wings#true,false
 cape
 cape=#%color
 shirt
@@ -1029,6 +1403,46 @@ second shirt
 second shirt=#%color
 second shirt raise=##L
 second shirt neck=#%color
+scarf
+scarf=#%color
+scarf stripes=#%color
+scarf no stripes
+scarf fringe=#%color
+scarf end=#left,right,none
+scarf end length=##L
+scarf raise=##L
+scarf thickness=##L
+robe
+robe=#%color
+robe fur
+robe fur=#%color
+robe flip#true,false
+robe sleeves#true,false
+robe trim=#%color
+robe hem=#%color
+robe hem height=##L
+robe sash=#%color
+robe knot=#%color
+robe knot position=##L
+robe sash height=##L
+robe sash raise=##L
+robe sleeves color=#%color
+robe cuffs=#%color
+robe sleeves length=##L
+mantle front
+mantle front=#%color
+mantle front clasp=#%color
+mantle front trim=#%color
+mantle front collar=#%color
+mantle front length=##L
+water clan
+water clan
+fire clan
+fire clan
+earth clan
+earth clan
+air clan
+air clan
 xshift=##L
 yshift=##L
 #endkeyvals

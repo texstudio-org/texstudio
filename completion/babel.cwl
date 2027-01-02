@@ -1,7 +1,7 @@
 # babel.sty
 # available from ctan
 # tbraun 4.11.2008
-# Matthew Bertucci 2026/11/11 for v26.16
+# Matthew Bertucci 2026/12/22 for v26.17
 
 #keyvals:\usepackage/babel#c
 %<language%>
@@ -31,6 +31,7 @@ ensureinfo=off
 
 \selectlanguage{language}
 \selectlanguage[options%keyvals]{language}
+\unselectlanguage
 \begin{selectlanguage}{language}#*
 \begin{selectlanguage}[options%keyvals]{language}#*
 \end{selectlanguage}#*

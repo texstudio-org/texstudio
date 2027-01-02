@@ -1,17 +1,42 @@
 # nl-interval package
-# Matthew Bertucci 9/19/2021 for v1.0
+# Matthew Bertucci 2026/12/21 for v2.0
 
-#include:tkz-fct
+#include:tikz
+#include:tikzlibraryfadings
+#include:tikzlibrarypatterns
 
-\nlAxisX{min}{max}#/tikzpicture
-\nlinfnum{number}{o or c}#/tikzpicture
-\nlinfnum[options%keyvals]{number}[sub]{o or c}[height]#/tikzpicture
-\nlnuminf{number}{o or c}#/tikzpicture
-\nlnuminf[options%keyvals]{number}[sub]{o or c}[height]#/tikzpicture
-\nlnumnum{number1}{o or c}{number2}{o or c}#/tikzpicture#/tikzpicture
-\nlnumnum[options%keyvals]{number1}[sub1]{o or c}{number2}[sub2]{o or c}[height]#/tikzpicture
+#keyvals:\usepackage/nl-interval#c
+tkz#true,false
+#endkeyvals
+
+#ifOption:tkz
+#include:tkz-base
+#endif
+#ifOption:tkz=true
+#include:tkz-base
+#endif
+
+
+\nlAxisX{min}{max}
+\nlinfnum{number}{o or c}
+\nlinfnum[options%keyvals]{number}[sub]{o or c}[height]
+\nlnuminf{number}{o or c}
+\nlnuminf[options%keyvals]{number}[sub]{o or c}[height]
+\nlnumnum{number1}{o or c}{number2}{o or c}
+\nlnumnum[options%keyvals]{number1}[sub1]{o or c}{number2}[sub2]{o or c}[height]
 
 #keyvals:\nlinfnum#c,\nlnuminf#c,\nlnumnum#c
-pattern=
+pattern=%<pattern%>
 color=#%color
+#endkeyvals
+
+\nlset{options%keyvals}
+
+#keyvals:\nlset
+height=%<number%>
+radius=##L
+fill=#%color
+axis label=%<text%>
+axis left space=%<number%>
+axis right space=%<number%>
 #endkeyvals

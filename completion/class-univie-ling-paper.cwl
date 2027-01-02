@@ -1,5 +1,5 @@
 # univie-ling-paper class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.11
 
 #include:class-scrartcl
 #include:translator
@@ -310,6 +310,7 @@ ws
 \maxfn#S
 \origtableofcontents#S
 \urlprefix#S
+\SemTag{arg1}{arg2}#S
 
 # from T1 option of fontenc
 \DH#n

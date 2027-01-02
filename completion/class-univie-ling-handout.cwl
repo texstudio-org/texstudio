@@ -1,5 +1,5 @@
 # univie-ling-handout class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.13
 
 #include:geometry
 #include:graphicx
@@ -22,11 +22,14 @@
 #include:covington
 #include:varioref
 #include:prettyref
+#include:iftex
 
 #keyvals:\documentclass/univie-ling-handout#c
 all#true,false
 apa#true,false
 beamerarticle#true,false
+ltxtalkarticle#true,false
+printframetitles#true,false
 biblatex#true,false
 breakevent#true,false
 bwlogo#true,false
@@ -360,7 +363,6 @@ apamaxprtauth=%<number%>
 \noeventtrue#S
 \SemTag{tag}{content}#S
 \titleline#S
-\titleoffset#S
 \urlprefix#S
 
 # from T1 option of fontenc

@@ -1,5 +1,5 @@
 # tikzlings-bears package
-# Matthew Bertucci 2025/12/01 for v2.4
+# Matthew Bertucci 2026/12/22 for v2.7
 
 #include:tikz
 #include:tikzlings-addons
@@ -12,6 +12,7 @@ body=#%color
 eyes=#%color
 mouth=#%color
 openmouth
+nose=#%color
 back
 3D
 contour

@@ -1,5 +1,5 @@
 # univie-ling-wlg class
-# Matthew Bertucci 2026/12/03 for v.2.10
+# Matthew Bertucci 2026/12/23 for v.2.11
 
 #include:array
 #include:booktabs
@@ -127,7 +127,6 @@ subtitle=%<text%>
 \ebdlabel{arg}#S
 \edblength#S
 \end{wlgedboard}#S
-\fnlabelwidth#S
 \footnumwidth#S
 \impressum#S
 \lastpageref#S

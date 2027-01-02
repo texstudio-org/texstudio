@@ -1,7 +1,9 @@
 # inlinegraphicx package
-# Matthew Bertucci 2026/12/03 for v0.20e
+# Matthew Bertucci 2026/12/21 for v0.21a
 
 #include:graphicx
+#include:xcolor
+#include:l3draw
 
 #keyvals:\usepackage/inlinegraphicx#c
 inherit#true,false
@@ -21,4 +23,6 @@ inherit#true,false
 \inlinegraphics{imagefile}#g
 \inlinegraphicxsetup{keyvals}
 \safeincludegraphics[includegraphics keys]{imagefile}#g
+\safeincludegraphics[includegraphics keys]<clipping keys>{imagefile}#g
 \safeincludegraphics{imagefile}#g
+\safeincludegraphics<clipping keys>{imagefile}#g
