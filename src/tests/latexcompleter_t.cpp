@@ -36,7 +36,7 @@ void LatexCompleterTest::initTestCase(){
     labels<<"abc"<<"bcd";
     edView->getCompleter()->setAdditionalWords(labels,CT_LABELS);
     labels.clear();
-    labels<<"abcq"<<"bcdq";
+    labels<<"abcq"<<"bcdq"<<"Smith2020";
     edView->getCompleter()->setAdditionalWords(labels,CT_CITATIONS);
     labels.clear();
     labels<<"abc1"<<"bcd1";
@@ -439,6 +439,31 @@ void LatexCompleterTest::keyval_data(){
                             << (QStringList()
                                 << "a:>>{aag}<<"
                                 << "\n:>>{abcq}<<"
+                                );
+    QTest::newRow("cite-lowercase-input") << ">>{}<<" << "" <<  0 << 3 << 32
+                            << "" << ""
+                            << (QStringList()
+                                << "s:>>{s}<<"
+                                << "\n:>>{Smith2020}<<"
+                                );
+    QTest::newRow("cite-uppercase-input") << ">>{}<<" << "" <<  0 << 3 << 32
+                            << "" << ""
+                            << (QStringList()
+                                << "A:>>{A}<<"
+                                << "\n:>>{abcq}<<"
+                                );
+    QTest::newRow("cite-command-lowercase-input") << ">>\\<<" << "" <<  0 << 3 << 0
+                            << "" << ""
+                            << (QStringList()
+                                << "c:>>\\c<<"
+                                << "i:>>\\ci<<"
+                                << "t:>>\\cit<<"
+                                << "e:>>\\cite<<"
+                                << "{:>>\\cite{<<"
+                                << "s:>>\\cite{s<<"
+                                << "m:>>\\cite{sm<<"
+                                << "i:>>\\cite{smi<<"
+                                << "\n:>>\\cite{Smith2020}<<"
                                 );
 
 }
