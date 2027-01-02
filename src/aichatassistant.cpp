@@ -813,6 +813,15 @@ void AIChatAssistant::onRequestCompleted(QNetworkReply *nreply)
         }else{
             // try anthropic api format
             if(obj.contains("type")&&obj["type"].toString()=="message"){
+                if(obj["stop_reason"].toString()=="max_tokens" || obj["stop_reason"].toString()=="refusal"){
+                    //request was aborted, show error
+                    nreply->deleteLater();
+                    m_reply=nullptr;
+                    addMessage(QString("Error: "+obj["stop_reason"].toString()),Sender::Error);
+                    setWorking(false);
+                    resetSendButton();
+                    return;
+                }
                 QJsonObject ja_message=fromAnthropicContent(obj["content"].toArray()); // get to same format as openai
                 if(ja_message.contains("tool_calls") && config->ai_useFunctions){
                     nreply->deleteLater();
