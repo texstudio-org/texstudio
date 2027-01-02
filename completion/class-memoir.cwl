@@ -1,4 +1,4 @@
-# updated 2026/12/23 for v3.9.2
+# updated 2027/01/02 for v3.9.3
 
 #include:array
 #include:booktabs
@@ -9,6 +9,9 @@
 #include:ifmtarg
 #include:iftex
 #include:nameref
+#include:needspace
+#include:newfile
+#include:nextpage
 #include:shortvrb
 #include:tabularx
 #include:verbatim
@@ -106,7 +109,6 @@ twoside
 \addperiod{text}#*
 \addtonotes{text}#*
 \addtopsmarks{pagestyle%keyvals}{prepend}{append}#*
-\addtostream{stream}{text}#*
 \afterbookskip#*
 \afterchapskip#*
 \afterchapternum#*
@@ -213,7 +215,6 @@ twoside
 \begin{verbatimoutput}{file}#V
 \begin{vminipage}
 \begin{vplace}
-\begin{writeverbatim}{stream}#V
 \begintheglossaryhook#*
 \bibintoc#*
 \bibitemsep#*
@@ -540,14 +541,8 @@ nearest
 \clearforchapter#*
 \clearmark{mark}#*
 \clearplainmark{mark}#*
-\cleartoevenpage#*
-\cleartoevenpage[text]#*
-\cleartooddpage#*
-\cleartooddpage[text]#*
 \cleartorecto#*
 \cleartoverso#*
-\closeinputstream{stream}#*
-\closeoutputstream{stream}#*
 \cmd{cmd}#*
 \cmdprint{cmd}#*
 \colorchapnum#*
@@ -637,7 +632,6 @@ right
 \end{verbatimoutput}
 \end{vminipage}
 \end{vplace}
-\end{writeverbatim}
 \endMakeFramed#*
 \ensureonecol#*
 \epigraph{text}{source}
@@ -1071,10 +1065,6 @@ none
 \midsloppy#*
 \miniscule#*
 \minusname#*
-\movetoevenpage#*
-\movetoevenpage[text]#*
-\movetooddpage#*
-\movetooddpage[text]#*
 \mpjustification#*
 \msdoublespacing#*
 \mssinglespacing#*
@@ -1085,9 +1075,6 @@ none
 \namenumberand#*
 \namenumbercomma#*
 \nametest{string1}{string2}#*
-\Needspace{length}#*
-\Needspace*{length}#*
-\needspace{length}#*
 \newarray{array name}{low}{high}#*
 \newcomment{envname}#*N
 \newfixedcaption{cmd}{float}#*d
@@ -1095,7 +1082,6 @@ none
 \newfloat{envname}{ext}{capname}#*N
 \newfloat[within]{envname}{ext}{capname}#*N
 \newfootnoteseries{series}#*
-\newinputstream{stream}#*
 \newleadpage*[pagestyle%keyvals]{cmd}{title}#*d
 \newleadpage*{cmd}{title}#*d
 \newleadpage[pagestyle%keyvals]{cmd}{title}#*d
@@ -1103,7 +1089,6 @@ none
 \newlistentry{counter}{ext}{level-1}#*
 \newlistentry[within]{counter}{ext}{level-1}#*
 \newlistof{csname}{ext}{name}#*
-\newoutputstream{stream}#*
 \newsubfloat{float}#*
 \nNamec#*
 \nNamei#*
@@ -1197,9 +1182,7 @@ none
 \OnehalfSpacing*#*
 \onelineskip
 \openany#*
-\openinputfile{file}{stream}#*
 \openleft#*
-\openoutputfile{file}{stream}#*
 \openright#*
 \ordinal{number}#*
 \OrdinalToName{number}#*
@@ -1380,12 +1363,8 @@ none
 \raggedyright#*
 \raggedyright[space%l]#*
 \ragrparindent#*
-\readaline{stream}#*
 \readboxedverbatim{stream}#*
 \readboxedverbatim*{stream}#*
-\readstream{stream}#*
-\readverbatim{stream}#*
-\readverbatim*{stream}#*
 \refixpagelayout#*
 \registrationColour{mark}#*
 \renewfixedcaption{cmd}{float}#*
