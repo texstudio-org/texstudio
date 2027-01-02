@@ -62,6 +62,8 @@ private slots:
     void slotShowContextMenu(const QPoint &pos);
 
 protected:
+    bool eventFilter(QObject *obj, QEvent *event) override;
+
     QTreeView *treeView;
     QToolButton *m_btSend;
     QAction *m_actSend;

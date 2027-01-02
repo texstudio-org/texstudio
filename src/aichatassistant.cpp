@@ -74,6 +74,8 @@ AIChatAssistant::AIChatAssistant(QWidget *parent)
     QAction *actAccept=new QAction(leEntry);
     connect(actAccept, &QAction::triggered,this,&AIChatAssistant::slotSend);
     actAccept->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Return));
+    actAccept->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+    leEntry->installEventFilter(this);
     leEntry->addAction(actAccept);
     m_actSend=new QAction(this);
     m_actSend->setIcon(getRealIcon("document-send"));
@@ -890,6 +892,36 @@ void AIChatAssistant::slotShowContextMenu(const QPoint &pos)
         menu.addAction(actCopy);
         menu.exec(chatView->viewport()->mapToGlobal(pos));
     }
+}
+/*!
+ * \brief filter out global ctrl+enter shortcut
+ * Let's leEntry handle ctrl+enter (send) instead
+ * \param obj
+ * \param event
+ * \return
+ */
+bool AIChatAssistant::eventFilter(QObject *obj, QEvent *event)
+{
+
+    if (obj == leEntry &&
+        (event->type() == QEvent::ShortcutOverride ||
+         event->type() == QEvent::KeyPress)) {
+        auto *keyEvent = static_cast<QKeyEvent *>(event);
+
+        if (keyEvent->modifiers() == Qt::ControlModifier &&
+            (keyEvent->key() == Qt::Key_Return ||
+             keyEvent->key() == Qt::Key_Enter)) {
+            if (event->type() == QEvent::ShortcutOverride) {
+                event->accept();       // prevent the window shortcut
+                return false;          // continue normal event delivery
+            }
+
+            slotSend();
+            return true;
+        }
+    }
+
+    return QWidget::eventFilter(obj, event);
 }
 /*!
  * \brief write content to file
